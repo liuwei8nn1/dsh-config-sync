@@ -375,7 +375,37 @@ var zh = {
   "err.secret-sync-disabled": "\u672A\u542F\u7528\u201C\u52A0\u5BC6\u540C\u6B65\u5BC6\u94A5\u201D\uFF0C\u65E0\u6CD5\u5E94\u7528\u8FDC\u7A0B\u52A0\u5BC6\u7684\u5BC6\u94A5\u5185\u5BB9\u3002",
   "err.service-unavailable": "\u540C\u6B65\u670D\u52A1\u5C1A\u672A\u5C31\u7EEA\uFF0C\u8BF7\u7A0D\u5019\u91CD\u8BD5\u3002",
   "err.unknown-action": "\u672A\u77E5\u64CD\u4F5C\u3002",
-  "err.apply-config-failed": "\u90E8\u5206\u914D\u7F6E\u884C\u672A\u80FD\u5E94\u7528\uFF0C\u57FA\u7EBF\u672A\u66F4\u65B0\u3002"
+  "err.apply-config-failed": "\u90E8\u5206\u914D\u7F6E\u884C\u672A\u80FD\u5E94\u7528\uFF0C\u57FA\u7EBF\u672A\u66F4\u65B0\u3002",
+  "err.local-changed": "\u672C\u673A\u8BBE\u7F6E\u6587\u4EF6\u5728\u5BF9\u6BD4\u540E\u5DF2\u88AB\u4FEE\u6539\uFF0C\u8BF7\u5237\u65B0\u72B6\u6001\u518D\u91CD\u8BD5\u3002",
+  "err.corrupt-local": "\u672C\u673A\u8BBE\u7F6E\u6587\u4EF6\u65E0\u6CD5\u89E3\u6790\uFF0C\u5DF2\u4E2D\u6B62\u5199\u5165\u3002",
+  "err.unknown-setting-source": "\u672A\u77E5\u7684\u8BBE\u7F6E\u9879\u3002",
+  "err.unsupported-setting-source": "\u6682\u4E0D\u652F\u6301\u8BE5\u8BBE\u7F6E\u7C7B\u578B\u3002",
+  settingsSectionTitle: "DSH \u8BBE\u7F6E",
+  settingsSectionHelp: "\u540C\u6B65 DSH \u81EA\u8EAB\u53CA\u5B58\u50A8\u57DF\u63D2\u4EF6\u8BBE\u7F6E\uFF0C\u72EC\u7ACB\u4E8E\u4E0A\u9762\u7684\u7B2C\u4E09\u65B9\u63D2\u4EF6\u5217\u8868\uFF1B\u9ED8\u8BA4\u4E0D\u52FE\u9009\uFF0C\u52FE\u9009\u540E\u624D\u53C2\u4E0E\u5E94\u7528\u548C\u51B2\u7A81\u7EDF\u8BA1\u3002",
+  settingsBuiltinTitle: "DSH \u5185\u7F6E\u8BBE\u7F6E",
+  settingsBuiltinHelp: "\u540C\u6B65 profile \u4E2D DSH \u5B98\u65B9\u5185\u7F6E\u63D2\u4EF6\u7684\u914D\u7F6E\u8986\u76D6\uFF08\u5982\u9ED8\u8BA4\u6A21\u578B\u3001\u6A21\u578B\u63D0\u4F9B\u5546\u3001\u4E3B\u9898\u3001\u804A\u5929\u504F\u597D\u3001\u63D2\u4EF6\u5E02\u573A\u7D22\u5F15\u7B49\uFF09\u3002\u8D26\u53F7\u3001\u5F15\u5BFC\u3001\u8BA4\u8BC1\u3001\u9065\u6D4B\u3001\u66F4\u65B0\u4E0E\u8FDC\u7A0B\u8FDE\u63A5\u7B49\u9AD8\u98CE\u9669\u914D\u7F6E\u5DF2\u81EA\u52A8\u6392\u9664\u3002",
+  settingsSourceAcpLabel: "ACP Agents \u8BBE\u7F6E",
+  settingsSourceAcpHelp: "\u540C\u6B65 ~/.dsh/storages/acp_settings.json \u4E2D tables.settings.overrides\uFF1AACP \u667A\u80FD\u4F53\u914D\u7F6E\uFF08profiles\u3001customProfiles\u3001\u542F\u7528\u72B6\u6001\u3001env/headers \u7B49\uFF09\u3002\u5199\u5165\u540E\u9700\u8981\u91CD\u542F DSH \u751F\u6548\u3002",
+  restartRequiredBadge: "\u9700\u91CD\u542F\u751F\u6548",
+  restartRequiredNotice: "\u5199\u5165\u6B64\u8BBE\u7F6E\u540E\u9700\u8981\u5B8C\u5168\u9000\u51FA\u5E76\u91CD\u5F00 DSH \u624D\u4F1A\u751F\u6548\uFF1B\u91CD\u542F\u524D\u8BF7\u4E0D\u8981\u5728\u5BF9\u5E94\u63D2\u4EF6\u8BBE\u7F6E\u9875\u4FDD\u5B58\uFF0C\u4EE5\u514D\u5185\u5B58\u91CC\u7684\u65E7\u503C\u8986\u76D6\u521A\u5199\u5165\u7684\u5185\u5BB9\u3002",
+  restartRequiredToast: "\u5DF2\u5199\u5165\u8BBE\u7F6E\uFF0C\u8BF7\u5B8C\u5168\u9000\u51FA\u5E76\u91CD\u5F00 DSH \u540E\u751F\u6548",
+  colSetting: "\u8BBE\u7F6E\u9879",
+  settingChanges: "\u8BBE\u7F6E\u53D8\u66F4",
+  "entryDesc.generic": "DSH \u5185\u7F6E\u63D2\u4EF6\u7684 profile \u914D\u7F6E\u8986\u76D6\u3002",
+  "entryDesc.builtinHelp": "\u8BE5\u914D\u7F6E\u9879\u6765\u81EA DSH \u5B98\u65B9\u5185\u7F6E\u63D2\u4EF6\uFF1B\u4E0B\u65B9\u6309\u5B57\u6BB5\u5BF9\u6BD4\u672C\u673A\u4E0E\u8FDC\u7A0B\u7684\u6709\u6548\u8986\u76D6\u503C\u3002",
+  "entryDesc.agent-default-model": "\u9ED8\u8BA4 Agent \u4F7F\u7528\u7684\u6A21\u578B\u4E0E Provider",
+  "entryDesc.llm-pi-ai": "LLM Provider \u5217\u8868\u3001\u6A21\u578B\u4E0E\u63A5\u5165\u5730\u5740",
+  "entryDesc.ui-chat": "\u804A\u5929\u9875\u663E\u793A\u7EC6\u9879\u3001\u8BE6\u7EC6\u6A21\u5F0F\u4E0E\u6027\u80FD\u4FE1\u606F",
+  "entryDesc.ui-theme": "\u754C\u9762\u4E3B\u9898\u504F\u597D",
+  "entryDesc.plugin-market": "\u63D2\u4EF6\u5E02\u573A\u7D22\u5F15\u5730\u5740\u4E0E\u6765\u6E90\u914D\u7F6E",
+  "entryDesc.agent-preset-registry": "Agent \u9ED8\u8BA4\u9884\u8BBE\u6CE8\u518C\u8868",
+  "entryDesc.subagent-model-selection-settings": "\u5B50\u4EE3\u7406\u53EF\u9009\u6A21\u578B\u767D\u540D\u5355\u4E0E\u542F\u7528\u72B6\u6001",
+  "entryDesc.agent-team": "Agent Team \u591A\u667A\u80FD\u4F53\u914D\u7F6E",
+  "entryDesc.ui-settings": "\u8BBE\u7F6E\u9875\u5404\u5206\u9875\u7684\u542F\u7528\u72B6\u6001",
+  "entryDesc.storageOverrides": "ACP Agents \u8BBE\u7F6E\u8986\u76D6\uFF1Aprofiles/customProfiles\u3001\u542F\u7528\u72B6\u6001\u3001env/headers \u7B49",
+  remoteDeletedBannerSetting: "\u8FDC\u7A0B\u6CA1\u6709\u8BE5\u9879\u8BBE\u7F6E\uFF0C\u672C\u673A\u4ECD\u6709\u8BBE\u7F6E\uFF1A\u53EF\u4FDD\u7559\u672C\u673A\u8BBE\u7F6E\uFF0C\u6216\u79FB\u9664\u672C\u673A\u8BBE\u7F6E\u6062\u590D\u9ED8\u8BA4\u3002",
+  remoteMissingHintSetting: "\u8FDC\u7A0B\u6CA1\u6709\u8BE5\u9879\u8BBE\u7F6E\uFF1B\u4E0B\u65B9\u4EC5\u5C55\u793A\u672C\u673A\u8BBE\u7F6E\u5185\u5BB9\u3002\u201C\u4FDD\u7559\u672C\u673A\u5168\u90E8\u201D\u4FDD\u7559\u672C\u673A\u8BBE\u7F6E\u5E76\u4EE5\u5F53\u524D\u8FDC\u7A0B\u72B6\u6001\u4E3A\u57FA\u7EBF\uFF0C\u201C\u79FB\u9664\u672C\u673A\u8BBE\u7F6E\u201D\u6062\u590D\u9ED8\u8BA4\u3002",
+  removeLocalSetting: "\u79FB\u9664\u672C\u673A\u8BBE\u7F6E"
 };
 var en = {
   entryLabel: "Config Sync",
@@ -671,7 +701,37 @@ var en = {
   "err.secret-sync-disabled": "Encrypted secret sync is disabled; remote encrypted secret content cannot be applied.",
   "err.service-unavailable": "Sync service is not ready yet; try again shortly.",
   "err.unknown-action": "Unknown action.",
-  "err.apply-config-failed": "Some config entries failed; baseline was not updated."
+  "err.apply-config-failed": "Some config entries failed; baseline was not updated.",
+  "err.local-changed": "The local settings file changed after comparison; refresh status and try again.",
+  "err.corrupt-local": "The local settings file could not be parsed; write aborted.",
+  "err.unknown-setting-source": "Unknown setting source.",
+  "err.unsupported-setting-source": "This setting source type is not supported yet.",
+  settingsSectionTitle: "DSH Settings",
+  settingsSectionHelp: "Sync DSH built-in and storage-domain settings separately from the plugin list above. Unchecked by default; only checked items participate in apply and conflict counts.",
+  settingsBuiltinTitle: "DSH built-in settings",
+  settingsBuiltinHelp: "Sync profile overrides of official DSH plugins (default model, providers, theme, chat preferences, plugin market index, etc.). Account, onboarding, auth, telemetry, updater and remote-connection rows are excluded automatically.",
+  settingsSourceAcpLabel: "ACP Agents settings",
+  settingsSourceAcpHelp: "Sync tables.settings.overrides in ~/.dsh/storages/acp_settings.json: ACP agent profiles, customProfiles, enabled state, env/headers, etc. Requires a DSH restart after writing.",
+  restartRequiredBadge: "Restart required",
+  restartRequiredNotice: "Writing this setting takes effect only after fully quitting and reopening DSH. Before restarting, do not save in the corresponding plugin settings page, or stale in-memory values may overwrite the file.",
+  restartRequiredToast: "Settings written; fully quit and reopen DSH to take effect",
+  colSetting: "Setting",
+  settingChanges: "Setting changes",
+  "entryDesc.generic": "Profile override for an official DSH plugin.",
+  "entryDesc.builtinHelp": "This entry comes from an official DSH plugin; fields below compare local vs remote effective overrides.",
+  "entryDesc.agent-default-model": "Default model and provider used by agents",
+  "entryDesc.llm-pi-ai": "LLM provider list, models and endpoints",
+  "entryDesc.ui-chat": "Chat display details, verbose mode and performance info",
+  "entryDesc.ui-theme": "UI theme preference",
+  "entryDesc.plugin-market": "Plugin market index URLs and source configuration",
+  "entryDesc.agent-preset-registry": "Default agent preset registry",
+  "entryDesc.subagent-model-selection-settings": "Subagent selectable model whitelist and enabled state",
+  "entryDesc.agent-team": "Agent Team multi-agent configuration",
+  "entryDesc.ui-settings": "Enabled state of settings page tabs",
+  "entryDesc.storageOverrides": "ACP Agents override settings: profiles/customProfiles, enabled state, env/headers, etc.",
+  remoteDeletedBannerSetting: "Remote has no settings for this item while local still has settings: keep local settings, or remove local settings to restore defaults.",
+  remoteMissingHintSetting: "Remote has no settings for this item; only local settings are shown below. \u201CKeep all local\u201D keeps local settings and aligns the baseline with the current remote state; \u201CRemove local settings\u201D restores defaults.",
+  removeLocalSetting: "Remove local settings"
 };
 var DICTS = { zh, en };
 function resolveLang(active) {
@@ -724,6 +784,12 @@ function formatValue(v, t) {
 function shortHead(h) {
   if (typeof h !== "string" || h === "") return "\u2014";
   return h.length > 7 ? h.slice(0, 7) : h;
+}
+function settingEntryDescription(t, rowId, sourceKind) {
+  if (sourceKind === "storage") return t("entryDesc.storageOverrides");
+  const key = `entryDesc.${rowId}`;
+  const text = t(key);
+  return text && text !== key ? text : t("entryDesc.generic");
 }
 function formatTime(iso) {
   if (!iso) return "";
@@ -1078,12 +1144,94 @@ function PluginRow({ row, sel, onToggle, busy, onAction, onOpenDiff, onRemoveReq
   ] });
 }
 
+// src/client/components/HelpTip.jsx
+var import_jsx_runtime2 = require("react/jsx-runtime");
+function HelpTip({ text, label = "?" }) {
+  if (!text) return null;
+  return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "dsh-sync-help", title: text, "aria-label": text, role: "img", children: label });
+}
+
+// src/client/components/SettingRow.jsx
+var import_jsx_runtime3 = require("react/jsx-runtime");
+var CONFIG_LABEL2 = {
+  none: "stateConfigNone",
+  equal: "stateConfigEqual",
+  "remote-changed": "stateConfigRemoteChanged",
+  "local-changed": "stateConfigLocalChanged",
+  conflict: "stateConfigConflict",
+  unsyncable: "stateConfigUnsyncable"
+};
+function SettingRow({ source, sel, onToggle, busy, onOpenDiff, remoteLoaded = true }) {
+  const t = useT();
+  const cfg = source.config || { state: "none" };
+  const checked = !!(sel && sel.config);
+  const hasAny = cfg.state !== "none";
+  const checkboxEnabled = remoteLoaded && hasAny;
+  const conflictShown = !!cfg.conflict && checked;
+  const labelKey = cfg.conflict && !checked ? "stateUncheckedDiff" : CONFIG_LABEL2[cfg.state] || "stateConfigNone";
+  const tone = cfg.conflict && !checked ? "muted" : toneForConfigState(cfg.state);
+  const title = source.labelKey ? t(source.labelKey) : source.id;
+  const help = source.helpKey ? t(source.helpKey) : source.id;
+  const canOpen = hasAny;
+  const badgeClass = `dsh-sync-badge is-${tone}`;
+  return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("tr", { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { "data-label": t("colSetting"), children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dsh-sync-cell", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dsh-sync-plugin-name", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: title }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(HelpTip, { text: help })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dsh-sync-meta-line", children: [
+        source.owner ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "dsh-sync-version", children: source.owner }) : null,
+        source.requiresRestart ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "dsh-sync-badge is-warn", title: t("restartRequiredNotice"), children: t("restartRequiredBadge") }) : null
+      ] })
+    ] }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { "data-label": t("colConfig"), children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dsh-sync-cell dsh-sync-state-cell", children: [
+      canOpen ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+        "button",
+        {
+          type: "button",
+          className: `${badgeClass} dsh-sync-badge-btn`,
+          onClick: () => onOpenDiff(source.id),
+          disabled: busy,
+          title: t("viewConfigDiff"),
+          children: t(labelKey)
+        }
+      ) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: badgeClass, children: t(labelKey) }),
+      cfg.unsyncable ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dsh-sync-sub", children: t("stateConfigUnsyncable") }) : null
+    ] }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { "data-label": t("colData"), children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dsh-sync-cell dsh-sync-state-cell", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "dsh-sync-badge is-muted", children: "\u2014" }) }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { "data-label": t("colActions"), children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dsh-sync-cell dsh-sync-row-actions", children: conflictShown ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+      "button",
+      {
+        type: "button",
+        className: "dsh-sync-btn is-danger is-small",
+        onClick: () => onOpenDiff(source.id),
+        disabled: busy,
+        children: t("resolveConflict")
+      }
+    ) : null }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { "data-label": t("colSync"), children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dsh-sync-cell dsh-sync-checks", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("label", { className: `dsh-sync-check${checkboxEnabled ? "" : " is-disabled"}`, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+        "input",
+        {
+          type: "checkbox",
+          checked: checkboxEnabled && checked,
+          disabled: !checkboxEnabled || busy,
+          onChange: (e) => onToggle(source.key, "config", e.target.checked),
+          "aria-label": `${t("colSyncConfig")} ${title}`
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: t("colConfig") })
+    ] }) }) })
+  ] });
+}
+
 // src/client/components/DiffModal.jsx
 var import_react4 = require("react");
 
 // src/client/components/Modal.jsx
 var import_react2 = require("react");
-var import_jsx_runtime2 = require("react/jsx-runtime");
+var import_jsx_runtime4 = require("react/jsx-runtime");
 function Modal({ title, subtitle, onClose, wide = false, children, footer, busy = false }) {
   const t = useT();
   const closeRef = (0, import_react2.useRef)(null);
@@ -1117,14 +1265,14 @@ function Modal({ title, subtitle, onClose, wide = false, children, footer, busy 
       }
     };
   }, [busy, onClose]);
-  return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
     "div",
     {
       className: "dsh-sync-modal-backdrop",
       onMouseDown: (e) => {
         if (e.target === e.currentTarget && !busy) onClose?.();
       },
-      children: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
+      children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
         "div",
         {
           className: `dsh-sync-modal${wide ? " is-wide" : ""}`,
@@ -1132,15 +1280,15 @@ function Modal({ title, subtitle, onClose, wide = false, children, footer, busy 
           "aria-modal": "true",
           "aria-label": typeof title === "string" ? title : void 0,
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "dsh-sync-modal-head", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { style: { minWidth: 0 }, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h3", { className: "dsh-sync-modal-title", children: title }),
-                subtitle ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { className: "dsh-sync-modal-sub", children: subtitle }) : null
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-sync-modal-head", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { style: { minWidth: 0 }, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h3", { className: "dsh-sync-modal-title", children: title }),
+                subtitle ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "dsh-sync-modal-sub", children: subtitle }) : null
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("button", { ref: closeRef, type: "button", className: "dsh-sync-btn is-ghost is-icon", "aria-label": t("close"), title: t("close"), onClick: onClose, disabled: busy, children: "\u2715" })
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { ref: closeRef, type: "button", className: "dsh-sync-btn is-ghost is-icon", "aria-label": t("close"), title: t("close"), onClick: onClose, disabled: busy, children: "\u2715" })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "dsh-sync-modal-body", children }),
-            footer ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "dsh-sync-modal-foot", children: footer }) : null
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-sync-modal-body", children }),
+            footer ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-sync-modal-foot", children: footer }) : null
           ]
         }
       )
@@ -1150,7 +1298,7 @@ function Modal({ title, subtitle, onClose, wide = false, children, footer, busy 
 
 // src/client/components/DataDiff.jsx
 var import_react3 = require("react");
-var import_jsx_runtime3 = require("react/jsx-runtime");
+var import_jsx_runtime5 = require("react/jsx-runtime");
 var STATUS_LABEL = {
   equal: "dataFileEqual",
   "remote-only": "dataFileRemoteOnly",
@@ -1237,18 +1385,18 @@ function DataDiff({ data, passphrase, syncSecrets, busy, onSubmit }) {
     onSubmit(conflictish ? "resolve-data" : "apply-data", payload);
   };
   if (files.length === 0) {
-    return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dsh-sync-notice", children: t("dataEmpty") });
+    return /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "dsh-sync-notice", children: t("dataEmpty") });
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { style: { display: "flex", flexDirection: "column", gap: 10 }, children: [
-    data?.passphraseError === "bad-passphrase" ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dsh-sync-notice is-warn", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { children: t("badPassphraseDataNote") }) }) : anyLocked ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dsh-sync-notice is-warn", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { children: t("lockedNote") }),
-      !syncSecrets ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { style: { marginTop: 4 }, children: t("secretSyncDisabledNote") }) : null
+  return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { style: { display: "flex", flexDirection: "column", gap: 10 }, children: [
+    data?.passphraseError === "bad-passphrase" ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "dsh-sync-notice is-warn", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { children: t("badPassphraseDataNote") }) }) : anyLocked ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "dsh-sync-notice is-warn", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { children: t("lockedNote") }),
+      !syncSecrets ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { style: { marginTop: 4 }, children: t("secretSyncDisabledNote") }) : null
     ] }) }) : null,
-    data?.remoteSecretsEncrypted && data?.remoteSecretsFingerprint ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dsh-sync-notice", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
+    data?.remoteSecretsEncrypted && data?.remoteSecretsFingerprint ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "dsh-sync-notice", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
       t("cipherFingerprintNote", { fp: data.remoteSecretsFingerprint }),
       " \xB7 ",
       fpMatch,
-      data?.baseSecretsFingerprint ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "dsh-sync-sub", children: [
+      data?.baseSecretsFingerprint ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "dsh-sync-sub", children: [
         " (",
         t("baseValue"),
         ": ",
@@ -1256,29 +1404,29 @@ function DataDiff({ data, passphrase, syncSecrets, busy, onSubmit }) {
         ")"
       ] }) : null
     ] }) }) : null,
-    data?.secretsOmitted > 0 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dsh-sync-notice", children: t("dataSecretsOmitted", { count: data.secretsOmitted }) }) : null,
-    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { style: { display: "flex", flexDirection: "column", gap: 8 }, children: files.map((f) => {
+    data?.secretsOmitted > 0 ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "dsh-sync-notice", children: t("dataSecretsOmitted", { count: data.secretsOmitted }) }) : null,
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { style: { display: "flex", flexDirection: "column", gap: 8 }, children: files.map((f) => {
       const choice = choices[f.path] || "";
       const lm = f.localMeta;
       const rm = f.remoteMeta;
       const canMerge = !!f.canMerge && f.status !== "equal" && !f.secret && !f.binary;
-      return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dsh-sync-file", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dsh-sync-file-head", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "dsh-sync-file-path", children: f.path }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: `dsh-sync-badge is-${STATUS_TONE[f.status] || "muted"}`, children: t(STATUS_LABEL[f.status] || f.status) }),
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "dsh-sync-sub", children: [
+      return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-sync-file", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-sync-file-head", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "dsh-sync-file-path", children: f.path }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: `dsh-sync-badge is-${STATUS_TONE[f.status] || "muted"}`, children: t(STATUS_LABEL[f.status] || f.status) }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "dsh-sync-sub", children: [
             lm ? `${t("localVersion")} ${fmtSize(lm.size)}${lm.secret ? ` \xB7 ${t("secretHidden")}` : ""}` : t("missing"),
             " \xB7 ",
             rm ? `${t("remoteVersion")} ${fmtSize(rm.size)}${rm.encrypted ? ` \xB7 ${t("encryptedLabel")}` : ""}${rm.locked ? " \u{1F512}" : ""}` : t("missing")
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dsh-sync-file-body", children: [
-          f.secret ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "dsh-sync-hint", children: t("secretFileNote") }) : null,
-          !f.secret && f.binary && f.status !== "equal" ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "dsh-sync-hint", children: t("binaryNoMerge") }) : null,
-          f.large ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "dsh-sync-hint", children: t("fileTooLargeNote") }) : null,
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dsh-sync-choice-row", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dsh-sync-seg", role: "group", "aria-label": `${f.path} choice`, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-sync-file-body", children: [
+          f.secret ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "dsh-sync-hint", children: t("secretFileNote") }) : null,
+          !f.secret && f.binary && f.status !== "equal" ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "dsh-sync-hint", children: t("binaryNoMerge") }) : null,
+          f.large ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "dsh-sync-hint", children: t("fileTooLargeNote") }) : null,
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-sync-choice-row", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-sync-seg", role: "group", "aria-label": `${f.path} choice`, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
                 "button",
                 {
                   type: "button",
@@ -1289,7 +1437,7 @@ function DataDiff({ data, passphrase, syncSecrets, busy, onSubmit }) {
                   children: t("chooseLocal")
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
                 "button",
                 {
                   type: "button",
@@ -1302,7 +1450,7 @@ function DataDiff({ data, passphrase, syncSecrets, busy, onSubmit }) {
                 }
               )
             ] }),
-            canMerge ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+            canMerge ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
               "button",
               {
                 type: "button",
@@ -1313,15 +1461,15 @@ function DataDiff({ data, passphrase, syncSecrets, busy, onSubmit }) {
                 children: t("mergeEdit")
               }
             ) : null,
-            !choice ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "dsh-sync-hint", style: { color: "var(--dsh-sync-warn)" }, children: t("fileConflictUnresolved") }) : null
+            !choice ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "dsh-sync-hint", style: { color: "var(--dsh-sync-warn)" }, children: t("fileConflictUnresolved") }) : null
           ] }),
-          choice === "merged" && canMerge ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dsh-sync-merge-editor", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dsh-sync-choice-row", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", className: "dsh-sync-btn is-small", onClick: () => loadText(f.path, f.textLocal ?? ""), disabled: busy, children: t("loadLocal") }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", className: "dsh-sync-btn is-small", onClick: () => loadText(f.path, f.textRemote ?? ""), disabled: busy, children: t("loadRemote") }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "dsh-sync-hint", children: t("mergedContent") })
+          choice === "merged" && canMerge ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-sync-merge-editor", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-sync-choice-row", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "dsh-sync-btn is-small", onClick: () => loadText(f.path, f.textLocal ?? ""), disabled: busy, children: t("loadLocal") }),
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "dsh-sync-btn is-small", onClick: () => loadText(f.path, f.textRemote ?? ""), disabled: busy, children: t("loadRemote") }),
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "dsh-sync-hint", children: t("mergedContent") })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
               "textarea",
               {
                 className: "dsh-sync-textarea",
@@ -1334,41 +1482,42 @@ function DataDiff({ data, passphrase, syncSecrets, busy, onSubmit }) {
               }
             )
           ] }) : null,
-          !f.secret && Array.isArray(f.lineDiff) && f.lineDiff.length > 0 && f.status !== "equal" ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("details", { className: "dsh-sync-diff-toggle", open: f.status === "conflict" || f.status === "remote-changed" || f.status === "remote-only", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("summary", { children: t("lineDiffTitle") }),
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dsh-sync-line-diff", style: { marginTop: 6 }, role: "group", "aria-label": `${t("lineDiffTitle")}: ${f.path}`, children: f.lineDiff.map((ln, i) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: `dsh-sync-line${ln.t === "+" ? " is-add" : ln.t === "-" ? " is-del" : ""}`, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "ln", children: ln.a ?? "" }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "ln", children: ln.b ?? "" }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "sign", children: ln.t === " " ? " " : ln.t }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: ln.text })
+          !f.secret && Array.isArray(f.lineDiff) && f.lineDiff.length > 0 && f.status !== "equal" ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("details", { className: "dsh-sync-diff-toggle", open: f.status === "conflict" || f.status === "remote-changed" || f.status === "remote-only", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("summary", { children: t("lineDiffTitle") }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "dsh-sync-line-diff", style: { marginTop: 6 }, role: "group", "aria-label": `${t("lineDiffTitle")}: ${f.path}`, children: f.lineDiff.map((ln, i) => /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: `dsh-sync-line${ln.t === "+" ? " is-add" : ln.t === "-" ? " is-del" : ""}`, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "ln", children: ln.a ?? "" }),
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "ln", children: ln.b ?? "" }),
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "sign", children: ln.t === " " ? " " : ln.t }),
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: ln.text })
             ] }, i)) })
           ] }) : null
         ] })
       ] }, f.path);
     }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dsh-sync-bottom-actions", style: { justifyContent: "flex-end", paddingTop: 4 }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", className: "dsh-sync-btn", onClick: () => setAll("local"), disabled: busy, children: t("useLocalAllData") }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", className: "dsh-sync-btn", onClick: () => setAll("remote"), disabled: busy, children: t("useRemoteAllData") }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", className: "dsh-sync-btn is-primary", onClick: apply2, disabled: busy || unresolved > 0, children: t("applySelectedFiles") })
+    /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-sync-bottom-actions", style: { justifyContent: "flex-end", paddingTop: 4 }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "dsh-sync-btn", onClick: () => setAll("local"), disabled: busy, children: t("useLocalAllData") }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "dsh-sync-btn", onClick: () => setAll("remote"), disabled: busy, children: t("useRemoteAllData") }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "dsh-sync-btn is-primary", onClick: apply2, disabled: busy || unresolved > 0, children: t("applySelectedFiles") })
     ] }),
-    unresolved > 0 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "dsh-sync-hint", style: { color: "var(--dsh-sync-warn)", textAlign: "right" }, children: missingChoice.length > 0 ? t("fileConflictUnresolved") : t("passphraseRequired") }) : null
+    unresolved > 0 ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "dsh-sync-hint", style: { color: "var(--dsh-sync-warn)", textAlign: "right" }, children: missingChoice.length > 0 ? t("fileConflictUnresolved") : t("passphraseRequired") }) : null
   ] });
 }
 
 // src/client/components/DiffModal.jsx
-var import_jsx_runtime4 = require("react/jsx-runtime");
+var import_jsx_runtime6 = require("react/jsx-runtime");
 function mergeKey(rowId, path) {
   return `${rowId}\0${path}`;
 }
-function ConfigTab({ plugin, list, cfg, passphrase, busy, runAction, reload }) {
+function ConfigTab({ plugin, source, list, cfg, passphrase, busy, runAction, reload }) {
   const t = useT();
+  const isSettingSource = !!source;
   const entries = Array.isArray(cfg.entries) ? cfg.entries : [];
-  const versionMismatch = !!cfg.versionMismatch || cfg.state === "version-conflict" || cfg.forcedByVersion === true;
-  const canUpgrade = !!(list && list.versionCompare === "remote-newer" && list.actions && list.actions.upgrade);
+  const versionMismatch = !source && (!!cfg.versionMismatch || cfg.state === "version-conflict" || cfg.forcedByVersion === true);
+  const canUpgrade = !source && !!(list && list.versionCompare === "remote-newer" && list.actions && list.actions.upgrade);
   const [choices, setChoices] = (0, import_react4.useState)({});
   (0, import_react4.useEffect)(() => {
     setChoices({});
-  }, [plugin, cfg.localHash, cfg.remoteHash]);
+  }, [plugin, source, cfg.localHash, cfg.remoteHash]);
   const fieldChoices = (0, import_react4.useMemo)(() => {
     const out = {};
     for (const entry of entries) {
@@ -1394,7 +1543,8 @@ function ConfigTab({ plugin, list, cfg, passphrase, busy, runAction, reload }) {
   const setAllRemote = () => setChoices({});
   const run = (payload) => {
     if (busy) return;
-    runAction({ ...payload, plugin, passphrase: passphrase || "" }, { onSuccess: () => reload() });
+    const target = source ? { source } : { plugin };
+    runAction({ ...payload, ...target, passphrase: passphrase || "" }, { onSuccess: () => reload() });
   };
   const runMerge = () => {
     if (versionMismatch) run({ action: "resolve-version", decision: "merge", fieldChoices });
@@ -1427,82 +1577,89 @@ function ConfigTab({ plugin, list, cfg, passphrase, busy, runAction, reload }) {
     if (sc.fingerprintMatchesBase === false) return `${t("cipherDiffersFromBase")}`;
     return `${t("cipherNoBase")}`;
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { style: { display: "flex", flexDirection: "column", gap: 10 }, children: [
-    cfg.remoteSecretsEncrypted ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: `dsh-sync-notice ${sc.state === "equal" ? "is-info" : sc.state === "different" || sc.state === "bad-passphrase" ? "is-warn" : "is-info"}`, children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { children: [
-      sc.state === "bad-passphrase" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { children: t("badPassphraseConfigNote") }) : sc.state === "different" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { children: t("configSecretsDifferent", { paths: (sc.paths || []).slice(0, 20).join(", ") || "\u2014" }) }) : sc.state === "equal" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { children: t("configSecretsEqualNote") }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { children: t("remoteSecretsNote") }),
-      sc.remoteFingerprint ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-sync-sub", style: { marginTop: 3 }, children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { style: { display: "flex", flexDirection: "column", gap: 10 }, children: [
+    isSettingSource && (cfg.requiresRestart || list && list.requiresRestart) ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "dsh-sync-notice is-warn", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { children: t("restartRequiredNotice") }) }) : null,
+    cfg.helpKey ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "dsh-sync-notice is-info", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { style: { display: "flex", alignItems: "flex-start", gap: 6 }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(HelpTip, { text: t(cfg.helpKey) }),
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: t(cfg.helpKey) })
+    ] }) }) : null,
+    cfg.remoteSecretsEncrypted ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: `dsh-sync-notice ${sc.state === "equal" ? "is-info" : sc.state === "different" || sc.state === "bad-passphrase" ? "is-warn" : "is-info"}`, children: /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { children: [
+      sc.state === "bad-passphrase" ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { children: t("badPassphraseConfigNote") }) : sc.state === "different" ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { children: t("configSecretsDifferent", { paths: (sc.paths || []).slice(0, 20).join(", ") || "\u2014" }) }) : sc.state === "equal" ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { children: t("configSecretsEqualNote") }) : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { children: t("remoteSecretsNote") }),
+      sc.remoteFingerprint ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dsh-sync-sub", style: { marginTop: 3 }, children: [
         t("cipherFingerprintNote", { fp: sc.remoteFingerprint }),
         " \xB7 ",
         fpText(sc.remoteFingerprint)
       ] }) : null
     ] }) }) : null,
-    unsyncable.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-sync-notice is-warn", children: t("unsyncableNotice", { rows: unsyncable.map((u) => `${u.rowId || "?"}${u.reason ? ` (${u.reason})` : ""}`).join(", ") }) }) : null,
-    secretList.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-sync-notice", children: t("secretPathsNotice", { paths: secretList.slice(0, 20).join(", ") }) }) : null,
-    versionMismatch ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-sync-notice is-danger", role: "alert", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { children: list && list.local && list.remote ? t("versionBanner", { local: list.local.version ?? "?", remote: list.remote.version ?? "?" }) : t("versionBannerNoLocal") }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-sync-bottom-actions", children: [
-        canUpgrade ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", className: "dsh-sync-btn is-primary", disabled: busy, onClick: () => run({ action: "resolve-version", decision: "upgrade-apply" }), children: t("upgradeApply") }) : null,
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", className: `dsh-sync-btn${canUpgrade ? "" : " is-primary"}`, disabled: busy, onClick: () => run({ action: "resolve-version", decision: "use-remote" }), children: t("useRemoteNoUpgrade") }),
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", className: "dsh-sync-btn", disabled: busy, onClick: () => run({ action: "resolve-version", decision: "keep-local" }), children: t("keepLocal") })
+    unsyncable.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "dsh-sync-notice is-warn", children: t("unsyncableNotice", { rows: unsyncable.map((u) => `${u.rowId || "?"}${u.reason ? ` (${u.reason})` : ""}`).join(", ") }) }) : null,
+    secretList.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "dsh-sync-notice", children: t("secretPathsNotice", { paths: secretList.slice(0, 20).join(", ") }) }) : null,
+    versionMismatch ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dsh-sync-notice is-danger", role: "alert", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { children: !isSettingSource && list && list.local && list.remote ? t("versionBanner", { local: list.local.version ?? "?", remote: list.remote.version ?? "?" }) : t("versionBannerNoLocal") }),
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dsh-sync-bottom-actions", children: [
+        canUpgrade ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "dsh-sync-btn is-primary", disabled: busy, onClick: () => run({ action: "resolve-version", decision: "upgrade-apply" }), children: t("upgradeApply") }) : null,
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: `dsh-sync-btn${canUpgrade ? "" : " is-primary"}`, disabled: busy, onClick: () => run({ action: "resolve-version", decision: "use-remote" }), children: t("useRemoteNoUpgrade") }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "dsh-sync-btn", disabled: busy, onClick: () => run({ action: "resolve-version", decision: "keep-local" }), children: t("keepLocal") })
       ] })
     ] }) : null,
-    entries.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-sync-notice", children: t("configEmpty") }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { style: { display: "flex", flexDirection: "column", gap: 10 }, children: [
-      !versionMismatch && cfg.conflict ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-sync-notice is-danger", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { children: remoteMissing ? t("remoteDeletedBanner") : t("stateConfigConflict") }),
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-sync-bottom-actions", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", className: "dsh-sync-btn", disabled: busy, onClick: () => runWhole("local"), children: t("useLocalAll") }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", className: "dsh-sync-btn is-primary", disabled: busy, onClick: () => runWhole("remote"), children: remoteMissing ? t("removeLocalConfig") : t("useRemoteAll") })
+    entries.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "dsh-sync-notice", children: t("configEmpty") }) : /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { style: { display: "flex", flexDirection: "column", gap: 10 }, children: [
+      !versionMismatch && cfg.conflict ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dsh-sync-notice is-danger", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { children: remoteMissing ? isSettingSource ? t("remoteDeletedBannerSetting") : t("remoteDeletedBanner") : t("stateConfigConflict") }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dsh-sync-bottom-actions", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "dsh-sync-btn", disabled: busy, onClick: () => runWhole("local"), children: t("useLocalAll") }),
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "dsh-sync-btn is-primary", disabled: busy, onClick: () => runWhole("remote"), children: remoteMissing ? isSettingSource ? t("removeLocalSetting") : t("removeLocalConfig") : t("useRemoteAll") })
         ] })
       ] }) : null,
-      remoteMissing ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-sync-notice is-info", children: t("remoteMissingHint") }) : null,
+      remoteMissing ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "dsh-sync-notice is-info", children: isSettingSource ? t("remoteMissingHintSetting") : t("remoteMissingHint") }) : null,
       entries.map((entry) => {
         const rowId = entry.rowId;
         const diffs = Array.isArray(entry.diffs) ? entry.diffs : [];
         const localText = entry.localPresent ? prettyJson(entry.localEffective ?? {}) : "";
         const remoteText = entry.remotePresent ? prettyJson(entry.remoteEffective ?? {}) : "";
         const codeRows = localText !== remoteText ? sideBySideRows(localText, remoteText) : [];
-        return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-sync-entry", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-sync-entry-head", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { children: [
+        const entryHelp = isSettingSource ? settingEntryDescription(t, rowId, cfg.sourceKind) : "";
+        return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dsh-sync-entry", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dsh-sync-entry-head", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { children: [
               t("rowId"),
               ": ",
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("b", { children: rowId })
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("b", { children: rowId }),
+              entryHelp ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(HelpTip, { text: entryHelp }) : null
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { children: [
               t("moduleName"),
               ": ",
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("b", { children: entry.moduleName ?? "?" })
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("b", { children: entry.moduleName ?? "?" })
             ] }),
-            !entry.localPresent ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-sync-badge is-info", children: t("badgeRemoteOnly") }) : null,
-            !entry.remotePresent ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-sync-badge is-neutral", children: t("badgeLocalOnlyNoRemote") }) : null,
-            entry.hasSecretDiff ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-sync-badge is-warn", children: t("secretValueChanged") }) : null
+            !entry.localPresent ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "dsh-sync-badge is-info", children: t("badgeRemoteOnly") }) : null,
+            !entry.remotePresent ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "dsh-sync-badge is-neutral", children: t("badgeLocalOnlyNoRemote") }) : null,
+            entry.hasSecretDiff ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "dsh-sync-badge is-warn", children: t("secretValueChanged") }) : null
           ] }),
-          diffs.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-sync-sub", style: { padding: "8px 10px" }, children: t("configEmpty") }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
-            codeRows.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-sync-code-diff", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("table", { className: "dsh-sync-code-table", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("tr", { children: [
-                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("th", { children: t("localValue") }),
-                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("th", { children: t("remoteValue") })
+          diffs.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "dsh-sync-sub", style: { padding: "8px 10px" }, children: t("configEmpty") }) : /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
+            codeRows.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "dsh-sync-code-diff", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("table", { className: "dsh-sync-code-table", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("tr", { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("th", { children: t("localValue") }),
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("th", { children: t("remoteValue") })
               ] }) }),
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("tbody", { children: codeRows.map((r, i) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("tr", { children: [
-                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("td", { className: `dsh-sync-code-cell${r.left ? ` is-${r.left.kind}` : " is-empty"}`, children: r.left ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-sync-code-line", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "ln", children: r.left.no ?? "" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "code", children: r.left.text === "" ? " " : r.left.text })
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("tbody", { children: codeRows.map((r, i) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("tr", { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("td", { className: `dsh-sync-code-cell${r.left ? ` is-${r.left.kind}` : " is-empty"}`, children: r.left ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dsh-sync-code-line", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "ln", children: r.left.no ?? "" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "code", children: r.left.text === "" ? " " : r.left.text })
                 ] }) : null }),
-                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("td", { className: `dsh-sync-code-cell${r.right ? ` is-${r.right.kind}` : " is-empty"}`, children: r.right ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-sync-code-line", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "ln", children: r.right.no ?? "" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "code", children: r.right.text === "" ? " " : r.right.text })
+                /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("td", { className: `dsh-sync-code-cell${r.right ? ` is-${r.right.kind}` : " is-empty"}`, children: r.right ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dsh-sync-code-line", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "ln", children: r.right.no ?? "" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "code", children: r.right.text === "" ? " " : r.right.text })
                 ] }) : null })
               ] }, i)) })
-            ] }) }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-sync-sub", style: { padding: "8px 10px" }, children: t("configSecretsOnlyDiff") }),
-            !remoteMissing ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-sync-config-fields", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-sync-config-fields-title", children: t("configFieldChoices") }),
+            ] }) }) : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "dsh-sync-sub", style: { padding: "8px 10px" }, children: t("configSecretsOnlyDiff") }),
+            !remoteMissing ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dsh-sync-config-fields", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "dsh-sync-config-fields-title", children: t("configFieldChoices") }),
               diffs.map((d) => {
                 const local = choices[mergeKey(rowId, d.path)] === "local";
-                return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-sync-config-field", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-sync-path", children: d.path === "" ? "(root)" : d.path }),
-                  d.secret ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-sync-badge is-warn", children: t("secretValueChanged") }) : null,
-                  /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-sync-seg", role: "group", "aria-label": `${d.path} merge choice`, children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+                return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dsh-sync-config-field", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "dsh-sync-path", children: d.path === "" ? "(root)" : d.path }),
+                  d.secret ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "dsh-sync-badge is-warn", children: t("secretValueChanged") }) : null,
+                  /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dsh-sync-seg", role: "group", "aria-label": `${d.path} merge choice`, children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
                       "button",
                       {
                         type: "button",
@@ -1513,7 +1670,7 @@ function ConfigTab({ plugin, list, cfg, passphrase, busy, runAction, reload }) {
                         children: t("fieldLocal")
                       }
                     ),
-                    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+                    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
                       "button",
                       {
                         type: "button",
@@ -1525,7 +1682,7 @@ function ConfigTab({ plugin, list, cfg, passphrase, busy, runAction, reload }) {
                       }
                     )
                   ] }),
-                  !d.secret ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: "dsh-sync-sub dsh-sync-config-field-values", children: [
+                  !d.secret ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "dsh-sync-sub dsh-sync-config-field-values", children: [
                     formatValue(d.local, t),
                     " \u2192 ",
                     formatValue(d.remote, t)
@@ -1536,32 +1693,33 @@ function ConfigTab({ plugin, list, cfg, passphrase, busy, runAction, reload }) {
           ] })
         ] }, rowId);
       }),
-      !remoteMissing ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "dsh-sync-hint", children: t("mergeHint") }),
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-sync-bottom-actions", style: { justifyContent: "flex-end" }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("button", { type: "button", className: "dsh-sync-btn is-small", onClick: setAllLocal, disabled: busy || !canMerge, children: [
+      !remoteMissing ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "dsh-sync-hint", children: t("mergeHint") }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dsh-sync-bottom-actions", style: { justifyContent: "flex-end" }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("button", { type: "button", className: "dsh-sync-btn is-small", onClick: setAllLocal, disabled: busy || !canMerge, children: [
             t("fieldLocal"),
             " \xD7 ",
             t("useLocalAll")
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("button", { type: "button", className: "dsh-sync-btn is-small", onClick: setAllRemote, disabled: busy || !canMerge, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("button", { type: "button", className: "dsh-sync-btn is-small", onClick: setAllRemote, disabled: busy || !canMerge, children: [
             t("fieldRemote"),
             " \xD7 ",
             t("useRemoteAll")
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", className: "dsh-sync-btn is-primary", onClick: runMerge, disabled: busy || !canMerge, children: t("applySelectedFields") })
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "dsh-sync-btn is-primary", onClick: runMerge, disabled: busy || !canMerge, children: t("applySelectedFields") })
         ] })
       ] }) : null,
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-sync-bottom-actions", style: { justifyContent: "flex-end" }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", className: "dsh-sync-btn is-small", disabled: busy, onClick: () => runWhole("local"), children: t("useLocalAll") }),
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", className: "dsh-sync-btn is-small", disabled: busy, onClick: () => runWhole("remote"), children: remoteMissing ? t("removeLocalConfig") : t("useRemoteAll") })
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dsh-sync-bottom-actions", style: { justifyContent: "flex-end" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "dsh-sync-btn is-small", disabled: busy, onClick: () => runWhole("local"), children: t("useLocalAll") }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "dsh-sync-btn is-small", disabled: busy, onClick: () => runWhole("remote"), children: remoteMissing ? isSettingSource ? t("removeLocalSetting") : t("removeLocalConfig") : t("useRemoteAll") })
       ] })
     ] })
   ] });
 }
-function DiffModal({ plugin, initialTab, passphrase, syncSecrets, busy: externalBusy = false, onClose, runAction, onChanged }) {
+function DiffModal({ plugin, source, initialTab, passphrase, syncSecrets, busy: externalBusy = false, onClose, runAction, onChanged }) {
   const t = useT();
-  const [tab, setTab] = (0, import_react4.useState)(initialTab === "data" ? "data" : "config");
+  const isSettingSource = !!source;
+  const [tab, setTab] = (0, import_react4.useState)(isSettingSource || initialTab !== "data" ? "config" : "data");
   const [state, setState] = (0, import_react4.useState)({ phase: "loading", diff: null, error: null });
   const alive = (0, import_react4.useRef)(true);
   const seq = (0, import_react4.useRef)(0);
@@ -1569,21 +1727,22 @@ function DiffModal({ plugin, initialTab, passphrase, syncSecrets, busy: external
     const mine = ++seq.current;
     setState((prev) => ({ ...prev, phase: "loading", error: null }));
     try {
-      const res = await api("diff", { plugin, passphrase: typeof pw === "string" ? pw : "" });
+      const target = source ? { source } : { plugin };
+      const res = await api("diff", { ...target, passphrase: typeof pw === "string" ? pw : "" });
       if (!alive.current || mine !== seq.current) return;
       setState({ phase: "ready", diff: res && res.diff ? res.diff : null, error: null });
     } catch (err2) {
       if (!alive.current || mine !== seq.current) return;
       setState({ phase: "error", diff: null, error: err2 });
     }
-  }, [plugin]);
+  }, [plugin, source]);
   (0, import_react4.useEffect)(() => {
     alive.current = true;
     loadDiff(passphrase);
     return () => {
       alive.current = false;
     };
-  }, [plugin]);
+  }, [plugin, source]);
   const diff = state.diff;
   const list = diff ? diff.list : null;
   const cfg = diff ? diff.config : null;
@@ -1595,19 +1754,21 @@ function DiffModal({ plugin, initialTab, passphrase, syncSecrets, busy: external
   }, [loadDiff, onChanged, passphrase]);
   const busy = loading || !!externalBusy;
   const err = state.phase === "error" ? state.error : null;
-  return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+  const targetName = list ? list.labelKey ? t(list.labelKey) : list.name || source || plugin : source || plugin;
+  const modalTitle = `${targetName} \xB7 ${tab === "data" ? t("modalData") : t("modalConfig")}`;
+  return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(
     Modal,
     {
-      title: `${list ? list.name : plugin} \xB7 ${tab === "data" ? t("modalData") : t("modalConfig")}`,
+      title: modalTitle,
       subtitle: t("title"),
       onClose,
       wide: true,
       busy,
-      footer: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_jsx_runtime4.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", className: "dsh-sync-btn", onClick: onClose, children: t("close") }) }),
+      footer: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(import_jsx_runtime6.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "dsh-sync-btn", onClick: onClose, children: t("close") }) }),
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { style: { display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center", justifyContent: "space-between" }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-sync-tabs", role: "tablist", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { style: { display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center", justifyContent: "space-between" }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dsh-sync-tabs", role: "tablist", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
               "button",
               {
                 type: "button",
@@ -1618,7 +1779,7 @@ function DiffModal({ plugin, initialTab, passphrase, syncSecrets, busy: external
                 children: t("modalConfig")
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+            !isSettingSource ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
               "button",
               {
                 type: "button",
@@ -1628,32 +1789,33 @@ function DiffModal({ plugin, initialTab, passphrase, syncSecrets, busy: external
                 onClick: () => setTab("data"),
                 children: t("modalData")
               }
-            )
+            ) : null
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-sync-passphrase", style: { padding: 0, border: "none", background: "transparent" }, children: [
-            passphrase ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: "dsh-sync-hint", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dsh-sync-passphrase", style: { padding: 0, border: "none", background: "transparent" }, children: [
+            passphrase ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "dsh-sync-hint", children: [
               t("passphrase"),
               ": ",
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("b", { children: t("passphraseSet") })
-            ] }) : syncSecrets ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-sync-hint", children: t("passphraseNotSetHint") }) : null,
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", className: "dsh-sync-btn is-small", onClick: () => loadDiff(passphrase), disabled: loading, children: t("reloadDiffShort") })
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("b", { children: t("passphraseSet") })
+            ] }) : syncSecrets ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "dsh-sync-hint", children: t("passphraseNotSetHint") }) : null,
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "dsh-sync-btn is-small", onClick: () => loadDiff(passphrase), disabled: loading, children: t("reloadDiffShort") })
           ] })
         ] }),
-        loading ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-sync-loading", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-sync-spinner", "aria-hidden": "true" }),
+        loading ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dsh-sync-loading", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "dsh-sync-spinner", "aria-hidden": "true" }),
           t("loadingDiff")
         ] }) : null,
-        err ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-sync-notice is-danger", role: "alert", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-sync-notice-title", children: t("diffFailed") }),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { children: errorText(t, err) })
+        err ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dsh-sync-notice is-danger", role: "alert", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "dsh-sync-notice-title", children: t("diffFailed") }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { children: errorText(t, err) })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", className: "dsh-sync-btn", onClick: () => loadDiff(passphrase), children: t("retry") })
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "dsh-sync-btn", onClick: () => loadDiff(passphrase), children: t("retry") })
         ] }) : null,
-        !err && !loading && tab === "config" && cfg ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+        !err && !loading && tab === "config" && cfg ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
           ConfigTab,
           {
             plugin,
+            source,
             list,
             cfg,
             passphrase,
@@ -1662,7 +1824,7 @@ function DiffModal({ plugin, initialTab, passphrase, syncSecrets, busy: external
             reload
           }
         ) : null,
-        !err && !loading && tab === "data" && data ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+        !isSettingSource && !err && !loading && tab === "data" && data ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
           DataDiff,
           {
             data,
@@ -1684,7 +1846,7 @@ function DiffModal({ plugin, initialTab, passphrase, syncSecrets, busy: external
 
 // src/client/components/SettingsModal.jsx
 var import_react5 = require("react");
-var import_jsx_runtime5 = require("react/jsx-runtime");
+var import_jsx_runtime7 = require("react/jsx-runtime");
 function delay(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
@@ -1729,50 +1891,50 @@ function SettingsModal({ status, passphrase, onPassphraseChange, onClose, onSave
       setError(errorText(t, err));
     }
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
     Modal,
     {
       title: t("settingsTitle"),
       onClose,
       busy: saving,
-      footer: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "dsh-sync-btn", onClick: onClose, disabled: saving, children: t("cancel") }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("button", { type: "button", className: "dsh-sync-btn is-primary", onClick: save, disabled: saving, children: [
-          saving ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "dsh-sync-spinner", "aria-hidden": "true" }) : null,
+      footer: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: "dsh-sync-btn", onClick: onClose, disabled: saving, children: t("cancel") }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("button", { type: "button", className: "dsh-sync-btn is-primary", onClick: save, disabled: saving, children: [
+          saving ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "dsh-sync-spinner", "aria-hidden": "true" }) : null,
           saving ? t("saving") : t("save")
         ] })
       ] }),
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-sync-field", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("label", { htmlFor: "dsh-sync-set-giturl", children: t("gitUrl") }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("input", { id: "dsh-sync-set-giturl", className: "dsh-sync-input", type: "text", spellCheck: false, value: form.gitUrl, onChange: (e) => setField("gitUrl", e.target.value), disabled: saving }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "dsh-sync-hint", children: t("gitUrlHint") })
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dsh-sync-field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("label", { htmlFor: "dsh-sync-set-giturl", children: t("gitUrl") }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { id: "dsh-sync-set-giturl", className: "dsh-sync-input", type: "text", spellCheck: false, value: form.gitUrl, onChange: (e) => setField("gitUrl", e.target.value), disabled: saving }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "dsh-sync-hint", children: t("gitUrlHint") })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-sync-field", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("label", { htmlFor: "dsh-sync-set-branch", children: t("branchLabel") }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("input", { id: "dsh-sync-set-branch", className: "dsh-sync-input", type: "text", spellCheck: false, value: form.branch, onChange: (e) => setField("branch", e.target.value), disabled: saving })
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dsh-sync-field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("label", { htmlFor: "dsh-sync-set-branch", children: t("branchLabel") }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { id: "dsh-sync-set-branch", className: "dsh-sync-input", type: "text", spellCheck: false, value: form.branch, onChange: (e) => setField("branch", e.target.value), disabled: saving })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-sync-field", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("label", { htmlFor: "dsh-sync-set-subdir", children: t("subdirLabel") }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("input", { id: "dsh-sync-set-subdir", className: "dsh-sync-input", type: "text", spellCheck: false, value: form.subdir, onChange: (e) => setField("subdir", e.target.value), disabled: saving })
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dsh-sync-field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("label", { htmlFor: "dsh-sync-set-subdir", children: t("subdirLabel") }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { id: "dsh-sync-set-subdir", className: "dsh-sync-input", type: "text", spellCheck: false, value: form.subdir, onChange: (e) => setField("subdir", e.target.value), disabled: saving })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-sync-field", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("label", { htmlFor: "dsh-sync-set-ssh", children: t("sshKeyPath") }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("input", { id: "dsh-sync-set-ssh", className: "dsh-sync-input", type: "text", spellCheck: false, value: form.sshKeyPath, onChange: (e) => setField("sshKeyPath", e.target.value), disabled: saving })
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dsh-sync-field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("label", { htmlFor: "dsh-sync-set-ssh", children: t("sshKeyPath") }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { id: "dsh-sync-set-ssh", className: "dsh-sync-input", type: "text", spellCheck: false, value: form.sshKeyPath, onChange: (e) => setField("sshKeyPath", e.target.value), disabled: saving })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-sync-field", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("label", { htmlFor: "dsh-sync-set-cache", children: t("cacheDir") }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("input", { id: "dsh-sync-set-cache", className: "dsh-sync-input", type: "text", spellCheck: false, value: form.cacheDir, onChange: (e) => setField("cacheDir", e.target.value), disabled: saving }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "dsh-sync-hint", children: t("cacheDirHint") })
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dsh-sync-field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("label", { htmlFor: "dsh-sync-set-cache", children: t("cacheDir") }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { id: "dsh-sync-set-cache", className: "dsh-sync-input", type: "text", spellCheck: false, value: form.cacheDir, onChange: (e) => setField("cacheDir", e.target.value), disabled: saving }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "dsh-sync-hint", children: t("cacheDirHint") })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { className: "dsh-sync-checkline", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("input", { type: "checkbox", checked: !!form.syncSecrets, onChange: (e) => setField("syncSecrets", e.target.checked), disabled: saving }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: t("syncSecrets") })
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("label", { className: "dsh-sync-checkline", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { type: "checkbox", checked: !!form.syncSecrets, onChange: (e) => setField("syncSecrets", e.target.checked), disabled: saving }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: t("syncSecrets") })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "dsh-sync-hint", children: t("syncSecretsHint") }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-sync-field", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("label", { htmlFor: "dsh-sync-set-pass", children: t("passphrase") }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "dsh-sync-hint", children: t("syncSecretsHint") }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "dsh-sync-field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("label", { htmlFor: "dsh-sync-set-pass", children: t("passphrase") }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
             "input",
             {
               id: "dsh-sync-set-pass",
@@ -1786,10 +1948,10 @@ function SettingsModal({ status, passphrase, onPassphraseChange, onClose, onSave
               disabled: saving
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "dsh-sync-hint", children: t("passphraseInSettingsHint") })
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "dsh-sync-hint", children: t("passphraseInSettingsHint") })
         ] }),
-        error ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "dsh-sync-notice is-danger", role: "alert", children: error }) : null,
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "dsh-sync-hint", children: t("settingsNote") })
+        error ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "dsh-sync-notice is-danger", role: "alert", children: error }) : null,
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "dsh-sync-hint", children: t("settingsNote") })
       ]
     }
   );
@@ -1797,19 +1959,19 @@ function SettingsModal({ status, passphrase, onPassphraseChange, onClose, onSave
 
 // src/client/components/UploadPreviewModal.jsx
 var import_react6 = require("react");
-var import_jsx_runtime6 = require("react/jsx-runtime");
+var import_jsx_runtime8 = require("react/jsx-runtime");
 function ChangeGroup({ label, items }) {
   if (!Array.isArray(items) || items.length === 0) return null;
   const shown = items.slice(0, 100);
-  return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dsh-sync-upload-group", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dsh-sync-upload-group-title", children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "dsh-sync-upload-group", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "dsh-sync-upload-group-title", children: [
       label,
       " (",
       items.length,
       ")"
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("ul", { className: "dsh-sync-upload-items", children: shown.map((it, i) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("li", { children: String(it) }, i)) }),
-    items.length > shown.length ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dsh-sync-hint", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("ul", { className: "dsh-sync-upload-items", children: shown.map((it, i) => /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("li", { children: String(it) }, i)) }),
+    items.length > shown.length ? /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "dsh-sync-hint", children: [
       "\u2026 +",
       items.length - shown.length
     ] }) : null
@@ -1890,14 +2052,17 @@ function UploadPreviewModal({ passphrase, onClose, onDone }) {
   const selectAllConfig = () => {
     const next = { ...selectionRef.current };
     for (const c of choices) {
-      if (c.configEntries > 0) next[c.name] = { ...next[c.name] || {}, config: true };
+      const key = c.key || c.name;
+      if (c.configEntries > 0) next[key] = { ...next[key] || {}, config: true };
     }
     applySelection(next);
   };
   const selectAllData = () => {
     const next = { ...selectionRef.current };
     for (const c of choices) {
-      if (c.dataFiles + c.secretFiles > 0) next[c.name] = { ...next[c.name] || {}, data: true };
+      if (c.kind === "source") continue;
+      const key = c.key || c.name;
+      if (c.dataFiles + c.secretFiles > 0) next[key] = { ...next[key] || {}, data: true };
     }
     applySelection(next);
   };
@@ -1926,38 +2091,41 @@ function UploadPreviewModal({ passphrase, onClose, onDone }) {
   const needsPass = !!(preview && preview.needsPassphrase) || !!(ch && ch.needsPassphrase);
   const dataItems = ch && Array.isArray(ch.dataDetails) ? ch.dataDetails.map((d) => `${d.plugin}: ${d.path} (${d.change})`) : [];
   const configItems = ch && Array.isArray(ch.configDetails) ? ch.configDetails.map((d) => `${d.plugin} (${d.change})`) : [];
+  const settingItems = ch && Array.isArray(ch.settingDetails) ? ch.settingDetails.map((d) => `${d.labelKey ? t(d.labelKey) : d.source} (${d.change})`) : [];
   const numericData = ch ? [`${t("dataFilesAdded")}: ${ch.dataFilesAdded || 0}`, `${t("dataFilesChanged")}: ${ch.dataFilesChanged || 0}`, `${t("dataFilesRemoved")}: ${ch.dataFilesRemoved || 0}`] : [];
   const canUpload = !!ch && !!ch.hasChanges && !loading && !refreshing && !uploading;
   const hasChoices = choices.length > 0;
-  const footer = /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "dsh-sync-btn", onClick: () => fetchPreview(selectionRef.current, { cached: false }), disabled: loading || refreshing || uploading, children: t("previewAgain") }),
-    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "dsh-sync-btn", onClick: onClose, disabled: uploading, children: t("cancel") }),
-    /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("button", { type: "button", className: "dsh-sync-btn is-primary", onClick: doUpload, disabled: !canUpload, children: [
-      uploading || refreshing ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "dsh-sync-spinner", "aria-hidden": "true" }) : null,
+  const footer = /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(import_jsx_runtime8.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { type: "button", className: "dsh-sync-btn", onClick: () => fetchPreview(selectionRef.current, { cached: false }), disabled: loading || refreshing || uploading, children: t("previewAgain") }),
+    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { type: "button", className: "dsh-sync-btn", onClick: onClose, disabled: uploading, children: t("cancel") }),
+    /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("button", { type: "button", className: "dsh-sync-btn is-primary", onClick: doUpload, disabled: !canUpload, children: [
+      uploading || refreshing ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "dsh-sync-spinner", "aria-hidden": "true" }) : null,
       uploading ? t("uploadingNow") : t("uploadConfirm")
     ] })
   ] });
-  return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(Modal, { title: t("uploadTitle"), onClose, busy: uploading, wide: true, footer, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "dsh-sync-hint", children: t("uploadSemantics") }),
-    loading ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dsh-sync-loading", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "dsh-sync-spinner", "aria-hidden": "true" }),
+  return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(Modal, { title: t("uploadTitle"), onClose, busy: uploading, wide: true, footer, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { className: "dsh-sync-hint", children: t("uploadSemantics") }),
+    loading ? /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "dsh-sync-loading", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "dsh-sync-spinner", "aria-hidden": "true" }),
       t("uploadPreparing")
     ] }) : null,
-    error ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "dsh-sync-notice is-danger", role: "alert", children: errorText(t, error) }) : null,
-    hasChoices ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dsh-sync-upload-pick", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dsh-sync-upload-pick-head", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "dsh-sync-upload-group-title", style: { margin: 0 }, children: t("uploadPickTitle") }),
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "dsh-sync-hint", style: { marginTop: 2 }, children: t("uploadPickHint") })
+    error ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "dsh-sync-notice is-danger", role: "alert", children: errorText(t, error) }) : null,
+    hasChoices ? /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "dsh-sync-upload-pick", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "dsh-sync-upload-pick-head", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "dsh-sync-upload-group-title", style: { margin: 0 }, children: t("uploadPickTitle") }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "dsh-sync-hint", style: { marginTop: 2 }, children: t("uploadPickHint") })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dsh-sync-upload-pick-tools", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "dsh-sync-btn is-small", onClick: selectAllConfig, disabled: uploading || refreshing || loading, children: t("uploadPickAllConfig") }),
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "dsh-sync-btn is-small", onClick: selectAllData, disabled: uploading || refreshing || loading, children: t("uploadPickAllData") }),
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "dsh-sync-btn is-small", onClick: clearSelection, disabled: uploading || refreshing || loading || selectedAspectCount === 0, children: t("uploadPickClear") })
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "dsh-sync-upload-pick-tools", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { type: "button", className: "dsh-sync-btn is-small", onClick: selectAllConfig, disabled: uploading || refreshing || loading, children: t("uploadPickAllConfig") }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { type: "button", className: "dsh-sync-btn is-small", onClick: selectAllData, disabled: uploading || refreshing || loading, children: t("uploadPickAllData") }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { type: "button", className: "dsh-sync-btn is-small", onClick: clearSelection, disabled: uploading || refreshing || loading || selectedAspectCount === 0, children: t("uploadPickClear") })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "dsh-sync-upload-pick-list", children: choices.map((c) => {
-        const sel = selection[c.name] || {};
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "dsh-sync-upload-pick-list", children: choices.map((c) => {
+        const key = c.key || c.name;
+        const isSource = c.kind === "source";
+        const sel = selection[key] || {};
         const cfgLocal = c.configEntries > 0;
         const dataLocal = c.dataFiles + c.secretFiles > 0;
         const cfgDisabled = !cfgLocal && c.remoteConfigEntries === 0;
@@ -1965,130 +2133,141 @@ function UploadPreviewModal({ passphrase, onClose, onDone }) {
         const cfgText = cfgLocal ? t("uploadPickConfigCount", { count: c.configEntries }) : t("uploadPickConfigRemoteOnly", { count: c.remoteConfigEntries });
         const dataCount = c.dataFiles + c.secretFiles;
         const dataText = dataLocal ? t("uploadPickDataCount", { count: dataCount }) : t("uploadPickDataRemoteOnly", { count: c.remoteDataFiles });
-        return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dsh-sync-upload-pick-row", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "dsh-sync-upload-pick-name", children: c.name }),
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("label", { className: `dsh-sync-check${cfgDisabled ? " is-disabled" : ""}`, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+        const displayName = c.labelKey ? t(c.labelKey) : c.name;
+        const helpText = isSource && c.helpKey ? t(c.helpKey) : "";
+        return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "dsh-sync-upload-pick-row", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("span", { className: "dsh-sync-upload-pick-name", children: [
+            isSource ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "dsh-sync-badge is-info", style: { marginRight: 6 }, children: t("settingsSectionTitle") }) : null,
+            displayName,
+            helpText ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(HelpTip, { text: helpText }) : null,
+            isSource && c.requiresRestart ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "dsh-sync-badge is-warn", style: { marginLeft: 6 }, children: t("restartRequiredBadge") }) : null
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("label", { className: `dsh-sync-check${cfgDisabled ? " is-disabled" : ""}`, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
               "input",
               {
                 type: "checkbox",
                 checked: !!sel.config,
                 disabled: cfgDisabled || uploading || refreshing || loading,
-                onChange: (e) => toggleAspect(c.name, "config", e.target.checked)
+                onChange: (e) => toggleAspect(key, "config", e.target.checked)
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: cfgText })
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { children: cfgText })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("label", { className: `dsh-sync-check${dataDisabled ? " is-disabled" : ""}`, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+          !isSource ? /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("label", { className: `dsh-sync-check${dataDisabled ? " is-disabled" : ""}`, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
               "input",
               {
                 type: "checkbox",
                 checked: !!sel.data,
                 disabled: dataDisabled || uploading || refreshing || loading,
-                onChange: (e) => toggleAspect(c.name, "data", e.target.checked)
+                onChange: (e) => toggleAspect(key, "data", e.target.checked)
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: dataText })
-          ] })
-        ] }, c.name);
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { children: dataText })
+          ] }) : null
+        ] }, key);
       }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "dsh-sync-hint", style: { marginTop: 4 }, children: t("uploadPickSummary", { config: selectedConfigCount, data: selectedDataCount }) })
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "dsh-sync-hint", style: { marginTop: 4 }, children: t("uploadPickSummary", { config: selectedConfigCount, data: selectedDataCount }) })
     ] }) : null,
-    needsPass ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "dsh-sync-hint", children: t("passphraseNeededUpload") }) : null,
-    needsPass && !passphrase ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "dsh-sync-hint", children: t("passphraseNotSetHint") }) : null,
-    needsPass && passphrase ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "dsh-sync-hint", children: t("passphraseHint") }) : null,
-    !loading && ch ? !ch.hasChanges ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "dsh-sync-notice", children: selectedAspectCount === 0 && hasChoices ? t("uploadPickNothingYet") : t("uploadNoChanges") }) : /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dsh-sync-upload-list", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dsh-sync-upload-group-title", style: { margin: 0 }, children: [
+    needsPass ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { className: "dsh-sync-hint", children: t("passphraseNeededUpload") }) : null,
+    needsPass && !passphrase ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { className: "dsh-sync-hint", children: t("passphraseNotSetHint") }) : null,
+    needsPass && passphrase ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { className: "dsh-sync-hint", children: t("passphraseHint") }) : null,
+    !loading && ch ? !ch.hasChanges ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "dsh-sync-notice", children: selectedAspectCount === 0 && hasChoices ? t("uploadPickNothingYet") : t("uploadNoChanges") }) : /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "dsh-sync-upload-list", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "dsh-sync-upload-group-title", style: { margin: 0 }, children: [
         t("uploadChanges"),
         preview && preview.expectedHead ? ` \xB7 HEAD ${String(preview.expectedHead).slice(0, 7)}` : ""
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ChangeGroup, { label: t("pluginsAdded"), items: ch.pluginsAdded }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ChangeGroup, { label: t("pluginsRemoved"), items: ch.pluginsRemoved }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ChangeGroup, { label: t("pluginsChanged"), items: ch.pluginsChanged }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ChangeGroup, { label: t("configsAdded"), items: ch.configsAdded }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ChangeGroup, { label: t("configsRemoved"), items: ch.configsRemoved }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ChangeGroup, { label: t("configsChanged"), items: ch.configsChanged }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ChangeGroup, { label: `${t("modalConfig")} \xB7 ${t("details")}`, items: configItems }),
-      ch.dataFilesAdded || ch.dataFilesRemoved || ch.dataFilesChanged ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ChangeGroup, { label: `${t("modalData")} \xB7 ${t("details")}`, items: numericData }) : null,
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ChangeGroup, { label: `${t("modalData")} \xB7 ${t("uploadChanges")}`, items: dataItems })
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ChangeGroup, { label: t("pluginsAdded"), items: ch.pluginsAdded }),
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ChangeGroup, { label: t("pluginsRemoved"), items: ch.pluginsRemoved }),
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ChangeGroup, { label: t("pluginsChanged"), items: ch.pluginsChanged }),
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ChangeGroup, { label: t("configsAdded"), items: ch.configsAdded }),
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ChangeGroup, { label: t("configsRemoved"), items: ch.configsRemoved }),
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ChangeGroup, { label: t("configsChanged"), items: ch.configsChanged }),
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ChangeGroup, { label: `${t("modalConfig")} \xB7 ${t("details")}`, items: configItems }),
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ChangeGroup, { label: `${t("settingChanges")} \xB7 ${t("details")}`, items: settingItems }),
+      ch.dataFilesAdded || ch.dataFilesRemoved || ch.dataFilesChanged ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ChangeGroup, { label: `${t("modalData")} \xB7 ${t("details")}`, items: numericData }) : null,
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ChangeGroup, { label: `${t("modalData")} \xB7 ${t("uploadChanges")}`, items: dataItems })
     ] }) : null,
-    ch && ch.secretsPreserved ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "dsh-sync-hint", children: t("secretsPreservedNote") }) : null,
-    preview && Array.isArray(preview.warnings) && preview.warnings.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dsh-sync-upload-group", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "dsh-sync-upload-group-title", children: t("uploadWarnings") }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("ul", { className: "dsh-sync-upload-items", children: preview.warnings.map((w, i) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("li", { children: String(w) }, i)) })
+    ch && ch.secretsPreserved ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { className: "dsh-sync-hint", children: t("secretsPreservedNote") }) : null,
+    preview && Array.isArray(preview.warnings) && preview.warnings.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "dsh-sync-upload-group", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "dsh-sync-upload-group-title", children: t("uploadWarnings") }),
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("ul", { className: "dsh-sync-upload-items", children: preview.warnings.map((w, i) => /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("li", { children: String(w) }, i)) })
     ] }) : null
   ] });
 }
 
 // src/client/components/BuildApprovalModal.jsx
-var import_jsx_runtime7 = require("react/jsx-runtime");
+var import_jsx_runtime9 = require("react/jsx-runtime");
 function BuildApprovalModal({ pendingBuilds, busy = false, onApprove, onReject }) {
   const t = useT();
   const list = Array.isArray(pendingBuilds) ? pendingBuilds : [];
-  return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(
     Modal,
     {
       title: t("buildTitle"),
       onClose: onReject,
       busy,
-      footer: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: "dsh-sync-btn", onClick: onReject, disabled: busy, children: t("reject") }),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("button", { type: "button", className: "dsh-sync-btn is-primary", onClick: onApprove, disabled: busy, children: [
-          busy ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "dsh-sync-spinner", "aria-hidden": "true" }) : null,
+      footer: /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(import_jsx_runtime9.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("button", { type: "button", className: "dsh-sync-btn", onClick: onReject, disabled: busy, children: t("reject") }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("button", { type: "button", className: "dsh-sync-btn is-primary", onClick: onApprove, disabled: busy, children: [
+          busy ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "dsh-sync-spinner", "aria-hidden": "true" }) : null,
           t("approveAndContinue")
         ] })
       ] }),
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { style: { margin: 0 }, children: t("buildWarning") }),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("pre", { className: "dsh-sync-builds", children: list.join("\n") })
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { style: { margin: 0 }, children: t("buildWarning") }),
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("pre", { className: "dsh-sync-builds", children: list.join("\n") })
       ]
     }
   );
 }
 
 // src/client/components/ConfirmModal.jsx
-var import_jsx_runtime8 = require("react/jsx-runtime");
+var import_jsx_runtime10 = require("react/jsx-runtime");
 function ConfirmModal({ title, message, confirmLabel, cancelLabel, danger = false, busy = false, error = "", onConfirm, onCancel }) {
   const t = useT();
-  return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
     Modal,
     {
       title: title || t("ok"),
       onClose: onCancel,
       busy,
-      footer: /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(import_jsx_runtime8.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { type: "button", className: "dsh-sync-btn", onClick: onCancel, disabled: busy, children: cancelLabel || t("cancel") }),
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("button", { type: "button", className: `dsh-sync-btn${danger ? " is-danger" : " is-primary"}`, onClick: onConfirm, disabled: busy, children: [
-          busy ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "dsh-sync-spinner", "aria-hidden": "true" }) : null,
+      footer: /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(import_jsx_runtime10.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("button", { type: "button", className: "dsh-sync-btn", onClick: onCancel, disabled: busy, children: cancelLabel || t("cancel") }),
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("button", { type: "button", className: `dsh-sync-btn${danger ? " is-danger" : " is-primary"}`, onClick: onConfirm, disabled: busy, children: [
+          busy ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "dsh-sync-spinner", "aria-hidden": "true" }) : null,
           confirmLabel || t("ok")
         ] })
       ] }),
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { style: { margin: 0, color: "var(--dsh-sync-text)" }, children: message }),
-        error ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "dsh-sync-notice is-danger", role: "alert", children: error }) : null
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { style: { margin: 0, color: "var(--dsh-sync-text)" }, children: message }),
+        error ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "dsh-sync-notice is-danger", role: "alert", children: error }) : null
       ]
     }
   );
 }
 
 // src/client/components/Toast.jsx
-var import_jsx_runtime9 = require("react/jsx-runtime");
+var import_jsx_runtime11 = require("react/jsx-runtime");
 function ToastStack({ toasts, onDismiss }) {
   const t = useT();
   if (!Array.isArray(toasts) || toasts.length === 0) return null;
-  return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "dsh-sync-toasts", role: "status", "aria-live": "polite", children: toasts.map((toast) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: `dsh-sync-toast is-${toast.kind || "info"}`, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "dsh-sync-toast-text", children: toast.text }),
-    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("button", { type: "button", className: "dsh-sync-toast-close", "aria-label": t("dismiss"), title: t("dismiss"), onClick: () => onDismiss?.(toast.id), children: "\u2715" })
+  return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "dsh-sync-toasts", role: "status", "aria-live": "polite", children: toasts.map((toast) => /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: `dsh-sync-toast is-${toast.kind || "info"}`, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "dsh-sync-toast-text", children: toast.text }),
+    /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("button", { type: "button", className: "dsh-sync-toast-close", "aria-label": t("dismiss"), title: t("dismiss"), onClick: () => onDismiss?.(toast.id), children: "\u2715" })
   ] }, toast.id)) });
 }
 
 // src/client/components/SyncPanel.jsx
-var import_jsx_runtime10 = require("react/jsx-runtime");
+var import_jsx_runtime12 = require("react/jsx-runtime");
 function eligibleRow(row, remoteLoaded) {
   return remoteLoaded && !row.localPathOnly && (!!row.local || !!row.remote);
 }
-function buildApplyItems(rows, selections, onlyRemote) {
+function eligibleSource(source, remoteLoaded) {
+  return remoteLoaded && !!(source && source.config && source.config.state !== "none");
+}
+function buildApplyItems(rows, sources, selections, onlyRemote) {
   const items = [];
   for (const row of rows || []) {
     if (row.localPathOnly) continue;
@@ -2105,6 +2284,14 @@ function buildApplyItems(rows, selections, onlyRemote) {
     if (data) item.data = { selected: true };
     items.push(item);
   }
+  for (const source of sources || []) {
+    if (!source || !source.config || source.config.state === "none") continue;
+    const sel = selections[source.key] || {};
+    let config = !!sel.config;
+    if (onlyRemote) config = source.config.state === "remote-changed";
+    if (!config) continue;
+    items.push({ source: source.id, config: { selected: true } });
+  }
   return items;
 }
 function actionSummary(res) {
@@ -2113,6 +2300,7 @@ function actionSummary(res) {
     kind: "action",
     action: res.action || null,
     plugin: res.plugin || null,
+    source: res.source || null,
     decision: res.decision || null,
     application: res.application || null,
     stage: res.stage || null,
@@ -2128,9 +2316,9 @@ function actionSummary(res) {
 }
 function StatCard({ label, value, tone, title }) {
   const zero = !value;
-  return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: `dsh-sync-stat${zero ? " is-zero" : tone ? ` is-${tone}` : ""}`, title, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "dsh-sync-stat-label", children: label }),
-    /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "dsh-sync-stat-value", children: value || 0 })
+  return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: `dsh-sync-stat${zero ? " is-zero" : tone ? ` is-${tone}` : ""}`, title, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "dsh-sync-stat-label", children: label }),
+    /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "dsh-sync-stat-value", children: value || 0 })
   ] });
 }
 function SyncPanel({ embedded = false }) {
@@ -2190,6 +2378,7 @@ function SyncPanel({ embedded = false }) {
   }, [loadStatus]);
   const remoteLoaded = !!(status && status.remote && status.remote.loaded);
   const rows = (0, import_react7.useMemo)(() => status && Array.isArray(status.rows) ? status.rows : [], [status]);
+  const sources = (0, import_react7.useMemo)(() => status && Array.isArray(status.sources) ? status.sources : [], [status]);
   (0, import_react7.useEffect)(() => {
     if (!status) return;
     const loaded = !!(status.remote && status.remote.loaded);
@@ -2200,6 +2389,14 @@ function SyncPanel({ embedded = false }) {
         if (!eligibleRow(row, loaded)) {
           if (Object.prototype.hasOwnProperty.call(next, row.name) && (next[row.name]?.config || next[row.name]?.data)) {
             next[row.name] = { config: false, data: false };
+            changed = true;
+          }
+        }
+      }
+      for (const source of status.sources || []) {
+        if (!eligibleSource(source, loaded)) {
+          if (Object.prototype.hasOwnProperty.call(next, source.key) && (next[source.key]?.config || next[source.key]?.data)) {
+            next[source.key] = { config: false, data: false };
             changed = true;
           }
         }
@@ -2327,11 +2524,16 @@ function SyncPanel({ embedded = false }) {
     }));
   }, []);
   const conflictRows = (0, import_react7.useMemo)(() => {
-    return rows.filter((row) => {
+    const list = rows.filter((row) => {
       const sel = selections[row.name] || {};
       return row.config && row.config.conflict && sel.config || row.data && row.data.conflict && sel.data;
     });
-  }, [rows, selections]);
+    const sourceList = sources.filter((source) => {
+      const sel = selections[source.key] || {};
+      return !!(source.config && source.config.conflict && sel.config);
+    });
+    return [...list, ...sourceList];
+  }, [rows, sources, selections]);
   const selectedConflictStats = (0, import_react7.useMemo)(() => {
     let conflicts = 0;
     let versionConflicts = 0;
@@ -2342,8 +2544,12 @@ function SyncPanel({ embedded = false }) {
       if (cfgConflict || dataConflict) conflicts += 1;
       if (row.config && row.config.state === "version-conflict" && sel.config) versionConflicts += 1;
     }
+    for (const source of sources) {
+      const sel = selections[source.key] || {};
+      if (source.config && source.config.conflict && sel.config) conflicts += 1;
+    }
     return { conflicts, versionConflicts };
-  }, [rows, selections]);
+  }, [rows, sources, selections]);
   const selectedCounts = (0, import_react7.useMemo)(() => {
     let config = 0;
     let data = 0;
@@ -2353,9 +2559,14 @@ function SyncPanel({ embedded = false }) {
       if (sel.config) config += 1;
       if (sel.data) data += 1;
     }
+    for (const source of sources) {
+      if (!eligibleSource(source, remoteLoaded)) continue;
+      const sel = selections[source.key] || {};
+      if (sel.config) config += 1;
+    }
     return { config, data };
-  }, [rows, selections, remoteLoaded]);
-  const remoteOnlyItems = (0, import_react7.useMemo)(() => buildApplyItems(rows, selections, true), [rows]);
+  }, [rows, sources, selections, remoteLoaded]);
+  const remoteOnlyItems = (0, import_react7.useMemo)(() => buildApplyItems(rows, sources, selections, true), [rows, sources, selections]);
   const applyItems = (0, import_react7.useCallback)(async (items) => {
     if (!items || items.length === 0) {
       addToast(t("nothingToApply"), "info");
@@ -2370,13 +2581,16 @@ function SyncPanel({ embedded = false }) {
         const results = Array.isArray(data && data.results) ? data.results : [];
         setResult({ kind: "apply", results });
         let failed = 0;
+        let restartRequired = false;
         for (const r of results) {
           for (const aspect of ["config", "data"]) {
             const o = r && r[aspect];
             if (o && (o.status === "error" || r.error)) failed += 1;
+            if (o && (o.requiresRestart || o.restartRequired)) restartRequired = true;
           }
         }
-        if (failed === 0) addToast(t("applyDone"), "success");
+        if (failed === 0 && restartRequired) addToast(t("restartRequiredToast"), "warn");
+        else if (failed === 0) addToast(t("applyDone"), "success");
         else addToast(t("applyPartial"), "warn");
       } catch (err) {
         if (!mounted()) return;
@@ -2387,17 +2601,21 @@ function SyncPanel({ embedded = false }) {
   }, [addToast, loadStatus, mounted, passphrase, runExclusive, t]);
   const onApplySelected = (0, import_react7.useCallback)(() => {
     if (conflictRows.length > 0) return;
-    const items = buildApplyItems(rows, selections, false);
+    const items = buildApplyItems(rows, sources, selections, false);
     void applyItems(items);
-  }, [applyItems, conflictRows.length, rows, selections]);
+  }, [applyItems, conflictRows.length, rows, sources, selections]);
   const onApplyRemoteOnly = (0, import_react7.useCallback)(() => {
     if (conflictRows.length > 0) return;
-    const items = buildApplyItems(rows, selections, true);
+    const items = buildApplyItems(rows, sources, selections, true);
     void applyItems(items);
-  }, [applyItems, conflictRows.length, rows, selections]);
+  }, [applyItems, conflictRows.length, rows, sources, selections]);
   const openDiff = (0, import_react7.useCallback)((plugin, tab) => {
     if (busyRef.current) return;
     setModal({ type: "diff", plugin, tab: tab === "data" ? "data" : "config" });
+  }, []);
+  const openSourceDiff = (0, import_react7.useCallback)((source) => {
+    if (busyRef.current) return;
+    setModal({ type: "diff", source, tab: "config" });
   }, []);
   const onActionClick = (0, import_react7.useCallback)((action, plugin) => {
     if (busyRef.current) return;
@@ -2437,106 +2655,106 @@ function SyncPanel({ embedded = false }) {
   const summary = status && status.summary || {};
   const secretSync = !!(status && status.secretSync && status.secretSync.enabled);
   const rootClass = `dsh-sync-root${embedded ? " dsh-sync-embedded" : ""}`;
-  return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: rootClass, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dsh-sync-inner", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dsh-sync-header", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { style: { minWidth: 0 }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("h2", { className: "dsh-sync-title", children: t("title") }),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "dsh-sync-subtitle", children: t("subtitle") })
+  return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: rootClass, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "dsh-sync-inner", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "dsh-sync-header", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { style: { minWidth: 0 }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("h2", { className: "dsh-sync-title", children: t("title") }),
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "dsh-sync-subtitle", children: t("subtitle") })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dsh-sync-header-actions", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("button", { type: "button", className: "dsh-sync-btn", onClick: doReload, disabled: busy || loading || !status, children: [
-            busyLabel === "reload" ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "dsh-sync-spinner", "aria-hidden": "true" }) : null,
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "dsh-sync-header-actions", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("button", { type: "button", className: "dsh-sync-btn", onClick: doReload, disabled: busy || loading || !status, children: [
+            busyLabel === "reload" ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "dsh-sync-spinner", "aria-hidden": "true" }) : null,
             busyLabel === "reload" ? t("reloading") : t("reload")
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("button", { type: "button", className: "dsh-sync-btn is-primary", onClick: doRefresh, disabled: busy || loading, children: [
-            busyLabel === "refresh" ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "dsh-sync-spinner", "aria-hidden": "true" }) : null,
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("button", { type: "button", className: "dsh-sync-btn is-primary", onClick: doRefresh, disabled: busy || loading, children: [
+            busyLabel === "refresh" ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "dsh-sync-spinner", "aria-hidden": "true" }) : null,
             busyLabel === "refresh" ? t("refreshing") : t("refresh")
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("button", { type: "button", className: "dsh-sync-btn", onClick: () => setModal({ type: "upload" }), disabled: busy || loading || !status, children: t("uploadButton") }),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("button", { type: "button", className: "dsh-sync-btn", onClick: () => setModal({ type: "settings" }), disabled: busy || loading || !status, children: t("settings") })
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("button", { type: "button", className: "dsh-sync-btn", onClick: () => setModal({ type: "upload" }), disabled: busy || loading || !status, children: t("uploadButton") }),
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("button", { type: "button", className: "dsh-sync-btn", onClick: () => setModal({ type: "settings" }), disabled: busy || loading || !status, children: t("settings") })
         ] })
       ] }),
-      status ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dsh-sync-pills", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { className: "dsh-sync-pill", children: [
+      status ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "dsh-sync-pills", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { className: "dsh-sync-pill", children: [
           t("gitUrl"),
           ": ",
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("b", { className: "dsh-sync-mono", children: settings.gitUrl || "\u2014" })
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("b", { className: "dsh-sync-mono", children: settings.gitUrl || "\u2014" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { className: "dsh-sync-pill", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { className: "dsh-sync-pill", children: [
           "profile: ",
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("b", { children: status.profile?.name || "\u2014" })
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("b", { children: status.profile?.name || "\u2014" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { className: "dsh-sync-pill", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { className: "dsh-sync-pill", children: [
           t("branch"),
           ": ",
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("b", { className: "dsh-sync-mono", children: settings.branch || "\u2014" })
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("b", { className: "dsh-sync-mono", children: settings.branch || "\u2014" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { className: "dsh-sync-pill", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { className: "dsh-sync-pill", children: [
           t("subdir"),
           ": ",
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("b", { className: "dsh-sync-mono", children: settings.subdir || "\u2014" })
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("b", { className: "dsh-sync-mono", children: settings.subdir || "\u2014" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { className: "dsh-sync-pill", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { className: "dsh-sync-pill", children: [
           t("head"),
           ": ",
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("b", { className: "dsh-sync-mono", children: shortHead(git.head || git.remoteHead) })
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("b", { className: "dsh-sync-mono", children: shortHead(git.head || git.remoteHead) })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { className: "dsh-sync-pill", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { className: "dsh-sync-pill", children: [
           t("lastRefresh"),
           ": ",
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("b", { children: git.lastRefreshAt ? formatTime(git.lastRefreshAt) : t("never") })
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("b", { children: git.lastRefreshAt ? formatTime(git.lastRefreshAt) : t("never") })
         ] }),
-        secretSync ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { className: "dsh-sync-pill", children: [
+        secretSync ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { className: "dsh-sync-pill", children: [
           t("passphrase"),
           ": ",
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("b", { children: passphrase ? t("passphraseSet") : t("passphraseUnset") })
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("b", { children: passphrase ? t("passphraseSet") : t("passphraseUnset") })
         ] }) : null,
-        git.error ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { className: "dsh-sync-pill is-error", children: [
+        git.error ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { className: "dsh-sync-pill is-error", children: [
           git.error.code || t("error"),
           ": ",
           String(git.error.message || "").slice(0, 120)
         ] }) : null
       ] }) : null,
-      loading && !status ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dsh-sync-loading", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "dsh-sync-spinner", "aria-hidden": "true" }),
+      loading && !status ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "dsh-sync-loading", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "dsh-sync-spinner", "aria-hidden": "true" }),
         t("loading")
       ] }) : null,
-      loadError ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dsh-sync-notice is-danger", role: "alert", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "dsh-sync-notice-title", children: t("loadFailed") }),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { children: errorText(t, loadError) })
+      loadError ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "dsh-sync-notice is-danger", role: "alert", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "dsh-sync-notice-title", children: t("loadFailed") }),
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { children: errorText(t, loadError) })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("button", { type: "button", className: "dsh-sync-btn", onClick: () => loadStatus(false), children: t("retry") })
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("button", { type: "button", className: "dsh-sync-btn", onClick: () => loadStatus(false), children: t("retry") })
       ] }) : null,
-      status ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(import_jsx_runtime10.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dsh-sync-summary", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(StatCard, { label: t("sumTotal"), value: summary.total || 0 }),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(StatCard, { label: t("sumConflicts"), value: selectedConflictStats.conflicts, tone: "danger", title: t("sumConflictsHint") }),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(StatCard, { label: t("sumVersionConflicts"), value: selectedConflictStats.versionConflicts, tone: "danger", title: t("sumConflictsHint") }),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(StatCard, { label: t("sumUpdatable"), value: summary.updatable || 0, tone: "info" }),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(StatCard, { label: t("sumRemoteOnly"), value: summary.remoteOnly || 0, tone: "info" }),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(StatCard, { label: t("sumEnabledMismatch"), value: summary.enabledMismatch || 0, tone: "warn" }),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(StatCard, { label: t("sumConfigUpdates"), value: summary.configRemoteChanged || 0, tone: "info" }),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(StatCard, { label: t("sumDataUpdates"), value: summary.dataRemoteChanged || 0, tone: "info" }),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(StatCard, { label: t("sumLocalPathOnly"), value: summary.localPathOnly || 0 })
+      status ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(import_jsx_runtime12.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "dsh-sync-summary", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(StatCard, { label: t("sumTotal"), value: summary.total || 0 }),
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(StatCard, { label: t("sumConflicts"), value: selectedConflictStats.conflicts, tone: "danger", title: t("sumConflictsHint") }),
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(StatCard, { label: t("sumVersionConflicts"), value: selectedConflictStats.versionConflicts, tone: "danger", title: t("sumConflictsHint") }),
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(StatCard, { label: t("sumUpdatable"), value: summary.updatable || 0, tone: "info" }),
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(StatCard, { label: t("sumRemoteOnly"), value: summary.remoteOnly || 0, tone: "info" }),
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(StatCard, { label: t("sumEnabledMismatch"), value: summary.enabledMismatch || 0, tone: "warn" }),
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(StatCard, { label: t("sumConfigUpdates"), value: summary.configRemoteChanged || 0, tone: "info" }),
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(StatCard, { label: t("sumDataUpdates"), value: summary.dataRemoteChanged || 0, tone: "info" }),
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(StatCard, { label: t("sumLocalPathOnly"), value: summary.localPathOnly || 0 })
         ] }),
-        !remoteLoaded ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dsh-sync-notice is-info", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "dsh-sync-notice-title", children: t("notLoaded") }),
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "dsh-sync-hint", children: t("notLoadedHint") })
+        !remoteLoaded ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "dsh-sync-notice is-info", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "dsh-sync-notice-title", children: t("notLoaded") }),
+            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "dsh-sync-hint", children: t("notLoadedHint") })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("button", { type: "button", className: "dsh-sync-btn is-primary", onClick: doRefresh, disabled: busy, children: t("refresh") })
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("button", { type: "button", className: "dsh-sync-btn is-primary", onClick: doRefresh, disabled: busy, children: t("refresh") })
         ] }) : null,
-        rows.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "dsh-sync-notice", children: t("noPlugins") }) : /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "dsh-sync-table-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("table", { className: "dsh-sync-table", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("tr", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("th", { children: t("colPlugin") }),
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("th", { children: t("colConfig") }),
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("th", { children: t("colData") }),
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("th", { children: t("colActions") }),
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("th", { title: t("colSyncHint"), children: t("colSync") })
+        rows.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "dsh-sync-notice", children: t("noPlugins") }) : /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "dsh-sync-table-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("table", { className: "dsh-sync-table", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("tr", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("th", { children: t("colPlugin") }),
+            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("th", { children: t("colConfig") }),
+            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("th", { children: t("colData") }),
+            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("th", { children: t("colActions") }),
+            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("th", { title: t("colSyncHint"), children: t("colSync") })
           ] }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("tbody", { children: rows.map((row) => /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("tbody", { children: rows.map((row) => /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
             PluginRow,
             {
               row,
@@ -2554,67 +2772,101 @@ function SyncPanel({ embedded = false }) {
             row.name
           )) })
         ] }) }),
-        result ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dsh-sync-result", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("b", { children: t("operationResult") }),
-          result.kind === "error" ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "is-warn", children: result.error?.message || t("errorGeneric") }) : null,
-          result.kind === "action" ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(import_jsx_runtime10.Fragment, { children: [
-            result.action ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { children: [
+        sources.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "dsh-sync-settings-section", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "dsh-sync-section-head", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "dsh-sync-section-title", children: [
+              t("settingsSectionTitle"),
+              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(HelpTip, { text: t("settingsSectionHelp") })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "dsh-sync-hint", children: t("settingsSectionHelp") })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "dsh-sync-table-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("table", { className: "dsh-sync-table", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("tr", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("th", { children: t("colSetting") }),
+              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("th", { children: t("colConfig") }),
+              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("th", { children: t("colData") }),
+              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("th", { children: t("colActions") }),
+              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("th", { children: t("colSync") })
+            ] }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("tbody", { children: sources.map((source) => /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
+              SettingRow,
+              {
+                source,
+                sel: selections[source.key],
+                remoteLoaded,
+                busy,
+                onToggle: toggleSelection,
+                onOpenDiff: openSourceDiff
+              },
+              source.id
+            )) })
+          ] }) })
+        ] }) : null,
+        result ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "dsh-sync-result", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("b", { children: t("operationResult") }),
+          result.kind === "error" ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "is-warn", children: result.error?.message || t("errorGeneric") }) : null,
+          result.kind === "action" ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(import_jsx_runtime12.Fragment, { children: [
+            result.action ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { children: [
               result.action,
-              result.plugin ? ` \xB7 ${result.plugin}` : ""
+              result.plugin ? ` \xB7 ${result.plugin}` : result.source ? ` \xB7 ${result.source}` : ""
             ] }) : null,
-            result.application ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { children: [
+            result.application ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { children: [
               "application: ",
               result.application
             ] }) : null,
-            result.stage ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { children: [
+            result.stage ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { children: [
               "stage: ",
               result.stage
             ] }) : null,
-            result.target ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { children: [
+            result.target ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { children: [
               "target: ",
               result.target
             ] }) : null,
-            result.version ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { children: [
+            result.version ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { children: [
               "version: ",
               result.version
             ] }) : null,
-            result.backupDir ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { children: t("backupDirNote", { path: result.backupDir }) }) : null,
-            result.restartRequired ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "is-warn", children: t("restartRequired") }) : null,
-            result.error ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { className: "is-warn", children: [
+            result.backupDir ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { children: t("backupDirNote", { path: result.backupDir }) }) : null,
+            result.restartRequired ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "is-warn", children: t("restartRequired") }) : null,
+            result.error ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { className: "is-warn", children: [
               result.error.code || "",
               " ",
               result.error.message || ""
             ] }) : null,
-            Array.isArray(result.warnings) && result.warnings.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { className: "is-warn", children: [
+            Array.isArray(result.warnings) && result.warnings.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { className: "is-warn", children: [
               t("warnings"),
               ": ",
               result.warnings.join("; ")
             ] }) : null
           ] }) : null,
-          result.kind === "apply" ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(import_jsx_runtime10.Fragment, { children: [
-            result.results.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { children: t("nothingToApply") }) : null,
+          result.kind === "apply" ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(import_jsx_runtime12.Fragment, { children: [
+            result.results.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { children: t("nothingToApply") }) : null,
             result.results.map((r, i) => {
               const cfg = r.config ? `\u914D\u7F6E:${r.config.status}${r.config.reason ? `(${r.config.reason})` : ""}${r.config.error ? `:${r.config.error.code || r.config.error.message || ""}` : ""}` : "";
               const dat = r.data ? `\u6570\u636E:${r.data.status}${r.data.reason ? `(${r.data.reason})` : ""}${r.data.error ? `:${r.data.error.code || r.data.error.message || ""}` : ""}` : "";
-              const backup = r.data && r.data.backupDir ? ` \xB7 ${t("backupDirNote", { path: r.data.backupDir })}` : "";
+              const backupDir = r.config && r.config.backupDir || r.data && r.data.backupDir || null;
+              const backup = backupDir ? ` \xB7 ${t("backupDirNote", { path: backupDir })}` : "";
               const err = r.error ? ` \xB7 ${r.error.code || ""} ${r.error.message || ""}` : "";
-              return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { className: r.error || r.config?.status === "error" || r.data?.status === "error" ? "is-warn" : void 0, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("b", { children: r.plugin }),
+              const displayName = r.plugin || r.source || "?";
+              const restart = r.config && (r.config.requiresRestart || r.config.restartRequired) ? ` \xB7 ${t("restartRequiredBadge")}` : "";
+              return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { className: r.error || r.config?.status === "error" || r.data?.status === "error" ? "is-warn" : void 0, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("b", { children: displayName }),
                 " ",
                 [cfg, dat].filter(Boolean).join(" / "),
+                restart,
                 backup,
                 err
-              ] }, `${r.plugin}-${i}`);
+              ] }, `${displayName}-${i}`);
             })
           ] }) : null
         ] }) : null,
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dsh-sync-bottom", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dsh-sync-bottom-info", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { children: t("selectedSummary", { config: selectedCounts.config, data: selectedCounts.data }) }),
-            conflictRows.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "dsh-sync-bottom-hint", children: t("conflictHint", { count: conflictRows.length }) }) : null
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "dsh-sync-bottom", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "dsh-sync-bottom-info", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { children: t("selectedSummary", { config: selectedCounts.config, data: selectedCounts.data }) }),
+            conflictRows.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "dsh-sync-bottom-hint", children: t("conflictHint", { count: conflictRows.length }) }) : null
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dsh-sync-bottom-actions", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "dsh-sync-bottom-actions", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
               "button",
               {
                 type: "button",
@@ -2624,7 +2876,7 @@ function SyncPanel({ embedded = false }) {
                 children: t("onlyRemoteUpdated")
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
+            /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(
               "button",
               {
                 type: "button",
@@ -2632,7 +2884,7 @@ function SyncPanel({ embedded = false }) {
                 onClick: onApplySelected,
                 disabled: busy || conflictRows.length > 0 || selectedCounts.config === 0 && selectedCounts.data === 0,
                 children: [
-                  busyLabel === "apply" ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "dsh-sync-spinner", "aria-hidden": "true" }) : null,
+                  busyLabel === "apply" ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "dsh-sync-spinner", "aria-hidden": "true" }) : null,
                   busyLabel === "apply" ? t("applying") : t("applySelected")
                 ]
               }
@@ -2641,7 +2893,7 @@ function SyncPanel({ embedded = false }) {
         ] })
       ] }) : null
     ] }),
-    modal && modal.type === "settings" ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+    modal && modal.type === "settings" ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
       SettingsModal,
       {
         status,
@@ -2653,11 +2905,12 @@ function SyncPanel({ embedded = false }) {
         onSaved: onSettingsSaved
       }
     ) : null,
-    modal && modal.type === "diff" ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+    modal && modal.type === "diff" ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
       DiffModal,
       {
         plugin: modal.plugin,
-        initialTab: modal.tab,
+        source: modal.source,
+        initialTab: modal.source ? "config" : modal.tab,
         passphrase,
         syncSecrets: secretSync,
         busy,
@@ -2670,7 +2923,7 @@ function SyncPanel({ embedded = false }) {
         }
       }
     ) : null,
-    modal && modal.type === "upload" ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+    modal && modal.type === "upload" ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
       UploadPreviewModal,
       {
         passphrase,
@@ -2680,7 +2933,7 @@ function SyncPanel({ embedded = false }) {
         onDone: onUploadDone
       }
     ) : null,
-    removeTarget ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+    removeTarget ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
       ConfirmModal,
       {
         title: t("confirmRemoveTitle"),
@@ -2695,7 +2948,7 @@ function SyncPanel({ embedded = false }) {
         }
       }
     ) : null,
-    approval ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+    approval ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
       BuildApprovalModal,
       {
         pendingBuilds: approval.pendingBuilds,
@@ -2704,7 +2957,7 @@ function SyncPanel({ embedded = false }) {
         onReject: rejectBuilds
       }
     ) : null,
-    /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(ToastStack, { toasts, onDismiss: dismissToast })
+    /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(ToastStack, { toasts, onDismiss: dismissToast })
   ] });
 }
 
@@ -2769,6 +3022,11 @@ var STYLES = `
 .dsh-sync-notice-title { font-weight: 600; margin-bottom: 2px; color: var(--dsh-sync-text); }
 
 .dsh-sync-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 8px; }
+.dsh-sync-settings-section { display: flex; flex-direction: column; gap: 6px; }
+.dsh-sync-section-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.dsh-sync-section-title { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; font-size: 12.5px; color: var(--dsh-sync-text); }
+.dsh-sync-help { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 14px; height: 14px; margin-left: 4px; border-radius: 50%; border: 1px solid var(--dsw-alias-border-l2, rgba(128,128,128,0.5)); color: var(--dsh-sync-text-2); font-size: 10px; line-height: 1; cursor: help; user-select: none; vertical-align: middle; }
+.dsh-sync-help:hover { color: var(--dsh-sync-text); border-color: var(--dsh-sync-info); }
 .dsh-sync-stat { border: var(--dsh-sync-border); background: var(--dsh-sync-card); border-radius: var(--dsh-sync-radius); padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .dsh-sync-stat-label { font-size: 11.5px; color: var(--dsh-sync-text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .dsh-sync-stat-value { font-size: 18px; font-weight: 600; line-height: 22px; color: var(--dsh-sync-text); font-variant-numeric: tabular-nums; }
@@ -2962,7 +3220,7 @@ button.dsh-sync-badge:focus-visible { outline: 2px solid var(--dsw-focus-ring-co
 `;
 
 // src/client/index.jsx
-var import_jsx_runtime11 = require("react/jsx-runtime");
+var import_jsx_runtime13 = require("react/jsx-runtime");
 var PANEL_ID = "dsh-config-sync";
 var inject = ["slots", "locale"];
 function report(what, error) {
@@ -3031,7 +3289,7 @@ function useLocaleRevision(ctx) {
 function makePanel(ctx, t) {
   return function Panel() {
     useLocaleRevision(ctx);
-    return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(TCtx.Provider, { value: t, children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(SyncPanel, { embedded: true }) });
+    return /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(TCtx.Provider, { value: t, children: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(SyncPanel, { embedded: true }) });
   };
 }
 function apply(ctx) {

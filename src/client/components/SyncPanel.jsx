@@ -3,6 +3,8 @@ import { api } from '../api.js';
 import { errorText, formatTime, shortHead } from '../helpers.js';
 import { useT } from '../t-context.js';
 import { PluginRow } from './PluginRow.jsx';
+import { SettingRow } from './SettingRow.jsx';
+import { HelpTip } from './HelpTip.jsx';
 import { DiffModal } from './DiffModal.jsx';
 import { SettingsModal } from './SettingsModal.jsx';
 import { UploadPreviewModal } from './UploadPreviewModal.jsx';
@@ -14,7 +16,11 @@ function eligibleRow(row, remoteLoaded) {
   return remoteLoaded && !row.localPathOnly && (!!row.local || !!row.remote);
 }
 
-function buildApplyItems(rows, selections, onlyRemote) {
+function eligibleSource(source, remoteLoaded) {
+  return remoteLoaded && !!(source && source.config && source.config.state !== 'none');
+}
+
+function buildApplyItems(rows, sources, selections, onlyRemote) {
   const items = [];
   for (const row of rows || []) {
     if (row.localPathOnly) continue;
@@ -32,6 +38,14 @@ function buildApplyItems(rows, selections, onlyRemote) {
     if (data) item.data = { selected: true };
     items.push(item);
   }
+  for (const source of sources || []) {
+    if (!source || !source.config || source.config.state === 'none') continue;
+    const sel = selections[source.key] || {};
+    let config = !!sel.config;
+    if (onlyRemote) config = source.config.state === 'remote-changed';
+    if (!config) continue;
+    items.push({ source: source.id, config: { selected: true } });
+  }
   return items;
 }
 
@@ -41,6 +55,7 @@ function actionSummary(res) {
     kind: 'action',
     action: res.action || null,
     plugin: res.plugin || null,
+    source: res.source || null,
     decision: res.decision || null,
     application: res.application || null,
     stage: res.stage || null,
@@ -126,6 +141,7 @@ export function SyncPanel({ embedded = false }) {
 
   const remoteLoaded = !!(status && status.remote && status.remote.loaded);
   const rows = useMemo(() => (status && Array.isArray(status.rows) ? status.rows : []), [status]);
+  const sources = useMemo(() => (status && Array.isArray(status.sources) ? status.sources : []), [status]);
 
   useEffect(() => {
     if (!status) return;
@@ -139,6 +155,15 @@ export function SyncPanel({ embedded = false }) {
           if (Object.prototype.hasOwnProperty.call(next, row.name)
             && (next[row.name]?.config || next[row.name]?.data)) {
             next[row.name] = { config: false, data: false };
+            changed = true;
+          }
+        }
+      }
+      for (const source of status.sources || []) {
+        if (!eligibleSource(source, loaded)) {
+          if (Object.prototype.hasOwnProperty.call(next, source.key)
+            && (next[source.key]?.config || next[source.key]?.data)) {
+            next[source.key] = { config: false, data: false };
             changed = true;
           }
         }
@@ -279,12 +304,17 @@ export function SyncPanel({ embedded = false }) {
   }, []);
 
   const conflictRows = useMemo(() => {
-    return rows.filter((row) => {
+    const list = rows.filter((row) => {
       const sel = selections[row.name] || {};
       return (row.config && row.config.conflict && sel.config)
         || (row.data && row.data.conflict && sel.data);
     });
-  }, [rows, selections]);
+    const sourceList = sources.filter((source) => {
+      const sel = selections[source.key] || {};
+      return !!(source.config && source.config.conflict && sel.config);
+    });
+    return [...list, ...sourceList];
+  }, [rows, sources, selections]);
 
   const selectedConflictStats = useMemo(() => {
     let conflicts = 0;
@@ -296,8 +326,12 @@ export function SyncPanel({ embedded = false }) {
       if (cfgConflict || dataConflict) conflicts += 1;
       if (row.config && row.config.state === 'version-conflict' && sel.config) versionConflicts += 1;
     }
+    for (const source of sources) {
+      const sel = selections[source.key] || {};
+      if (source.config && source.config.conflict && sel.config) conflicts += 1;
+    }
     return { conflicts, versionConflicts };
-  }, [rows, selections]);
+  }, [rows, sources, selections]);
 
   const selectedCounts = useMemo(() => {
     let config = 0;
@@ -308,10 +342,15 @@ export function SyncPanel({ embedded = false }) {
       if (sel.config) config += 1;
       if (sel.data) data += 1;
     }
+    for (const source of sources) {
+      if (!eligibleSource(source, remoteLoaded)) continue;
+      const sel = selections[source.key] || {};
+      if (sel.config) config += 1;
+    }
     return { config, data };
-  }, [rows, selections, remoteLoaded]);
+  }, [rows, sources, selections, remoteLoaded]);
 
-  const remoteOnlyItems = useMemo(() => buildApplyItems(rows, selections, true), [rows]);
+  const remoteOnlyItems = useMemo(() => buildApplyItems(rows, sources, selections, true), [rows, sources, selections]);
 
   const applyItems = useCallback(async (items) => {
     if (!items || items.length === 0) {
@@ -327,13 +366,16 @@ export function SyncPanel({ embedded = false }) {
         const results = Array.isArray(data && data.results) ? data.results : [];
         setResult({ kind: 'apply', results });
         let failed = 0;
+        let restartRequired = false;
         for (const r of results) {
           for (const aspect of ['config', 'data']) {
             const o = r && r[aspect];
             if (o && (o.status === 'error' || r.error)) failed += 1;
+            if (o && (o.requiresRestart || o.restartRequired)) restartRequired = true;
           }
         }
-        if (failed === 0) addToast(t('applyDone'), 'success');
+        if (failed === 0 && restartRequired) addToast(t('restartRequiredToast'), 'warn');
+        else if (failed === 0) addToast(t('applyDone'), 'success');
         else addToast(t('applyPartial'), 'warn');
       } catch (err) {
         if (!mounted()) return;
@@ -345,19 +387,24 @@ export function SyncPanel({ embedded = false }) {
 
   const onApplySelected = useCallback(() => {
     if (conflictRows.length > 0) return;
-    const items = buildApplyItems(rows, selections, false);
+    const items = buildApplyItems(rows, sources, selections, false);
     void applyItems(items);
-  }, [applyItems, conflictRows.length, rows, selections]);
+  }, [applyItems, conflictRows.length, rows, sources, selections]);
 
   const onApplyRemoteOnly = useCallback(() => {
     if (conflictRows.length > 0) return;
-    const items = buildApplyItems(rows, selections, true);
+    const items = buildApplyItems(rows, sources, selections, true);
     void applyItems(items);
-  }, [applyItems, conflictRows.length, rows, selections]);
+  }, [applyItems, conflictRows.length, rows, sources, selections]);
 
   const openDiff = useCallback((plugin, tab) => {
     if (busyRef.current) return;
     setModal({ type: 'diff', plugin, tab: tab === 'data' ? 'data' : 'config' });
+  }, []);
+
+  const openSourceDiff = useCallback((source) => {
+    if (busyRef.current) return;
+    setModal({ type: 'diff', source, tab: 'config' });
   }, []);
 
   const onActionClick = useCallback((action, plugin) => {
@@ -520,6 +567,44 @@ export function SyncPanel({ embedded = false }) {
               </div>
             )}
 
+            {sources.length > 0 ? (
+              <div className="dsh-sync-settings-section">
+                <div className="dsh-sync-section-head">
+                  <div className="dsh-sync-section-title">
+                    {t('settingsSectionTitle')}
+                    <HelpTip text={t('settingsSectionHelp')} />
+                  </div>
+                  <span className="dsh-sync-hint">{t('settingsSectionHelp')}</span>
+                </div>
+                <div className="dsh-sync-table-wrap">
+                  <table className="dsh-sync-table">
+                    <thead>
+                      <tr>
+                        <th>{t('colSetting')}</th>
+                        <th>{t('colConfig')}</th>
+                        <th>{t('colData')}</th>
+                        <th>{t('colActions')}</th>
+                        <th>{t('colSync')}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {sources.map((source) => (
+                        <SettingRow
+                          key={source.id}
+                          source={source}
+                          sel={selections[source.key]}
+                          remoteLoaded={remoteLoaded}
+                          busy={busy}
+                          onToggle={toggleSelection}
+                          onOpenDiff={openSourceDiff}
+                        />
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            ) : null}
+
             {result ? (
               <div className="dsh-sync-result">
                 <b>{t('operationResult')}</b>
@@ -528,7 +613,7 @@ export function SyncPanel({ embedded = false }) {
                 ) : null}
                 {result.kind === 'action' ? (
                   <>
-                    {result.action ? <span>{result.action}{result.plugin ? ` · ${result.plugin}` : ''}</span> : null}
+                    {result.action ? <span>{result.action}{result.plugin ? ` · ${result.plugin}` : (result.source ? ` · ${result.source}` : '')}</span> : null}
                     {result.application ? <span>application: {result.application}</span> : null}
                     {result.stage ? <span>stage: {result.stage}</span> : null}
                     {result.target ? <span>target: {result.target}</span> : null}
@@ -547,11 +632,14 @@ export function SyncPanel({ embedded = false }) {
                     {result.results.map((r, i) => {
                       const cfg = r.config ? `配置:${r.config.status}${r.config.reason ? `(${r.config.reason})` : ''}${r.config.error ? `:${r.config.error.code || r.config.error.message || ''}` : ''}` : '';
                       const dat = r.data ? `数据:${r.data.status}${r.data.reason ? `(${r.data.reason})` : ''}${r.data.error ? `:${r.data.error.code || r.data.error.message || ''}` : ''}` : '';
-                      const backup = r.data && r.data.backupDir ? ` · ${t('backupDirNote', { path: r.data.backupDir })}` : '';
+                      const backupDir = (r.config && r.config.backupDir) || (r.data && r.data.backupDir) || null;
+                      const backup = backupDir ? ` · ${t('backupDirNote', { path: backupDir })}` : '';
                       const err = r.error ? ` · ${r.error.code || ''} ${r.error.message || ''}` : '';
+                      const displayName = r.plugin || r.source || '?';
+                      const restart = (r.config && (r.config.requiresRestart || r.config.restartRequired)) ? ` · ${t('restartRequiredBadge')}` : '';
                       return (
-                        <span key={`${r.plugin}-${i}`} className={r.error || r.config?.status === 'error' || r.data?.status === 'error' ? 'is-warn' : undefined}>
-                          <b>{r.plugin}</b> {[cfg, dat].filter(Boolean).join(' / ')}{backup}{err}
+                        <span key={`${displayName}-${i}`} className={r.error || r.config?.status === 'error' || r.data?.status === 'error' ? 'is-warn' : undefined}>
+                          <b>{displayName}</b> {[cfg, dat].filter(Boolean).join(' / ')}{restart}{backup}{err}
                         </span>
                       );
                     })}
@@ -604,7 +692,8 @@ export function SyncPanel({ embedded = false }) {
       {modal && modal.type === 'diff' ? (
         <DiffModal
           plugin={modal.plugin}
-          initialTab={modal.tab}
+          source={modal.source}
+          initialTab={modal.source ? 'config' : modal.tab}
           passphrase={passphrase}
           syncSecrets={secretSync}
           busy={busy}

@@ -1,28 +1,30 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Modal } from './Modal.jsx';
 import { DataDiff } from './DataDiff.jsx';
+import { HelpTip } from './HelpTip.jsx';
 import { useT } from '../t-context.js';
 import { api } from '../api.js';
 import {
-  errorText, formatValue, prettyJson, sideBySideRows,
+  errorText, formatValue, prettyJson, sideBySideRows, settingEntryDescription,
 } from '../helpers.js';
 
 function mergeKey(rowId, path) {
   return `${rowId}\u0000${path}`;
 }
 
-function ConfigTab({ plugin, list, cfg, passphrase, busy, runAction, reload }) {
+function ConfigTab({ plugin, source, list, cfg, passphrase, busy, runAction, reload }) {
   const t = useT();
+  const isSettingSource = !!source;
   const entries = Array.isArray(cfg.entries) ? cfg.entries : [];
-  const versionMismatch = !!(cfg.versionMismatch)
+  const versionMismatch = !source && (!!(cfg.versionMismatch)
     || cfg.state === 'version-conflict'
-    || cfg.forcedByVersion === true;
-  const canUpgrade = !!(list && list.versionCompare === 'remote-newer' && list.actions && list.actions.upgrade);
+    || cfg.forcedByVersion === true);
+  const canUpgrade = !source && !!(list && list.versionCompare === 'remote-newer' && list.actions && list.actions.upgrade);
   const [choices, setChoices] = useState({});
 
   useEffect(() => {
     setChoices({});
-  }, [plugin, cfg.localHash, cfg.remoteHash]);
+  }, [plugin, source, cfg.localHash, cfg.remoteHash]);
 
   const fieldChoices = useMemo(() => {
     const out = {};
@@ -51,7 +53,8 @@ function ConfigTab({ plugin, list, cfg, passphrase, busy, runAction, reload }) {
 
   const run = (payload) => {
     if (busy) return;
-    runAction({ ...payload, plugin, passphrase: passphrase || '' }, { onSuccess: () => reload() });
+    const target = source ? { source } : { plugin };
+    runAction({ ...payload, ...target, passphrase: passphrase || '' }, { onSuccess: () => reload() });
   };
 
   const runMerge = () => {
@@ -90,6 +93,19 @@ function ConfigTab({ plugin, list, cfg, passphrase, busy, runAction, reload }) {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+      {isSettingSource && (cfg.requiresRestart || (list && list.requiresRestart)) ? (
+        <div className="dsh-sync-notice is-warn">
+          <div>{t('restartRequiredNotice')}</div>
+        </div>
+      ) : null}
+      {cfg.helpKey ? (
+        <div className="dsh-sync-notice is-info">
+          <div style={{ display: 'flex', alignItems: 'flex-start', gap: 6 }}>
+            <HelpTip text={t(cfg.helpKey)} />
+            <span>{t(cfg.helpKey)}</span>
+          </div>
+        </div>
+      ) : null}
       {cfg.remoteSecretsEncrypted ? (
         <div className={`dsh-sync-notice ${sc.state === 'equal' ? 'is-info' : (sc.state === 'different' || sc.state === 'bad-passphrase' ? 'is-warn' : 'is-info')}`}>
           <div>
@@ -118,7 +134,7 @@ function ConfigTab({ plugin, list, cfg, passphrase, busy, runAction, reload }) {
       {versionMismatch ? (
         <div className="dsh-sync-notice is-danger" role="alert">
           <div>
-            {list && list.local && list.remote
+            {!isSettingSource && list && list.local && list.remote
               ? t('versionBanner', { local: list.local.version ?? '?', remote: list.remote.version ?? '?' })
               : t('versionBannerNoLocal')}
           </div>
@@ -138,15 +154,15 @@ function ConfigTab({ plugin, list, cfg, passphrase, busy, runAction, reload }) {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
           {!versionMismatch && cfg.conflict ? (
             <div className="dsh-sync-notice is-danger">
-              <div>{remoteMissing ? t('remoteDeletedBanner') : t('stateConfigConflict')}</div>
+              <div>{remoteMissing ? (isSettingSource ? t('remoteDeletedBannerSetting') : t('remoteDeletedBanner')) : t('stateConfigConflict')}</div>
               <div className="dsh-sync-bottom-actions">
                 <button type="button" className="dsh-sync-btn" disabled={busy} onClick={() => runWhole('local')}>{t('useLocalAll')}</button>
-                <button type="button" className="dsh-sync-btn is-primary" disabled={busy} onClick={() => runWhole('remote')}>{remoteMissing ? t('removeLocalConfig') : t('useRemoteAll')}</button>
+                <button type="button" className="dsh-sync-btn is-primary" disabled={busy} onClick={() => runWhole('remote')}>{remoteMissing ? (isSettingSource ? t('removeLocalSetting') : t('removeLocalConfig')) : t('useRemoteAll')}</button>
               </div>
             </div>
           ) : null}
           {remoteMissing ? (
-            <div className="dsh-sync-notice is-info">{t('remoteMissingHint')}</div>
+            <div className="dsh-sync-notice is-info">{isSettingSource ? t('remoteMissingHintSetting') : t('remoteMissingHint')}</div>
           ) : null}
 
           {entries.map((entry) => {
@@ -155,10 +171,11 @@ function ConfigTab({ plugin, list, cfg, passphrase, busy, runAction, reload }) {
             const localText = entry.localPresent ? prettyJson(entry.localEffective ?? {}) : '';
             const remoteText = entry.remotePresent ? prettyJson(entry.remoteEffective ?? {}) : '';
             const codeRows = localText !== remoteText ? sideBySideRows(localText, remoteText) : [];
+            const entryHelp = isSettingSource ? settingEntryDescription(t, rowId, cfg.sourceKind) : '';
             return (
               <div key={rowId} className="dsh-sync-entry">
                 <div className="dsh-sync-entry-head">
-                  <span>{t('rowId')}: <b>{rowId}</b></span>
+                  <span>{t('rowId')}: <b>{rowId}</b>{entryHelp ? <HelpTip text={entryHelp} /> : null}</span>
                   <span>{t('moduleName')}: <b>{entry.moduleName ?? '?'}</b></span>
                   {!entry.localPresent ? <span className="dsh-sync-badge is-info">{t('badgeRemoteOnly')}</span> : null}
                   {!entry.remotePresent ? <span className="dsh-sync-badge is-neutral">{t('badgeLocalOnlyNoRemote')}</span> : null}
@@ -257,7 +274,7 @@ function ConfigTab({ plugin, list, cfg, passphrase, busy, runAction, reload }) {
           ) : null}
           <div className="dsh-sync-bottom-actions" style={{ justifyContent: 'flex-end' }}>
             <button type="button" className="dsh-sync-btn is-small" disabled={busy} onClick={() => runWhole('local')}>{t('useLocalAll')}</button>
-            <button type="button" className="dsh-sync-btn is-small" disabled={busy} onClick={() => runWhole('remote')}>{remoteMissing ? t('removeLocalConfig') : t('useRemoteAll')}</button>
+            <button type="button" className="dsh-sync-btn is-small" disabled={busy} onClick={() => runWhole('remote')}>{remoteMissing ? (isSettingSource ? t('removeLocalSetting') : t('removeLocalConfig')) : t('useRemoteAll')}</button>
           </div>
         </div>
       )}
@@ -269,9 +286,10 @@ function ConfigTab({ plugin, list, cfg, passphrase, busy, runAction, reload }) {
  * Field-level config diff and per-file data diff for one plugin. The passphrase is controlled
  * by SyncPanel (memory only) and passed through to /diff and /action.
  */
-export function DiffModal({ plugin, initialTab, passphrase, syncSecrets, busy: externalBusy = false, onClose, runAction, onChanged }) {
+export function DiffModal({ plugin, source, initialTab, passphrase, syncSecrets, busy: externalBusy = false, onClose, runAction, onChanged }) {
   const t = useT();
-  const [tab, setTab] = useState(initialTab === 'data' ? 'data' : 'config');
+  const isSettingSource = !!source;
+  const [tab, setTab] = useState(isSettingSource || initialTab !== 'data' ? 'config' : 'data');
   const [state, setState] = useState({ phase: 'loading', diff: null, error: null });
   const alive = useRef(true);
   const seq = useRef(0);
@@ -280,14 +298,15 @@ export function DiffModal({ plugin, initialTab, passphrase, syncSecrets, busy: e
     const mine = ++seq.current;
     setState((prev) => ({ ...prev, phase: 'loading', error: null }));
     try {
-      const res = await api('diff', { plugin, passphrase: typeof pw === 'string' ? pw : '' });
+      const target = source ? { source } : { plugin };
+      const res = await api('diff', { ...target, passphrase: typeof pw === 'string' ? pw : '' });
       if (!alive.current || mine !== seq.current) return;
       setState({ phase: 'ready', diff: res && res.diff ? res.diff : null, error: null });
     } catch (err) {
       if (!alive.current || mine !== seq.current) return;
       setState({ phase: 'error', diff: null, error: err });
     }
-  }, [plugin]);
+  }, [plugin, source]);
 
   useEffect(() => {
     alive.current = true;
@@ -295,7 +314,7 @@ export function DiffModal({ plugin, initialTab, passphrase, syncSecrets, busy: e
     return () => { alive.current = false; };
     // Load once on open; reload is explicit via "reload diff with passphrase".
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [plugin]);
+  }, [plugin, source]);
 
   const diff = state.diff;
   const list = diff ? diff.list : null;
@@ -310,10 +329,14 @@ export function DiffModal({ plugin, initialTab, passphrase, syncSecrets, busy: e
 
   const busy = loading || !!externalBusy;
   const err = state.phase === 'error' ? state.error : null;
+  const targetName = list
+    ? (list.labelKey ? t(list.labelKey) : (list.name || source || plugin))
+    : (source || plugin);
+  const modalTitle = `${targetName} · ${tab === 'data' ? t('modalData') : t('modalConfig')}`;
 
   return (
     <Modal
-      title={`${list ? list.name : plugin} · ${tab === 'data' ? t('modalData') : t('modalConfig')}`}
+      title={modalTitle}
       subtitle={t('title')}
       onClose={onClose}
       wide
@@ -333,13 +356,15 @@ export function DiffModal({ plugin, initialTab, passphrase, syncSecrets, busy: e
             className={`dsh-sync-tab${tab === 'config' ? ' is-active' : ''}`}
             onClick={() => setTab('config')}
           >{t('modalConfig')}</button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={tab === 'data'}
-            className={`dsh-sync-tab${tab === 'data' ? ' is-active' : ''}`}
-            onClick={() => setTab('data')}
-          >{t('modalData')}</button>
+          {!isSettingSource ? (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={tab === 'data'}
+              className={`dsh-sync-tab${tab === 'data' ? ' is-active' : ''}`}
+              onClick={() => setTab('data')}
+            >{t('modalData')}</button>
+          ) : null}
         </div>
         <div className="dsh-sync-passphrase" style={{ padding: 0, border: 'none', background: 'transparent' }}>
           {passphrase ? (
@@ -368,6 +393,7 @@ export function DiffModal({ plugin, initialTab, passphrase, syncSecrets, busy: e
       {!err && !loading && tab === 'config' && cfg ? (
         <ConfigTab
           plugin={plugin}
+          source={source}
           list={list}
           cfg={cfg}
           passphrase={passphrase}
@@ -377,7 +403,7 @@ export function DiffModal({ plugin, initialTab, passphrase, syncSecrets, busy: e
         />
       ) : null}
 
-      {!err && !loading && tab === 'data' && data ? (
+      {!isSettingSource && !err && !loading && tab === 'data' && data ? (
         <DataDiff
           data={data}
           passphrase={passphrase}

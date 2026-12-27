@@ -37,6 +37,14 @@ export function shortHead(h) {
   return h.length > 7 ? h.slice(0, 7) : h;
 }
 
+/** Human description for an entry in the independent settings section (builtin/storage). */
+export function settingEntryDescription(t, rowId, sourceKind) {
+  if (sourceKind === 'storage') return t('entryDesc.storageOverrides');
+  const key = `entryDesc.${rowId}`;
+  const text = t(key);
+  return text && text !== key ? text : t('entryDesc.generic');
+}
+
 export function formatTime(iso) {
   if (!iso) return '';
   const d = new Date(iso);

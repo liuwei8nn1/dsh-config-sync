@@ -3,6 +3,7 @@ import { Modal } from './Modal.jsx';
 import { useT } from '../t-context.js';
 import { api } from '../api.js';
 import { errorText } from '../helpers.js';
+import { HelpTip } from './HelpTip.jsx';
 
 function ChangeGroup({ label, items }) {
   if (!Array.isArray(items) || items.length === 0) return null;
@@ -101,7 +102,8 @@ export function UploadPreviewModal({ passphrase, onClose, onDone }) {
   const selectAllConfig = () => {
     const next = { ...selectionRef.current };
     for (const c of choices) {
-      if (c.configEntries > 0) next[c.name] = { ...(next[c.name] || {}), config: true };
+      const key = c.key || c.name;
+      if (c.configEntries > 0) next[key] = { ...(next[key] || {}), config: true };
     }
     applySelection(next);
   };
@@ -109,7 +111,9 @@ export function UploadPreviewModal({ passphrase, onClose, onDone }) {
   const selectAllData = () => {
     const next = { ...selectionRef.current };
     for (const c of choices) {
-      if (c.dataFiles + c.secretFiles > 0) next[c.name] = { ...(next[c.name] || {}), data: true };
+      if (c.kind === 'source') continue;
+      const key = c.key || c.name;
+      if (c.dataFiles + c.secretFiles > 0) next[key] = { ...(next[key] || {}), data: true };
     }
     applySelection(next);
   };
@@ -144,6 +148,9 @@ export function UploadPreviewModal({ passphrase, onClose, onDone }) {
     : [];
   const configItems = ch && Array.isArray(ch.configDetails)
     ? ch.configDetails.map((d) => `${d.plugin} (${d.change})`)
+    : [];
+  const settingItems = ch && Array.isArray(ch.settingDetails)
+    ? ch.settingDetails.map((d) => `${d.labelKey ? t(d.labelKey) : d.source} (${d.change})`)
     : [];
   const numericData = ch
     ? [`${t('dataFilesAdded')}: ${ch.dataFilesAdded || 0}`, `${t('dataFilesChanged')}: ${ch.dataFilesChanged || 0}`, `${t('dataFilesRemoved')}: ${ch.dataFilesRemoved || 0}`]
@@ -185,7 +192,9 @@ export function UploadPreviewModal({ passphrase, onClose, onDone }) {
           </div>
           <div className="dsh-sync-upload-pick-list">
             {choices.map((c) => {
-              const sel = selection[c.name] || {};
+              const key = c.key || c.name;
+              const isSource = c.kind === 'source';
+              const sel = selection[key] || {};
               const cfgLocal = c.configEntries > 0;
               const dataLocal = c.dataFiles + c.secretFiles > 0;
               const cfgDisabled = !cfgLocal && c.remoteConfigEntries === 0;
@@ -197,27 +206,36 @@ export function UploadPreviewModal({ passphrase, onClose, onDone }) {
               const dataText = dataLocal
                 ? t('uploadPickDataCount', { count: dataCount })
                 : t('uploadPickDataRemoteOnly', { count: c.remoteDataFiles });
+              const displayName = c.labelKey ? t(c.labelKey) : c.name;
+              const helpText = isSource && c.helpKey ? t(c.helpKey) : '';
               return (
-                <div key={c.name} className="dsh-sync-upload-pick-row">
-                  <span className="dsh-sync-upload-pick-name">{c.name}</span>
+                <div key={key} className="dsh-sync-upload-pick-row">
+                  <span className="dsh-sync-upload-pick-name">
+                    {isSource ? <span className="dsh-sync-badge is-info" style={{ marginRight: 6 }}>{t('settingsSectionTitle')}</span> : null}
+                    {displayName}
+                    {helpText ? <HelpTip text={helpText} /> : null}
+                    {isSource && c.requiresRestart ? <span className="dsh-sync-badge is-warn" style={{ marginLeft: 6 }}>{t('restartRequiredBadge')}</span> : null}
+                  </span>
                   <label className={`dsh-sync-check${cfgDisabled ? ' is-disabled' : ''}`}>
                     <input
                       type="checkbox"
                       checked={!!sel.config}
                       disabled={cfgDisabled || uploading || refreshing || loading}
-                      onChange={(e) => toggleAspect(c.name, 'config', e.target.checked)}
+                      onChange={(e) => toggleAspect(key, 'config', e.target.checked)}
                     />
                     <span>{cfgText}</span>
                   </label>
-                  <label className={`dsh-sync-check${dataDisabled ? ' is-disabled' : ''}`}>
-                    <input
-                      type="checkbox"
-                      checked={!!sel.data}
-                      disabled={dataDisabled || uploading || refreshing || loading}
-                      onChange={(e) => toggleAspect(c.name, 'data', e.target.checked)}
-                    />
-                    <span>{dataText}</span>
-                  </label>
+                  {!isSource ? (
+                    <label className={`dsh-sync-check${dataDisabled ? ' is-disabled' : ''}`}>
+                      <input
+                        type="checkbox"
+                        checked={!!sel.data}
+                        disabled={dataDisabled || uploading || refreshing || loading}
+                        onChange={(e) => toggleAspect(key, 'data', e.target.checked)}
+                      />
+                      <span>{dataText}</span>
+                    </label>
+                  ) : null}
                 </div>
               );
             })}
@@ -247,6 +265,7 @@ export function UploadPreviewModal({ passphrase, onClose, onDone }) {
             <ChangeGroup label={t('configsRemoved')} items={ch.configsRemoved} />
             <ChangeGroup label={t('configsChanged')} items={ch.configsChanged} />
             <ChangeGroup label={`${t('modalConfig')} · ${t('details')}`} items={configItems} />
+            <ChangeGroup label={`${t('settingChanges')} · ${t('details')}`} items={settingItems} />
             {(ch.dataFilesAdded || ch.dataFilesRemoved || ch.dataFilesChanged) ? (
               <ChangeGroup label={`${t('modalData')} · ${t('details')}`} items={numericData} />
             ) : null}
