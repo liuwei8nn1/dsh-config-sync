@@ -257,7 +257,18 @@ var zh = {
   cancel: "\u53D6\u6D88",
   uploadTitle: "\u4E0A\u4F20\u672C\u673A\u5230\u8FDC\u7A0B",
   uploadPreparing: "\u6B63\u5728\u62C9\u53D6\u8FDC\u7A0B\u5E76\u8BA1\u7B97\u5C06\u53D1\u751F\u7684\u53D8\u66F4\u2026",
-  uploadSemantics: "\u4E0A\u4F20\u4F1A\u7528\u672C\u673A\u5F53\u524D\u5FEB\u7167\u8986\u76D6\u8FDC\u7A0B\u8BE5 profile\uFF1A\u672C\u673A\u63D2\u4EF6\u7684\u914D\u7F6E/\u6570\u636E\u5747\u4EE5\u672C\u673A\u5185\u5BB9\u5199\u5165\uFF08\u4E0D\u53D7\u4E0B\u65B9\u201C\u540C\u6B65\u914D\u7F6E/\u540C\u6B65\u6570\u636E\u201D\u52FE\u9009\u5F71\u54CD\uFF09\uFF1B\u8FDC\u7A0B\u5B58\u5728\u4F46\u672C\u673A\u672A\u5B89\u88C5\u7684\u63D2\u4EF6\u4F1A\u4ECE\u8BE5 profile \u7684\u8FDC\u7A0B\u5FEB\u7167\u4E2D\u79FB\u9664\u3002",
+  uploadSemantics: "\u4E0A\u4F20\u4F1A\u7528\u672C\u673A\u5185\u5BB9\u66F4\u65B0\u8FDC\u7A0B\u8BE5 profile\uFF1A\u8BF7\u5728\u4E0B\u65B9\u52FE\u9009\u8981\u4E0A\u4F20\u7684\u914D\u7F6E/\u6570\u636E\uFF08\u9ED8\u8BA4\u5168\u90E8\u4E0D\u52FE\u9009\uFF0C\u672A\u52FE\u9009\u7684\u63D2\u4EF6\u5728\u8FDC\u7A0B\u4FDD\u6301\u539F\u6837\uFF1B\u4E0E\u4E3B\u754C\u9762\u7684\u201C\u540C\u6B65\u914D\u7F6E/\u540C\u6B65\u6570\u636E\u201D\u52FE\u9009\u65E0\u5173\uFF09\uFF1B\u63D2\u4EF6\u6E05\u5355\u6309\u672C\u673A\u5168\u91CF\u66F4\u65B0\uFF0C\u8FDC\u7A0B\u5B58\u5728\u4F46\u672C\u673A\u672A\u5B89\u88C5\u7684\u63D2\u4EF6\u4F1A\u4ECE\u8FDC\u7A0B\u8BE5 profile \u5FEB\u7167\u79FB\u9664\u3002",
+  uploadPickTitle: "\u9009\u62E9\u8981\u4E0A\u4F20\u7684\u5185\u5BB9",
+  uploadPickHint: "\u9ED8\u8BA4\u5168\u90E8\u4E0D\u52FE\u9009\uFF1B\u53EA\u4E0A\u4F20\u4F60\u52FE\u9009\u7684\u63D2\u4EF6\u914D\u7F6E/\u6570\u636E\uFF0C\u672A\u52FE\u9009\u7684\u63D2\u4EF6\u8FDC\u7A0B\u4FDD\u6301\u539F\u6837\u3002",
+  uploadPickAllConfig: "\u5168\u9009\u914D\u7F6E",
+  uploadPickAllData: "\u5168\u9009\u6570\u636E",
+  uploadPickClear: "\u6E05\u7A7A",
+  uploadPickConfigCount: "\u914D\u7F6E\uFF08{count} \u9879\uFF09",
+  uploadPickConfigRemoteOnly: "\u914D\u7F6E\uFF08\u672C\u673A\u4E3A\u7A7A\uFF0C\u52FE\u9009\u5C06\u79FB\u9664\u8FDC\u7A0B {count} \u9879\uFF09",
+  uploadPickDataCount: "\u6570\u636E\uFF08{count} \u4E2A\u6587\u4EF6\uFF09",
+  uploadPickDataRemoteOnly: "\u6570\u636E\uFF08\u672C\u673A\u4E3A\u7A7A\uFF0C\u52FE\u9009\u5C06\u79FB\u9664\u8FDC\u7A0B {count} \u4E2A\u6587\u4EF6\uFF09",
+  uploadPickSummary: "\u5DF2\u9009\uFF1A\u914D\u7F6E {config} \u4E2A\u63D2\u4EF6\uFF0C\u6570\u636E {data} \u4E2A\u63D2\u4EF6",
+  uploadPickNothingYet: "\u8BF7\u5148\u5728\u4E0A\u65B9\u52FE\u9009\u8981\u4E0A\u4F20\u7684\u914D\u7F6E/\u6570\u636E\uFF08\u9ED8\u8BA4\u4E0D\u52FE\u9009\uFF09\u3002",
   uploadChanges: "\u5C06\u53D1\u751F\u7684\u8FDC\u7A0B\u53D8\u66F4",
   pluginsAdded: "\u65B0\u589E\u63D2\u4EF6",
   pluginsRemoved: "\u79FB\u9664\u63D2\u4EF6",
@@ -542,7 +553,18 @@ var en = {
   cancel: "Cancel",
   uploadTitle: "Upload local to remote",
   uploadPreparing: "Pulling remote and computing changes\u2026",
-  uploadSemantics: "Upload replaces this profile\u2019s remote snapshot with the current local snapshot: local configs/data are written as-is (the \u201CSync config / Sync data\u201D checkboxes below do not affect upload); plugins present remotely but not installed locally are removed from this profile\u2019s remote snapshot.",
+  uploadSemantics: "Upload updates this profile\u2019s remote snapshot with local content: pick what to upload below (nothing is checked by default; unchecked plugins stay as-is remotely; independent of the main \u201CSync config / Sync data\u201D checkboxes). The plugin list is always updated from local, and plugins present remotely but not installed locally are removed from this profile\u2019s remote snapshot.",
+  uploadPickTitle: "Choose what to upload",
+  uploadPickHint: "Nothing is checked by default; only checked plugin config/data is uploaded, unchecked plugins stay unchanged remotely.",
+  uploadPickAllConfig: "All configs",
+  uploadPickAllData: "All data",
+  uploadPickClear: "Clear",
+  uploadPickConfigCount: "Config ({count} entries)",
+  uploadPickConfigRemoteOnly: "Config (local empty; checking removes {count} remote entries)",
+  uploadPickDataCount: "Data ({count} files)",
+  uploadPickDataRemoteOnly: "Data (local empty; checking removes {count} remote files)",
+  uploadPickSummary: "Selected: {config} plugin config(s), {data} plugin data set(s)",
+  uploadPickNothingYet: "Check the configs/data to upload above first (nothing is checked by default).",
   uploadChanges: "Remote changes to be made",
   pluginsAdded: "Plugins added",
   pluginsRemoved: "Plugins removed",
@@ -1793,48 +1815,102 @@ function ChangeGroup({ label, items }) {
     ] }) : null
   ] });
 }
+function buildSelectedPayload(selection) {
+  const out = {};
+  for (const [name, sel] of Object.entries(selection || {})) {
+    const item = {};
+    if (sel && sel.config) item.config = true;
+    if (sel && sel.data) item.data = true;
+    if (Object.keys(item).length > 0) out[name] = item;
+  }
+  return out;
+}
 function UploadPreviewModal({ passphrase, onClose, onDone }) {
   const t = useT();
   const [phase, setPhase] = (0, import_react6.useState)("loading");
   const [preview, setPreview] = (0, import_react6.useState)(null);
+  const [choices, setChoices] = (0, import_react6.useState)([]);
+  const [selection, setSelection] = (0, import_react6.useState)({});
+  const [refreshing, setRefreshing] = (0, import_react6.useState)(false);
   const [error, setError] = (0, import_react6.useState)(null);
   const aliveRef = (0, import_react6.useRef)(true);
+  const seqRef = (0, import_react6.useRef)(0);
+  const selectionRef = (0, import_react6.useRef)(selection);
+  const expectedHeadRef = (0, import_react6.useRef)(null);
+  selectionRef.current = selection;
+  const fetchPreview = (0, import_react6.useCallback)(async (sel, opts = {}) => {
+    const mine = ++seqRef.current;
+    const selected = buildSelectedPayload(sel);
+    if (opts.initial) {
+      setPhase("loading");
+    } else {
+      setRefreshing(true);
+    }
+    try {
+      const data = await api("upload/preview", {
+        selected,
+        passphrase: typeof passphrase === "string" ? passphrase : "",
+        ...opts.cached ? { cached: true, expectedHead: expectedHeadRef.current } : {}
+      });
+      if (!aliveRef.current || mine !== seqRef.current) return;
+      setPreview(data);
+      if (Array.isArray(data.choices)) setChoices(data.choices);
+      if (typeof data.expectedHead === "string" && data.expectedHead !== "") expectedHeadRef.current = data.expectedHead;
+      setError(null);
+      setPhase("ready");
+    } catch (err) {
+      if (!aliveRef.current || mine !== seqRef.current) return;
+      setError(err);
+      if (opts.initial) setPhase("error");
+      else setPhase("ready");
+    } finally {
+      if (aliveRef.current && mine === seqRef.current) setRefreshing(false);
+    }
+  }, [passphrase]);
   (0, import_react6.useEffect)(() => {
     aliveRef.current = true;
+    void fetchPreview({}, { initial: true });
     return () => {
       aliveRef.current = false;
     };
   }, []);
-  const runPreview = (0, import_react6.useCallback)(async (pwd) => {
-    setPhase("loading");
-    setError(null);
-    try {
-      const data = await api("upload/preview", {
-        passphrase: typeof pwd === "string" ? pwd : ""
-      });
-      if (!aliveRef.current) return;
-      setPreview(data);
-      setPhase("ready");
-    } catch (err) {
-      if (!aliveRef.current) return;
-      setError(err);
-      setPhase("error");
-    }
-  }, []);
-  (0, import_react6.useEffect)(() => {
-    runPreview(passphrase);
-  }, []);
   const loading = phase === "loading";
   const uploading = phase === "uploading";
   const ch = preview && preview.changes ? preview.changes : null;
+  const applySelection = (next) => {
+    selectionRef.current = next;
+    setSelection(next);
+    void fetchPreview(next, { cached: true });
+  };
+  const toggleAspect = (name, aspect, checked) => {
+    if (uploading) return;
+    const prev = selectionRef.current[name] || {};
+    applySelection({ ...selectionRef.current, [name]: { ...prev, [aspect]: checked } });
+  };
+  const selectAllConfig = () => {
+    const next = { ...selectionRef.current };
+    for (const c of choices) {
+      if (c.configEntries > 0) next[c.name] = { ...next[c.name] || {}, config: true };
+    }
+    applySelection(next);
+  };
+  const selectAllData = () => {
+    const next = { ...selectionRef.current };
+    for (const c of choices) {
+      if (c.dataFiles + c.secretFiles > 0) next[c.name] = { ...next[c.name] || {}, data: true };
+    }
+    applySelection(next);
+  };
+  const clearSelection = () => applySelection({});
   const doUpload = async () => {
-    if (uploading || loading || !preview || !ch || !ch.hasChanges) return;
+    if (uploading || loading || refreshing || !preview || !ch || !ch.hasChanges) return;
     setPhase("uploading");
     setError(null);
     try {
       const res = await api("upload", {
-        expectedHead: preview.expectedHead ?? null,
-        passphrase: typeof passphrase === "string" ? passphrase : ""
+        expectedHead: preview.expectedHead ?? expectedHeadRef.current ?? null,
+        passphrase: typeof passphrase === "string" ? passphrase : "",
+        selected: buildSelectedPayload(selectionRef.current)
       });
       if (!aliveRef.current) return;
       onDone?.(res);
@@ -1844,15 +1920,20 @@ function UploadPreviewModal({ passphrase, onClose, onDone }) {
       setPhase("ready");
     }
   };
+  const selectedConfigCount = Object.values(selection).filter((s) => s && s.config).length;
+  const selectedDataCount = Object.values(selection).filter((s) => s && s.data).length;
+  const selectedAspectCount = selectedConfigCount + selectedDataCount;
   const needsPass = !!(preview && preview.needsPassphrase) || !!(ch && ch.needsPassphrase);
   const dataItems = ch && Array.isArray(ch.dataDetails) ? ch.dataDetails.map((d) => `${d.plugin}: ${d.path} (${d.change})`) : [];
+  const configItems = ch && Array.isArray(ch.configDetails) ? ch.configDetails.map((d) => `${d.plugin} (${d.change})`) : [];
   const numericData = ch ? [`${t("dataFilesAdded")}: ${ch.dataFilesAdded || 0}`, `${t("dataFilesChanged")}: ${ch.dataFilesChanged || 0}`, `${t("dataFilesRemoved")}: ${ch.dataFilesRemoved || 0}`] : [];
-  const canUpload = !!ch && !!ch.hasChanges && !loading && !uploading;
+  const canUpload = !!ch && !!ch.hasChanges && !loading && !refreshing && !uploading;
+  const hasChoices = choices.length > 0;
   const footer = /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "dsh-sync-btn", onClick: () => runPreview(passphrase), disabled: loading || uploading, children: t("previewAgain") }),
+    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "dsh-sync-btn", onClick: () => fetchPreview(selectionRef.current, { cached: false }), disabled: loading || refreshing || uploading, children: t("previewAgain") }),
     /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "dsh-sync-btn", onClick: onClose, disabled: uploading, children: t("cancel") }),
     /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("button", { type: "button", className: "dsh-sync-btn is-primary", onClick: doUpload, disabled: !canUpload, children: [
-      uploading ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "dsh-sync-spinner", "aria-hidden": "true" }) : null,
+      uploading || refreshing ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "dsh-sync-spinner", "aria-hidden": "true" }) : null,
       uploading ? t("uploadingNow") : t("uploadConfirm")
     ] })
   ] });
@@ -1863,10 +1944,61 @@ function UploadPreviewModal({ passphrase, onClose, onDone }) {
       t("uploadPreparing")
     ] }) : null,
     error ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "dsh-sync-notice is-danger", role: "alert", children: errorText(t, error) }) : null,
+    hasChoices ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dsh-sync-upload-pick", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dsh-sync-upload-pick-head", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "dsh-sync-upload-group-title", style: { margin: 0 }, children: t("uploadPickTitle") }),
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "dsh-sync-hint", style: { marginTop: 2 }, children: t("uploadPickHint") })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dsh-sync-upload-pick-tools", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "dsh-sync-btn is-small", onClick: selectAllConfig, disabled: uploading || refreshing || loading, children: t("uploadPickAllConfig") }),
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "dsh-sync-btn is-small", onClick: selectAllData, disabled: uploading || refreshing || loading, children: t("uploadPickAllData") }),
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "dsh-sync-btn is-small", onClick: clearSelection, disabled: uploading || refreshing || loading || selectedAspectCount === 0, children: t("uploadPickClear") })
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "dsh-sync-upload-pick-list", children: choices.map((c) => {
+        const sel = selection[c.name] || {};
+        const cfgLocal = c.configEntries > 0;
+        const dataLocal = c.dataFiles + c.secretFiles > 0;
+        const cfgDisabled = !cfgLocal && c.remoteConfigEntries === 0;
+        const dataDisabled = !dataLocal && c.remoteDataFiles === 0;
+        const cfgText = cfgLocal ? t("uploadPickConfigCount", { count: c.configEntries }) : t("uploadPickConfigRemoteOnly", { count: c.remoteConfigEntries });
+        const dataCount = c.dataFiles + c.secretFiles;
+        const dataText = dataLocal ? t("uploadPickDataCount", { count: dataCount }) : t("uploadPickDataRemoteOnly", { count: c.remoteDataFiles });
+        return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dsh-sync-upload-pick-row", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "dsh-sync-upload-pick-name", children: c.name }),
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("label", { className: `dsh-sync-check${cfgDisabled ? " is-disabled" : ""}`, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+              "input",
+              {
+                type: "checkbox",
+                checked: !!sel.config,
+                disabled: cfgDisabled || uploading || refreshing || loading,
+                onChange: (e) => toggleAspect(c.name, "config", e.target.checked)
+              }
+            ),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: cfgText })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("label", { className: `dsh-sync-check${dataDisabled ? " is-disabled" : ""}`, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+              "input",
+              {
+                type: "checkbox",
+                checked: !!sel.data,
+                disabled: dataDisabled || uploading || refreshing || loading,
+                onChange: (e) => toggleAspect(c.name, "data", e.target.checked)
+              }
+            ),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: dataText })
+          ] })
+        ] }, c.name);
+      }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "dsh-sync-hint", style: { marginTop: 4 }, children: t("uploadPickSummary", { config: selectedConfigCount, data: selectedDataCount }) })
+    ] }) : null,
     needsPass ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "dsh-sync-hint", children: t("passphraseNeededUpload") }) : null,
     needsPass && !passphrase ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "dsh-sync-hint", children: t("passphraseNotSetHint") }) : null,
     needsPass && passphrase ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "dsh-sync-hint", children: t("passphraseHint") }) : null,
-    !loading && ch ? !ch.hasChanges ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "dsh-sync-notice", children: t("uploadNoChanges") }) : /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dsh-sync-upload-list", children: [
+    !loading && ch ? !ch.hasChanges ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "dsh-sync-notice", children: selectedAspectCount === 0 && hasChoices ? t("uploadPickNothingYet") : t("uploadNoChanges") }) : /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dsh-sync-upload-list", children: [
       /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dsh-sync-upload-group-title", style: { margin: 0 }, children: [
         t("uploadChanges"),
         preview && preview.expectedHead ? ` \xB7 HEAD ${String(preview.expectedHead).slice(0, 7)}` : ""
@@ -1877,6 +2009,7 @@ function UploadPreviewModal({ passphrase, onClose, onDone }) {
       /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ChangeGroup, { label: t("configsAdded"), items: ch.configsAdded }),
       /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ChangeGroup, { label: t("configsRemoved"), items: ch.configsRemoved }),
       /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ChangeGroup, { label: t("configsChanged"), items: ch.configsChanged }),
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ChangeGroup, { label: `${t("modalConfig")} \xB7 ${t("details")}`, items: configItems }),
       ch.dataFilesAdded || ch.dataFilesRemoved || ch.dataFilesChanged ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ChangeGroup, { label: `${t("modalData")} \xB7 ${t("details")}`, items: numericData }) : null,
       /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ChangeGroup, { label: `${t("modalData")} \xB7 ${t("uploadChanges")}`, items: dataItems })
     ] }) : null,
@@ -2776,6 +2909,13 @@ button.dsh-sync-badge:focus-visible { outline: 2px solid var(--dsw-focus-ring-co
 .dsh-sync-upload-group-title { font-size: 12px; font-weight: 600; margin-bottom: 2px; }
 .dsh-sync-upload-items { margin: 0; padding-left: 18px; color: var(--dsh-sync-text-2); font-size: 12px; }
 .dsh-sync-upload-items li { word-break: break-all; }
+.dsh-sync-upload-pick { border: var(--dsh-sync-border); border-radius: var(--dsh-sync-radius-sm); padding: 8px 10px; background: var(--dsh-sync-card); display: flex; flex-direction: column; gap: 6px; }
+.dsh-sync-upload-pick-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 6px 10px; }
+.dsh-sync-upload-pick-tools { display: flex; flex-wrap: wrap; gap: 6px; }
+.dsh-sync-upload-pick-list { display: flex; flex-direction: column; max-height: 230px; overflow: auto; border-top: var(--dsh-sync-border); }
+.dsh-sync-upload-pick-row { display: flex; align-items: center; gap: 8px 12px; padding: 5px 2px; border-bottom: var(--dsh-sync-border); font-size: 12px; flex-wrap: wrap; }
+.dsh-sync-upload-pick-name { flex: 1 1 220px; min-width: 160px; font-family: var(--dsh-sync-mono); font-size: 12px; word-break: break-all; }
+.dsh-sync-upload-pick-row .dsh-sync-check { white-space: nowrap; }
 .dsh-sync-builds { margin: 0; padding: 8px 10px; border-radius: var(--dsh-sync-radius-sm); background: var(--dsh-sync-card-2); border: var(--dsh-sync-border); font-family: var(--dsh-sync-mono); font-size: 12px; max-height: 180px; overflow: auto; white-space: pre-wrap; word-break: break-all; }
 
 .dsh-sync-toasts { position: fixed; right: 18px; bottom: 18px; z-index: 1200; display: flex; flex-direction: column; gap: 8px; max-width: min(420px, calc(100vw - 36px)); pointer-events: none; }

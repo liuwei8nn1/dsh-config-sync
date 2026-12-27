@@ -200,6 +200,13 @@ button.dsh-sync-badge:focus-visible { outline: 2px solid var(--dsw-focus-ring-co
 .dsh-sync-upload-group-title { font-size: 12px; font-weight: 600; margin-bottom: 2px; }
 .dsh-sync-upload-items { margin: 0; padding-left: 18px; color: var(--dsh-sync-text-2); font-size: 12px; }
 .dsh-sync-upload-items li { word-break: break-all; }
+.dsh-sync-upload-pick { border: var(--dsh-sync-border); border-radius: var(--dsh-sync-radius-sm); padding: 8px 10px; background: var(--dsh-sync-card); display: flex; flex-direction: column; gap: 6px; }
+.dsh-sync-upload-pick-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 6px 10px; }
+.dsh-sync-upload-pick-tools { display: flex; flex-wrap: wrap; gap: 6px; }
+.dsh-sync-upload-pick-list { display: flex; flex-direction: column; max-height: 230px; overflow: auto; border-top: var(--dsh-sync-border); }
+.dsh-sync-upload-pick-row { display: flex; align-items: center; gap: 8px 12px; padding: 5px 2px; border-bottom: var(--dsh-sync-border); font-size: 12px; flex-wrap: wrap; }
+.dsh-sync-upload-pick-name { flex: 1 1 220px; min-width: 160px; font-family: var(--dsh-sync-mono); font-size: 12px; word-break: break-all; }
+.dsh-sync-upload-pick-row .dsh-sync-check { white-space: nowrap; }
 .dsh-sync-builds { margin: 0; padding: 8px 10px; border-radius: var(--dsh-sync-radius-sm); background: var(--dsh-sync-card-2); border: var(--dsh-sync-border); font-family: var(--dsh-sync-mono); font-size: 12px; max-height: 180px; overflow: auto; white-space: pre-wrap; word-break: break-all; }
 
 .dsh-sync-toasts { position: fixed; right: 18px; bottom: 18px; z-index: 1200; display: flex; flex-direction: column; gap: 8px; max-width: min(420px, calc(100vw - 36px)); pointer-events: none; }

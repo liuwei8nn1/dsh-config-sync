@@ -184,6 +184,46 @@ test('end-to-end service: refresh, upload preview/upload, second device edit, di
   }
 });
 
+test('upload with explicit selection: choices list, cached preview, unselected aspects preserved in remote', async (t) => {
+  const base = mkTemp('svc-upload-pick-');
+  try {
+    const { remoteDir } = initBareRemote(base);
+    const fakeUrl = enableGitRewrite(t, base, remoteDir);
+    const A = setupEnv(path.join(base, 'A'));
+    const svc = makeService(A.env, { gitUrl: fakeUrl, pluginManager: () => A.pm, configEditor: () => A.editor });
+    const full = await svc.previewUpload({ selected: { alpha: { config: true, data: true } } });
+    assert.ok(Array.isArray(full.choices));
+    const alphaChoice = full.choices.find((c) => c.name === 'alpha');
+    assert.ok(alphaChoice);
+    assert.equal(alphaChoice.configEntries, 1);
+    assert.equal(alphaChoice.dataFiles, 1);
+    const up1 = await svc.upload({ expectedHead: full.expectedHead, selected: { alpha: { config: true, data: true } } });
+
+    // Nothing selected: cached preview (no git fetch) shows no changes once remote matches local.
+    const empty = await svc.previewUpload({ selected: {}, cached: true, expectedHead: up1.head });
+    assert.equal(empty.expectedHead, up1.head);
+    assert.equal(empty.changes.hasChanges, false);
+
+    // Change both local config and data; selecting only config uploads config and preserves remote data.
+    A.rows[0].override = { model: 'changed' };
+    fs.writeFileSync(path.join(A.env.dshHome, 'alpha', 'notes.txt'), 'v2\n');
+    const cfgOnly = await svc.previewUpload({
+      selected: { alpha: { config: true } }, cached: true, expectedHead: up1.head,
+    });
+    assert.equal(cfgOnly.changes.configsChanged, 1);
+    assert.equal(cfgOnly.changes.dataFilesChanged, 0);
+    assert.equal(cfgOnly.changes.dataFilesAdded, 0);
+    await svc.upload({ expectedHead: cfgOnly.expectedHead, selected: { alpha: { config: true } } });
+
+    const st = await svc.status();
+    const row = st.rows.find((r) => r.name === 'alpha');
+    assert.equal(row.config.state, 'equal');
+    assert.equal(row.data.state, 'local-changed');
+  } finally {
+    rmDir(base);
+  }
+});
+
 test('service diff and secret upload/passphrase handling with encrypted configs and data', async (t) => {
   const base = mkTemp('svc-secret-');
   try {
