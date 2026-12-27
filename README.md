@@ -12,7 +12,7 @@
 - **密钥与加密**：密钥字段与密钥文件默认**绝不明文上传**（公开 JSON/文件里只写隐藏标记或直接不包含）。开启“加密同步密钥”并提供口令后，使用 `scrypt + AES-256-GCM` 信封加密上传，信封 AAD 绑定用途与插件名；口令只存在当前页面内存里，不落盘。
 - **可撤销的冲突处理**：冲突项不会在普通“应用所选”里静默覆盖，必须打开差异弹窗显式选择；有未解决冲突时应用按钮禁用并提示。
 - **构建批准**：底层插件管理器返回 `pendingBuilds` 时不自动重试，弹窗展示待批准的构建脚本，由你批准后重试或取消。
-- **双入口**：侧边栏底部入口（`sidebar.footer.action`）与内置插件页标签（`plugins.tab`，当插件管理器存在时显示）。
+- **设置入口**：在 DSH「设置」中注册一个“配置同步”分区（`settings.section`），打开即可使用全部功能。
 
 ## 设置
 
@@ -59,7 +59,7 @@ npm test             # node --test，含本地 bare Git 仓库端到端测试（
 在 DSH 插件管理器中从本地目录安装（或把仓库打包后安装）。插件入口：
 
 - 宿主：`index.js` → `lib/routes.js` → `lib/service.js`，通过 `ctx.webServer.register({ kind: 'prefix', path: '/dsh-config-sync/api' })` 注册 API；
-- 客户端：`client.js`（由 `src/client/index.jsx` 构建），注册 `sidebar.footer.action`、`main`、`plugins.tab` 三个槽位以及 `dshConfigSync` 语言包。
+- 客户端：`client.js`（由 `src/client/index.jsx` 构建），注册 `settings.section` 槽位（“设置 → 配置同步”分区）以及 `dshConfigSync` 语言包。
 
 ### 目录结构
 

@@ -25,7 +25,6 @@ var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: tru
 var index_exports = {};
 __export(index_exports, {
   PANEL_ID: () => PANEL_ID,
-  PLUGINS_PAGE: () => PLUGINS_PAGE,
   apply: () => apply,
   inject: () => inject
 });
@@ -2374,7 +2373,7 @@ var STYLES = `
 }
 .dsh-sync-root *, .dsh-sync-root *::before, .dsh-sync-root *::after { box-sizing: border-box; }
 .dsh-sync-inner { max-width: 1120px; margin: 0 auto; padding: 24px clamp(14px, 3vw, 36px) 120px; display: flex; flex-direction: column; gap: 16px; }
-.dsh-sync-embedded .dsh-sync-inner { padding-top: 12px; }
+.dsh-sync-embedded .dsh-sync-inner { padding: 10px 0 28px; }
 
 .dsh-sync-header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .dsh-sync-title { margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; color: var(--dsh-sync-text); }
@@ -2532,12 +2531,22 @@ button.dsh-sync-badge:hover { filter: brightness(1.08); }
 .dsh-sync-toast-text { flex: 1; }
 .dsh-sync-toast-close { appearance: none; border: none; background: transparent; color: var(--dsh-sync-text-2); cursor: pointer; padding: 0 2px; font-size: 14px; line-height: 1; }
 
-.dsh-sync-footer-entry { appearance: none; display: flex; align-items: center; gap: 8px; width: 100%; min-height: 34px; padding: 6px 10px; border: none; border-radius: var(--dsw-radius-sm, 8px); background: transparent; color: var(--dsw-alias-label-secondary, var(--dsw-alias-label-primary, inherit)); font: inherit; font-size: 13px; cursor: pointer; text-align: left; }
-.dsh-sync-footer-entry:hover { background: var(--dsw-alias-interactive-bg-hover, rgba(128,128,128,0.12)); color: var(--dsw-alias-label-primary, inherit); }
-.dsh-sync-footer-entry:focus-visible { outline: 2px solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary, #4d6bfe)); outline-offset: -2px; }
-.dsh-sync-footer-entry.is-rail { justify-content: center; padding: 6px; width: auto; }
-.dsh-sync-footer-entry-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.dsh-sync-footer-icon { flex: none; display: inline-flex; }
+/* The plugin lives in the Settings section column (~560px wide), so the tables
+   always use the stacked card layout there instead of a 7-column grid. */
+.dsh-sync-embedded .dsh-sync-table thead { display: none; }
+.dsh-sync-embedded .dsh-sync-table, .dsh-sync-embedded .dsh-sync-table tbody, .dsh-sync-embedded .dsh-sync-table tr, .dsh-sync-embedded .dsh-sync-table td { display: block; width: 100%; }
+.dsh-sync-embedded .dsh-sync-table tr { border-bottom: var(--dsh-sync-border); padding: 6px 0; }
+.dsh-sync-embedded .dsh-sync-table tr:last-child { border-bottom: none; }
+.dsh-sync-embedded .dsh-sync-table td { border-bottom: none; padding: 5px 12px; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: flex-start; justify-content: space-between; }
+.dsh-sync-embedded .dsh-sync-table td::before { content: attr(data-label); flex: none; width: 84px; color: var(--dsh-sync-text-2); font-size: 11.5px; padding-top: 2px; }
+.dsh-sync-embedded .dsh-sync-table td > .dsh-sync-cell { flex: 1 1 180px; min-width: 0; }
+.dsh-sync-embedded .dsh-sync-table td > .dsh-sync-checks { flex: 1 1 120px; min-width: 0; flex-direction: row; flex-wrap: wrap; gap: 6px 14px; }
+.dsh-sync-embedded .dsh-sync-diff-table, .dsh-sync-embedded .dsh-sync-diff-table tbody, .dsh-sync-embedded .dsh-sync-diff-table tr, .dsh-sync-embedded .dsh-sync-diff-table td { display: block; width: 100%; }
+.dsh-sync-embedded .dsh-sync-diff-table thead { display: none; }
+.dsh-sync-embedded .dsh-sync-diff-table tr { border-bottom: var(--dsh-sync-border); padding: 4px 0; }
+.dsh-sync-embedded .dsh-sync-diff-table td { border-bottom: none; padding: 4px 8px; }
+.dsh-sync-embedded .dsh-sync-diff-table td::before { content: attr(data-label); display: block; font-size: 11px; color: var(--dsh-sync-text-2); margin-bottom: 2px; }
+.dsh-sync-embedded .dsh-sync-diff-table .col-path, .dsh-sync-embedded .dsh-sync-diff-table .col-val, .dsh-sync-embedded .dsh-sync-diff-table .col-choice { width: auto; }
 
 @media (max-width: 820px) {
   .dsh-sync-table thead { display: none; }
@@ -2564,7 +2573,6 @@ button.dsh-sync-badge:hover { filter: brightness(1.08); }
 // src/client/index.jsx
 var import_jsx_runtime11 = require("react/jsx-runtime");
 var PANEL_ID = "dsh-config-sync";
-var PLUGINS_PAGE = "plugins";
 var inject = ["slots", "locale"];
 function report(what, error) {
   try {
@@ -2629,60 +2637,10 @@ function useLocaleRevision(ctx) {
     return 0;
   }
 }
-function SyncIcon({ size = 18 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
-    "svg",
-    {
-      width: size,
-      height: size,
-      viewBox: "0 0 24 24",
-      fill: "none",
-      stroke: "currentColor",
-      strokeWidth: "1.8",
-      strokeLinecap: "round",
-      strokeLinejoin: "round",
-      "aria-hidden": "true",
-      children: [
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("path", { d: "M20 7h-9" }),
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("path", { d: "M14 17H5" }),
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("circle", { cx: "17", cy: "17", r: "3" }),
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("circle", { cx: "7", cy: "7", r: "3" })
-      ]
-    }
-  );
-}
-function makeSidebarAction(ctx, t, openPluginsPanel) {
-  return function SidebarAction(props) {
+function makePanel(ctx, t) {
+  return function Panel() {
     useLocaleRevision(ctx);
-    const wide = !!props?.wide;
-    const label = t("entryLabel");
-    return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
-      "button",
-      {
-        type: "button",
-        className: `dsh-sync-footer-entry${wide ? "" : " is-rail"}`,
-        title: label,
-        "aria-label": label,
-        onClick: () => {
-          try {
-            openPluginsPanel();
-          } catch (error) {
-            report("open panel", error);
-          }
-        },
-        children: [
-          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "dsh-sync-footer-icon", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(SyncIcon, { size: wide ? 18 : 20 }) }),
-          wide ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "dsh-sync-footer-entry-label", children: label }) : null
-        ]
-      }
-    );
-  };
-}
-function makePanel(ctx, t, embedded) {
-  return function Panel(props) {
-    useLocaleRevision(ctx);
-    const inner = /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(TCtx.Provider, { value: t, children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(SyncPanel, { embedded, ...props }) });
-    return inner;
+    return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(TCtx.Provider, { value: t, children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(SyncPanel, { embedded: true }) });
   };
 }
 function apply(ctx) {
@@ -2718,51 +2676,17 @@ function apply(ctx) {
   } catch (error) {
     report("style injection", error);
   }
-  let openPluginsPanel = () => {
-  };
+  const Panel = makePanel(ctx, t);
   try {
-    const scope = ctx.inject(["layout"], (scoped) => {
-      const layout = scoped.layout;
-      openPluginsPanel = () => {
-        if (typeof layout.selectPanel === "function") {
-          layout.selectPanel(PLUGINS_PAGE);
-        }
-      };
-    });
-    ctx.effect(() => scope, "dsh-config-sync: layout");
-  } catch (error) {
-    report("layout scope", error);
-  }
-  const Panel = makePanel(ctx, t, false);
-  const EmbeddedPanel = makePanel(ctx, t, true);
-  const SidebarAction = makeSidebarAction(ctx, t, openPluginsPanel);
-  try {
-    ctx.slots.inject("sidebar.footer.action", () => ctx.slots.register({
-      name: "sidebar.footer.action",
+    ctx.slots.inject("settings.section", () => ctx.slots.register({
+      name: "settings.section",
       id: PANEL_ID,
-      order: 1
-    }, SidebarAction));
-  } catch (error) {
-    report("sidebar footer registration", error);
-  }
-  try {
-    ctx.slots.inject("main", () => ctx.slots.register({
-      name: "main",
-      key: PANEL_ID
+      order: 30,
+      label: () => t("title"),
+      locale: NS
     }, Panel));
   } catch (error) {
-    report("panel registration", error);
-  }
-  try {
-    ctx.slots.inject("plugins.tab", () => ctx.slots.register({
-      name: "plugins.tab",
-      id: PANEL_ID,
-      order: -10,
-      label: () => t("tabLabel"),
-      locale: NS
-    }, EmbeddedPanel));
-  } catch (error) {
-    report("plugins tab registration", error);
+    report("settings section registration", error);
   }
 }
     return module.exports;

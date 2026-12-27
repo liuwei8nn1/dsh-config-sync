@@ -35,13 +35,17 @@ async function call(handler, opts) {
   return res;
 }
 
-test('sameOrigin requires http(s) origin matching host exactly', () => {
+test('sameOrigin accepts a matching http(s)/dsh-app origin or no origin (desktop-forwarded)', () => {
   assert.equal(sameOrigin({ headers: { origin: 'http://localhost:1', host: 'localhost:1' } }), true);
   assert.equal(sameOrigin({ headers: { origin: 'https://a.com', host: 'A.COM' } }), true);
+  assert.equal(sameOrigin({ headers: { origin: 'dsh-app://app', host: '127.0.0.1:4096' } }), true);
+  // The desktop host strips Origin before forwarding; browsers always send it on cross-site POSTs.
+  assert.equal(sameOrigin({ headers: { host: 'a' } }), true);
+  assert.equal(sameOrigin({ headers: { origin: '', host: 'a' } }), true);
   assert.equal(sameOrigin({ headers: { origin: 'https://evil.com', host: 'a.com' } }), false);
   assert.equal(sameOrigin({ headers: { origin: 'null', host: 'a.com' } }), false);
   assert.equal(sameOrigin({ headers: { origin: 'file://a', host: 'a' } }), false);
-  assert.equal(sameOrigin({ headers: { host: 'a' } }), false);
+  assert.equal(sameOrigin({ headers: { origin: 'dsh-app://evil', host: 'app' } }), false);
   assert.equal(sameOrigin({ headers: {} }), false);
 });
 
@@ -66,7 +70,7 @@ test('routes: method, origin, path and body validation', async () => {
   assert.equal(cross.body.error.code, 'forbidden-origin');
 
   const noOrigin = await call(handler, { headers: { origin: '' } });
-  assert.equal(noOrigin.statusCode, 403);
+  assert.equal(noOrigin.statusCode, 200);
 
   const wrongPath = await call(handler, { url: '/other/api/status' });
   assert.equal(wrongPath.statusCode, 404);

@@ -50,7 +50,6 @@ function makeFakeCtx() {
   const dicts = {};
   const slots = [];
   let active = 'zh';
-  const layoutCalls = [];
   const ctx = {
     locale: {
       register(ns, value) { dicts[ns] = value; return () => { delete dicts[ns]; }; },
@@ -72,10 +71,6 @@ function makeFakeCtx() {
       effects.push({ label, dispose });
       return dispose;
     },
-    inject(deps, fn) {
-      assert.equal(JSON.stringify(Array.from(deps)), JSON.stringify(['layout']));
-      return fn({ layout: { selectPanel: (id) => layoutCalls.push(id) } });
-    },
     slots: {
       inject(name, fn) { assert.ok(name); return fn(); },
       register(def, component) {
@@ -84,7 +79,7 @@ function makeFakeCtx() {
       },
     },
   };
-  return { ctx, effects, dicts, slots, layoutCalls, setActive: (v) => { active = v; } };
+  return { ctx, effects, dicts, slots, setActive: (v) => { active = v; } };
 }
 
 test('client.js loads through __ModuleLoader__ and apply registers dictionaries, styles and slots', () => {
@@ -93,7 +88,7 @@ test('client.js loads through __ModuleLoader__ and apply registers dictionaries,
   assert.equal(typeof exports.apply, 'function');
   assert.equal(JSON.stringify(Array.from(exports.inject)), JSON.stringify(['slots', 'locale']));
   assert.equal(exports.PANEL_ID, 'dsh-config-sync');
-  assert.equal(exports.PLUGINS_PAGE, 'plugins');
+  assert.equal(exports.PLUGINS_PAGE, undefined);
 
   const fake = makeFakeCtx();
   const appended = [];
@@ -133,31 +128,22 @@ test('client.js loads through __ModuleLoader__ and apply registers dictionaries,
   styleEffect.dispose();
   assert.equal(removed.length, 1);
 
-  // slots
+  // slots: a single settings-page section (no sidebar entry, main panel or plugins tab)
   const byName = Object.fromEntries(fake.slots.map((s) => [s.def.name, s]));
-  assert.ok(byName['sidebar.footer.action']);
-  assert.equal(byName['sidebar.footer.action'].def.id, 'dsh-config-sync');
-  assert.ok(byName.main);
-  assert.equal(byName.main.def.key, 'dsh-config-sync');
-  assert.ok(byName['plugins.tab']);
-  assert.equal(byName['plugins.tab'].def.id, 'dsh-config-sync');
-  assert.equal(byName['plugins.tab'].def.locale, 'dshConfigSync');
-  assert.equal(typeof byName['plugins.tab'].def.label, 'function');
-  assert.equal(byName['plugins.tab'].def.label(), fake.dicts.dshConfigSync.zh.tabLabel);
+  assert.deepEqual(Object.keys(byName), ['settings.section']);
+  assert.equal(byName['settings.section'].def.id, 'dsh-config-sync');
+  assert.equal(byName['settings.section'].def.locale, 'dshConfigSync');
+  assert.equal(typeof byName['settings.section'].def.order, 'number');
+  assert.equal(typeof byName['settings.section'].def.label, 'function');
+  assert.equal(byName['settings.section'].def.label(), fake.dicts.dshConfigSync.zh.title);
+  assert.equal(byName['settings.section'].def.label(), '配置同步');
 
-  // sidebar action renders an entry and opens the panel through layout
-  const Sidebar = byName['sidebar.footer.action'].component;
-  const tree = Sidebar({ wide: true });
-  assert.equal(tree.type, 'button');
-  assert.equal(tree.props.title, '配置同步');
-  assert.equal(tree.props.children.length, 2);
-  tree.props.onClick();
-  // The footer entry opens the plugins page (the host main registry has no
-  // plugin key yet); our plugins.tab then surfaces the sync panel there.
-  assert.deepEqual(fake.layoutCalls, [exports.PLUGINS_PAGE]);
-  // collapsed rail variant renders without label text
-  const rail = Sidebar({ wide: false });
-  assert.equal(rail.props.children.filter(Boolean).length, 1);
+  // section component renders the sync panel inside the translation context
+  const tree = byName['settings.section'].component();
+  assert.equal(tree.type, 'Provider');
+  assert.equal(typeof tree.props.value, 'function');
+  assert.equal(tree.props.value('title'), '配置同步');
+  assert.ok(tree.props.children);
 });
 
 test('client.js dictionaries have identical zh/en key sets and every key is non-empty', async () => {

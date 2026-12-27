@@ -29,7 +29,7 @@ export const STYLES = `
 }
 .dsh-sync-root *, .dsh-sync-root *::before, .dsh-sync-root *::after { box-sizing: border-box; }
 .dsh-sync-inner { max-width: 1120px; margin: 0 auto; padding: 24px clamp(14px, 3vw, 36px) 120px; display: flex; flex-direction: column; gap: 16px; }
-.dsh-sync-embedded .dsh-sync-inner { padding-top: 12px; }
+.dsh-sync-embedded .dsh-sync-inner { padding: 10px 0 28px; }
 
 .dsh-sync-header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .dsh-sync-title { margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; color: var(--dsh-sync-text); }
@@ -187,12 +187,22 @@ button.dsh-sync-badge:hover { filter: brightness(1.08); }
 .dsh-sync-toast-text { flex: 1; }
 .dsh-sync-toast-close { appearance: none; border: none; background: transparent; color: var(--dsh-sync-text-2); cursor: pointer; padding: 0 2px; font-size: 14px; line-height: 1; }
 
-.dsh-sync-footer-entry { appearance: none; display: flex; align-items: center; gap: 8px; width: 100%; min-height: 34px; padding: 6px 10px; border: none; border-radius: var(--dsw-radius-sm, 8px); background: transparent; color: var(--dsw-alias-label-secondary, var(--dsw-alias-label-primary, inherit)); font: inherit; font-size: 13px; cursor: pointer; text-align: left; }
-.dsh-sync-footer-entry:hover { background: var(--dsw-alias-interactive-bg-hover, rgba(128,128,128,0.12)); color: var(--dsw-alias-label-primary, inherit); }
-.dsh-sync-footer-entry:focus-visible { outline: 2px solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary, #4d6bfe)); outline-offset: -2px; }
-.dsh-sync-footer-entry.is-rail { justify-content: center; padding: 6px; width: auto; }
-.dsh-sync-footer-entry-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.dsh-sync-footer-icon { flex: none; display: inline-flex; }
+/* The plugin lives in the Settings section column (~560px wide), so the tables
+   always use the stacked card layout there instead of a 7-column grid. */
+.dsh-sync-embedded .dsh-sync-table thead { display: none; }
+.dsh-sync-embedded .dsh-sync-table, .dsh-sync-embedded .dsh-sync-table tbody, .dsh-sync-embedded .dsh-sync-table tr, .dsh-sync-embedded .dsh-sync-table td { display: block; width: 100%; }
+.dsh-sync-embedded .dsh-sync-table tr { border-bottom: var(--dsh-sync-border); padding: 6px 0; }
+.dsh-sync-embedded .dsh-sync-table tr:last-child { border-bottom: none; }
+.dsh-sync-embedded .dsh-sync-table td { border-bottom: none; padding: 5px 12px; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: flex-start; justify-content: space-between; }
+.dsh-sync-embedded .dsh-sync-table td::before { content: attr(data-label); flex: none; width: 84px; color: var(--dsh-sync-text-2); font-size: 11.5px; padding-top: 2px; }
+.dsh-sync-embedded .dsh-sync-table td > .dsh-sync-cell { flex: 1 1 180px; min-width: 0; }
+.dsh-sync-embedded .dsh-sync-table td > .dsh-sync-checks { flex: 1 1 120px; min-width: 0; flex-direction: row; flex-wrap: wrap; gap: 6px 14px; }
+.dsh-sync-embedded .dsh-sync-diff-table, .dsh-sync-embedded .dsh-sync-diff-table tbody, .dsh-sync-embedded .dsh-sync-diff-table tr, .dsh-sync-embedded .dsh-sync-diff-table td { display: block; width: 100%; }
+.dsh-sync-embedded .dsh-sync-diff-table thead { display: none; }
+.dsh-sync-embedded .dsh-sync-diff-table tr { border-bottom: var(--dsh-sync-border); padding: 4px 0; }
+.dsh-sync-embedded .dsh-sync-diff-table td { border-bottom: none; padding: 4px 8px; }
+.dsh-sync-embedded .dsh-sync-diff-table td::before { content: attr(data-label); display: block; font-size: 11px; color: var(--dsh-sync-text-2); margin-bottom: 2px; }
+.dsh-sync-embedded .dsh-sync-diff-table .col-path, .dsh-sync-embedded .dsh-sync-diff-table .col-val, .dsh-sync-embedded .dsh-sync-diff-table .col-choice { width: auto; }
 
 @media (max-width: 820px) {
   .dsh-sync-table thead { display: none; }

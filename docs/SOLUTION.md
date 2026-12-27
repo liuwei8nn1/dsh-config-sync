@@ -62,7 +62,7 @@
 | D3 | 精确 diff 与显式冲突解决 | 配置冲突按字段（JSON 路径）展示 base/local/remote 值，可逐字段选本机/远程；数据文本文件展示行级 unified diff，可选整侧或编辑合并文本；二进制只能整侧选择；密钥永不明文展示。 |
 | D4 | 版本不一致强制冲突 | 双方都存在且版本不同、至少一侧有配置，且用户勾选该插件“同步配置”时，在显式解决前始终是冲突（即使配置值完全相同）。未勾选配置时不阻止数据/启停；数据冲突独立。 |
 | D5 | 清单含启用状态 | `plugins.json` 记录 `enabled`；`enabledMismatch` 提供“启用/停用”操作向远程状态看齐。 |
-| D6 | 两个 UI 入口 | 侧栏底部动作入口“配置同步”打开主面板；Plugins 页面标签页（`plugins.tab`）渲染同一内容。 |
+| D6 | 设置页入口 | 在 DSH「设置」注册“配置同步”分区（`settings.section`），打开即为完整同步界面；不再注册侧栏入口、main 面板和 plugins.tab。 |
 | D7 | 密钥默认关闭 | 默认不同步、不上传、不展示密钥。可选 `syncSecrets=true` + 用户每次输入的口令做 AES-256-GCM 加密；**无内置/默认密钥**。口令只在浏览器组件内存中，随请求发送，不落盘、不进日志、不进仓库。 |
 | D8 | 仅手动 + 仅 SSH | 只允许用户显式操作；设置校验拒绝非 SSH URL；git 命令 `BatchMode=yes`，不交互询问。 |
 | D9 | 无构建运行时 | 从 GitHub 直接安装，运行不需要构建；提交构建好的单文件 `client.js`；唯一 devDependency 是 `esbuild`；无运行时依赖（Host 只用 Node 内置模块）。 |
@@ -87,7 +87,7 @@
 
 ```text
 ┌──────────────────────── DSH Web Client（浏览器） ────────────────────────┐
-│ SyncPanel（侧栏 main 面板 / plugins.tab 嵌入）                            │
+│ SyncPanel（设置页 settings.section 分区）                                 │
 │ PluginRow · DiffModal(ConfigDiff/DataDiff) · SettingsModal                │
 │ UploadPreviewModal · BuildApprovalModal · ConfirmModal · Toast            │
 │ 内存状态：passphrase（仅组件 state）、selected、busy、pending action      │
@@ -145,7 +145,7 @@ lib/actions.js               # pluginManager 包装、配置应用/合并、数�
 lib/service.js               # 编排：status/refresh/diff/settings/upload preview/upload/apply/actions
 lib/routes.js                # HTTP handler（前缀 /dsh-config-sync/api）
 client.js                    # 构建产物：单文件浏览器模块（提交进仓库）
-src/client/index.jsx         # apply、inject、slots、locale、侧栏动作、面板、plugins.tab
+src/client/index.jsx         # apply、inject、slots、locale、settings.section 设置分区
 src/client/api.js            # fetch 封装
 src/client/i18n.js           # en/zh 完整词典 + useLocale
 src/client/styles.js         # CSS 字符串（.dsh-sync- 前缀，--dsw-alias-* 令牌）
@@ -1148,15 +1148,13 @@ window.__ModuleLoader__.load({
 - `module.exports` 为 `{ apply, inject }`；`inject = ['slots', 'locale']`（只声明实际使用的服务；不使用 `remote`）。`apply(ctx)` 内：
   - 注册词典：`ctx.effect(() => ctx.locale.register('dshConfigSync', { zh, en }), 'dsh-config-sync: dictionaries')`（返回 disposer；异常捕获记录但不抛）。
   - 获取 `layout.selectPanel`：`const scope = ctx.inject(['layout'], (scoped) => { selectPanel = (id) => scoped.layout.selectPanel(id) })`，并用 `ctx.effect(() => scope, 'dsh-config-sync: layout')` 释放（参考 `dsh-market-next` client.js 模式）。
-  - 侧栏动作：`ctx.slots.inject('sidebar.footer.action', () => ctx.slots.register({ name:'sidebar.footer.action', id: PANEL_ID, order: 1 }, SidebarAction))`；`SidebarAction` 接收 `{ wide?: boolean }`，`wide` 为真显示图标+“配置同步”，收起 rail 时仅图标并带 `title`/`aria-label`；点击 `selectPanel(PANEL_ID)`。
-  - 主面板：`ctx.slots.inject('main', () => ctx.slots.register({ name:'main', key: PANEL_ID }, SyncPanel))`。
-  - Plugins 标签页：`ctx.slots.inject('plugins.tab', () => ctx.slots.register({ name:'plugins.tab', id: PANEL_ID, order: -10, label: tabLabel /* 按 slot 契约传字符串或取 locale 的函数 */ }, TabContent))`；slot 仅当官方插件管理器加载时存在。`TabContent` 渲染 `<SyncPanel embedded />`，不重复页面外壳。实现时对照提取的官方 plugin-manager `slot-contract.ts`/`index.ts` 确认 `label` 属性形态（参考 market-next 注册为函数 `sidebarLabel` 并带 `locale` 可选字段）。
+  - 设置分区：`ctx.slots.inject('settings.section', () => ctx.slots.register({ name:'settings.section', id: PANEL_ID, order: 30, label: () => t('title'), locale: NS }, Panel))`；`Panel` 在 `TCtx` 中渲染 `<SyncPanel embedded />`（设置壳经 `settings.section.view` 工厂渲染并传入 `{ close }`）。不再注册 `sidebar.footer.action` / `main` / `plugins.tab`，也不再依赖 `ctx.inject(['layout'])`。
 - `PANEL_ID` 使用 `'dsh-config-sync'`。所有注册均在 `ctx.effect`/`ctx.slots.inject` 作用域内并正确清理。
 - 样式在顶层组件子树内注入一次 `<style>`（或 `ctx.effect` 管理，卸载时移除），class 统一 `.dsh-sync-` 前缀，只用 Host 主题令牌 `--dsw-alias-*`（开发时从官方 plugin-manager 的 CSS/`lib/client.js` 确认可用令牌名），自动适配明暗；不读取其它插件 DOM/样式，不改写应用根，不使用 iframe。
 
 ### 9.6 兼容性说明
 
-- 目标 DSH `0.4.0-rc.1`，`engines.dsh: "^0.4.0-rc.1"`；上述 API 签名来自本机已安装 DSH 源码/类型与文档摘录。Client 槽位契约（`plugins.tab` 的 props/label、`sidebar.footer.action` 的 `wide`）与主题令牌需在实现时对照官方 plugin-manager 提取源码；真实 UI 加载属于未验证项（§14.4）。
+- 目标 DSH `0.4.0-rc.1`，`engines.dsh: "^0.4.0-rc.1"`；上述 API 签名来自本机已安装 DSH 源码/类型与文档摘录。Client 槽位契约（`settings.section` 的 id/order/label/locale）与主题令牌已对照官方 settings 壳源码；真实 UI 加载属于未验证项（§14.4）。
 - 如果未来 DSH 服务 API 变化（例如 `ChangeResult`/`slot-contract`），以 `engines.dsh` 限定并调整包装层；Client 不依赖任何 DSH 客户端包运行时导入（仅 React 与 slot/locale 服务）。
 
 ---
@@ -1417,7 +1415,7 @@ window.__ModuleLoader__.load({
 
 ### 12.1 入口、布局与主题/国际化
 
-- 侧栏底部 rail/wide 两种形态的“配置同步”入口；点击选中 `PANEL_ID` 主面板；Plugins 页面新增排序 `-10` 的“配置同步”标签页，内容同一 `SyncPanel`（`embedded` 模式：不重复页面 H1 外壳、保留自身内边距/最大宽度约 `1100px`、`height:100%`、`overflow-y:auto`）。侧栏版本（主面板）显示完整页头；嵌入版本页头间距更紧凑【决定】。
+- 「设置」面板新增“配置同步”分区（`settings.section`，order 30），打开即为 `SyncPanel`（`embedded` 模式：不重复设置壳外壳，内边距紧凑）。原侧栏底部入口（`sidebar.footer.action`）、`main` 面板与 Plugins 标签页（`plugins.tab`）已移除。
 - 顶部标题“配置同步”+ 副标题；右侧动作：**拉取远程**、**上传本机…**、**设置**（齿轮）。标题下方 pill 展示仓库地址、profile、分支、subdir、最近刷新时间、当前 head 短 SHA（前 7–8 位）；远程未加载时显示提示“尚未拉取远程数据”+ 刷新按钮。
 - 摘要条：可安装、可升级、待卸载、冲突数、启用状态不同、本机修改等徽标/卡片（来自 `status.summary`）；无远程时只显示本地概览。
 - 若 `settings.syncSecrets=true`，页头显示口令输入（`type=password`，占位“加密口令（仅本次会话内存）”），保存在 `SyncPanel` 组件 state 并随请求传递；不落任何存储；切换页面/刷新后丢失。
