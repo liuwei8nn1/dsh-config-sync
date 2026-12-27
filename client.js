@@ -229,7 +229,7 @@ var zh = {
   cancel: "\u53D6\u6D88",
   uploadTitle: "\u4E0A\u4F20\u672C\u673A\u5230\u8FDC\u7A0B",
   uploadPreparing: "\u6B63\u5728\u62C9\u53D6\u8FDC\u7A0B\u5E76\u8BA1\u7B97\u5C06\u53D1\u751F\u7684\u53D8\u66F4\u2026",
-  uploadSemantics: "\u4E0A\u4F20\u4F1A\u7528\u672C\u673A\u63D2\u4EF6\u5217\u8868\u8986\u76D6\u8FDC\u7A0B\u8BE5 profile \u7684\u5FEB\u7167\uFF1B\u52FE\u9009\u7684\u914D\u7F6E/\u6570\u636E\u5199\u5165\u672C\u673A\u5185\u5BB9\uFF0C\u672A\u52FE\u9009\u7684\u9879\u4FDD\u7559\u8FDC\u7A0B\u73B0\u6709\u5185\u5BB9\uFF1B\u8FDC\u7A0B\u5B58\u5728\u4F46\u672C\u673A\u672A\u5B89\u88C5\u7684\u63D2\u4EF6\u4F1A\u4ECE\u8BE5 profile \u7684\u8FDC\u7A0B\u5FEB\u7167\u4E2D\u79FB\u9664\u3002",
+  uploadSemantics: "\u4E0A\u4F20\u4F1A\u7528\u672C\u673A\u5F53\u524D\u5FEB\u7167\u8986\u76D6\u8FDC\u7A0B\u8BE5 profile\uFF1A\u672C\u673A\u63D2\u4EF6\u7684\u914D\u7F6E/\u6570\u636E\u5747\u4EE5\u672C\u673A\u5185\u5BB9\u5199\u5165\uFF08\u4E0D\u53D7\u4E0B\u65B9\u201C\u540C\u6B65\u914D\u7F6E/\u540C\u6B65\u6570\u636E\u201D\u52FE\u9009\u5F71\u54CD\uFF09\uFF1B\u8FDC\u7A0B\u5B58\u5728\u4F46\u672C\u673A\u672A\u5B89\u88C5\u7684\u63D2\u4EF6\u4F1A\u4ECE\u8BE5 profile \u7684\u8FDC\u7A0B\u5FEB\u7167\u4E2D\u79FB\u9664\u3002",
   uploadChanges: "\u5C06\u53D1\u751F\u7684\u8FDC\u7A0B\u53D8\u66F4",
   pluginsAdded: "\u65B0\u589E\u63D2\u4EF6",
   pluginsRemoved: "\u79FB\u9664\u63D2\u4EF6",
@@ -486,7 +486,7 @@ var en = {
   cancel: "Cancel",
   uploadTitle: "Upload local to remote",
   uploadPreparing: "Pulling remote and computing changes\u2026",
-  uploadSemantics: "Upload replaces this profile\u2019s remote snapshot with the local plugin list; checked config/data aspects write local content, unchecked aspects keep existing remote content; plugins present remotely but not installed locally are removed from this profile\u2019s remote snapshot.",
+  uploadSemantics: "Upload replaces this profile\u2019s remote snapshot with the current local snapshot: local configs/data are written as-is (the \u201CSync config / Sync data\u201D checkboxes below do not affect upload); plugins present remotely but not installed locally are removed from this profile\u2019s remote snapshot.",
   uploadChanges: "Remote changes to be made",
   pluginsAdded: "Plugins added",
   pluginsRemoved: "Plugins removed",
@@ -1570,7 +1570,7 @@ function ChangeGroup({ label, items }) {
     ] }) : null
   ] });
 }
-function UploadPreviewModal({ status, selected, passphrase, onPassphraseChange, onClose, onDone }) {
+function UploadPreviewModal({ status, passphrase, onPassphraseChange, onClose, onDone }) {
   const t = useT();
   const [phase, setPhase] = (0, import_react6.useState)("loading");
   const [preview, setPreview] = (0, import_react6.useState)(null);
@@ -1587,7 +1587,6 @@ function UploadPreviewModal({ status, selected, passphrase, onPassphraseChange, 
     setError(null);
     try {
       const data = await api("upload/preview", {
-        selected: selected || {},
         passphrase: typeof pwd === "string" ? pwd : ""
       });
       if (!aliveRef.current) return;
@@ -1612,7 +1611,6 @@ function UploadPreviewModal({ status, selected, passphrase, onPassphraseChange, 
     try {
       const res = await api("upload", {
         expectedHead: preview.expectedHead ?? null,
-        selected: selected || {},
         passphrase: typeof passphrase === "string" ? passphrase : ""
       });
       if (!aliveRef.current) return;
@@ -1759,8 +1757,8 @@ function buildApplyItems(rows, selections, onlyRemote) {
     let config = !!sel.config;
     let data = !!sel.data;
     if (onlyRemote) {
-      config = config && row.config && row.config.state === "remote-changed";
-      data = data && row.data && (row.data.state === "remote-changed" || row.data.state === "diverged");
+      config = !!(row.config && row.config.state === "remote-changed");
+      data = !!(row.data && (row.data.state === "remote-changed" || row.data.state === "diverged"));
     }
     if (!config && !data) continue;
     const item = { plugin: row.name };
@@ -1865,11 +1863,6 @@ function SyncPanel({ embedded = false }) {
             next[row.name] = { config: false, data: false };
             changed = true;
           }
-          continue;
-        }
-        if (!Object.prototype.hasOwnProperty.call(next, row.name)) {
-          next[row.name] = { config: true, data: true };
-          changed = true;
         }
       }
       return changed ? next : prev;
@@ -1985,7 +1978,7 @@ function SyncPanel({ embedded = false }) {
     }
     return { config, data };
   }, [rows, selections, remoteLoaded]);
-  const remoteOnlyItems = (0, import_react7.useMemo)(() => buildApplyItems(rows, selections, true), [rows, selections]);
+  const remoteOnlyItems = (0, import_react7.useMemo)(() => buildApplyItems(rows, selections, true), [rows]);
   const applyItems = (0, import_react7.useCallback)(async (items) => {
     if (!items || items.length === 0) {
       addToast(t("nothingToApply"), "info");
@@ -2306,7 +2299,6 @@ function SyncPanel({ embedded = false }) {
       UploadPreviewModal,
       {
         status,
-        selected: selections,
         passphrase,
         onPassphraseChange: setPassphrase,
         onClose: () => {

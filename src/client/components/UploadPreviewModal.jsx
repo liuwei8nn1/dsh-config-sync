@@ -18,7 +18,7 @@ function ChangeGroup({ label, items }) {
   );
 }
 
-export function UploadPreviewModal({ status, selected, passphrase, onPassphraseChange, onClose, onDone }) {
+export function UploadPreviewModal({ status, passphrase, onPassphraseChange, onClose, onDone }) {
   const t = useT();
   const [phase, setPhase] = useState('loading');
   const [preview, setPreview] = useState(null);
@@ -35,7 +35,6 @@ export function UploadPreviewModal({ status, selected, passphrase, onPassphraseC
     setError(null);
     try {
       const data = await api('upload/preview', {
-        selected: selected || {},
         passphrase: typeof pwd === 'string' ? pwd : '',
       });
       if (!aliveRef.current) return;
@@ -65,7 +64,6 @@ export function UploadPreviewModal({ status, selected, passphrase, onPassphraseC
     try {
       const res = await api('upload', {
         expectedHead: preview.expectedHead ?? null,
-        selected: selected || {},
         passphrase: typeof passphrase === 'string' ? passphrase : '',
       });
       if (!aliveRef.current) return;

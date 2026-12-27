@@ -22,8 +22,9 @@ function buildApplyItems(rows, selections, onlyRemote) {
     let config = !!sel.config;
     let data = !!sel.data;
     if (onlyRemote) {
-      config = config && row.config && row.config.state === 'remote-changed';
-      data = data && row.data && (row.data.state === 'remote-changed' || row.data.state === 'diverged');
+      // "Apply remote-updated only" ignores the checkboxes: it auto-picks remote-newer items.
+      config = !!(row.config && row.config.state === 'remote-changed');
+      data = !!(row.data && (row.data.state === 'remote-changed' || row.data.state === 'diverged'));
     }
     if (!config && !data) continue;
     const item = { plugin: row.name };
@@ -133,17 +134,13 @@ export function SyncPanel({ embedded = false }) {
       let changed = false;
       const next = { ...prev };
       for (const row of status.rows || []) {
+        // Rows never get auto-checked: selection stays empty (unchecked) until the user ticks it.
         if (!eligibleRow(row, loaded)) {
           if (Object.prototype.hasOwnProperty.call(next, row.name)
             && (next[row.name]?.config || next[row.name]?.data)) {
             next[row.name] = { config: false, data: false };
             changed = true;
           }
-          continue;
-        }
-        if (!Object.prototype.hasOwnProperty.call(next, row.name)) {
-          next[row.name] = { config: true, data: true };
-          changed = true;
         }
       }
       return changed ? next : prev;
@@ -270,7 +267,7 @@ export function SyncPanel({ embedded = false }) {
     return { config, data };
   }, [rows, selections, remoteLoaded]);
 
-  const remoteOnlyItems = useMemo(() => buildApplyItems(rows, selections, true), [rows, selections]);
+  const remoteOnlyItems = useMemo(() => buildApplyItems(rows, selections, true), [rows]);
 
   const applyItems = useCallback(async (items) => {
     if (!items || items.length === 0) {
@@ -583,7 +580,6 @@ export function SyncPanel({ embedded = false }) {
       {modal && modal.type === 'upload' ? (
         <UploadPreviewModal
           status={status}
-          selected={selections}
           passphrase={passphrase}
           onPassphraseChange={setPassphrase}
           onClose={() => { if (!busy) setModal(null); }}

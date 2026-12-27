@@ -45,8 +45,8 @@
 | 对象 | 本机采集 | 写入远程 | 从远程应用 | 写入本机 |
 | --- | --- | --- | --- | --- |
 | 第三方 bundle 清单 | 是 | 是（始终，受 `selected` 影响的是配置/数据） | 不自动；仅显式按钮 | 仅 `pluginManager` |
-| 插件配置 public 部分 | 是 | 勾选“配置”时 | 勾选“配置”且非冲突/或显式解决后 | 仅 `configEditor.editRow` |
-| 数据目录公开文件 | 是 | 勾选“数据”时 | 勾选“数据”且非冲突/或显式解决后 | 带备份的受控文件写入 |
+| 插件配置 public 部分 | 是 | 面板“上传本机”始终写入本机内容（API 传 `selected.config=false` 时保留远程） | 勾选“配置”且非冲突/或显式解决后 | 仅 `configEditor.editRow` |
+| 数据目录公开文件 | 是 | 面板“上传本机”始终写入本机内容（API 传 `selected.data=false` 时保留远程） | 勾选“数据”且非冲突/或显式解决后 | 带备份的受控文件写入 |
 | 密钥类配置字段/文件 | 识别并隐藏 | 仅 `syncSecrets=true` 且有口令时加密上传；否则不发本机密钥 | 仅 `syncSecrets=true` 且有口令时解密应用 | 同上 |
 | 旧市场插件 `dsh-config-sync/` 远程目录 | 否 | 否 | 否 | 否 |
 | DSH 自身配置/profile 文件 | 仅只读 `package.json` | 否 | 否 | 否 |
@@ -838,9 +838,9 @@ sequenceDiagram
 
 #### 7.2.6 上传流程（预览 + 提交）
 
-上传是把**当前本机**镜像到远程当前 profile 子树的显式操作（部分方面可取消勾选以保留远程原样）。
+上传是把**当前本机**镜像到远程当前 profile 子树的显式操作（API 层保留 `selected` 以支持部分方面保留远程原样；**面板“上传本机…”固定走全量镜像**，不发送 `selected`）。
 
-**选择语义 `selected`**【规格明确】：`selected: { [pluginName]: { config: boolean, data: boolean } }`；客户端对每个本机可同步插件发送两个勾选值；缺省视为全部 `true`。仅影响本机存在的插件及其对应方面；本机不存在的远程插件一律从远程 `plugins.json` 移除并删除其配置/数据（预览中明确列出）。
+**选择语义 `selected`**【规格明确】：`selected: { [pluginName]: { config: boolean, data: boolean } }`；缺省视为全部 `true`。面板行内的“同步配置/同步数据”勾选项**只用于“应用所选/仅应用远程有更新的项”（远程→本机）**，默认全部未勾选、状态刷新/上传后也不会自动勾选；上传时不读取这些勾选值。`selected` 仅影响本机存在的插件及其对应方面；本机不存在的远程插件一律从远程 `plugins.json` 移除并删除其配置/数据（预览中明确列出）。
 
 | 远程目标 | 来源 | 说明 |
 | --- | --- | --- |
@@ -857,7 +857,7 @@ sequenceDiagram
 - 默认 `syncSecrets=false` 时：远端已存在的加密配置信封/数据加密条目对“已勾选且本地有公开内容”的插件**保留不动**，预览必须提示“远程加密密钥将保留，未随本机更新”；本地密钥文件不上传。被移除的插件则连同其远程密钥一起删除（预览警告）。
 - 本地密钥文件仅当 `syncSecrets=true` **且本次上传带口令**才加密上传；开启开关但未输入口令等同“无口令”：只上传公开内容并保留远程旧密钥。
 - 口令错误在**上传加密**场景无法被检测（对称加密总能成功）；只有之后解密时才会报 `bad-passphrase`（见 §15）。
-- 预览与提交的 `selected` 必须一致：Client 在打开预览时固定选择快照；关闭后重新预览才能更改勾选。
+- 预览与提交的 `selected` 必须一致：面板上传固定不传 `selected`（两项均为全量，天然一致）；直接调 API 的调用方若传 `selected`，须在预览与提交时保持同一份快照。
 
 **上传预览 `POST /upload/preview`**（加锁、联网、不改本地 profile/baseline）：
 
@@ -1350,9 +1350,9 @@ window.__ModuleLoader__.load({
 
 - 不写缓存、不写本机/远程/基线；只读。只返回公开/脱敏内容；`secret:true` 文件不返回 `textLocal/textRemote/lineDiff`，仅元数据与状态。`/diff` 结果不缓存跨请求，每次按最新状态计算（Client 打开 DiffModal 时请求）。
 
-**`/upload/preview`**：见 §7.2.6。`selected` 缺省所有本机可同步插件 `{config:true,data:true}`；值为 `false` 的方面保留远程原样。返回字段：`expectedHead`（`string|null`）、`changes`（见 §7.2.6）、`secretsPreserved`（boolean）、`warnings: [{code, plugin?, message}]`；可选 `summaryText`。错误：`auth-failed`/`network`/`timeout`/`remote-changed` 等；预览不修改 baseline/本地 profile。
+**`/upload/preview`**：见 §7.2.6。`selected` 缺省（面板即不传）所有本机可同步插件 `{config:true,data:true}`；值为 `false` 的方面保留远程原样。返回字段：`expectedHead`（`string|null`）、`changes`（见 §7.2.6）、`secretsPreserved`（boolean）、`warnings: [{code, plugin?, message}]`；可选 `summaryText`。错误：`auth-failed`/`network`/`timeout`/`remote-changed` 等；预览不修改 baseline/本地 profile。
 
-**`/upload`**：`expectedHead` 必填（`string|null`）；`selected` 必须与预览时使用的一致（Host 以本次请求体为准重新构建；因此客户端须发送预览时的同一 `selected`）；`passphrase` 可选。成功 `data = { status, upload: { noChanges, head, commit? } }`；`head` 为推送后分支头 SHA（无变化时为当前 `origin/<branch>` head，可能为 null）。错误：`remote-changed`（陈旧 head 或 push 被拒）、`invalid-remote-snapshot`、git 错误、设置错误等。成功后 baseline 整体替换（§6.7）。
+**`/upload`**：`expectedHead` 必填（`string|null`）；`selected` 必须与预览时使用的一致（Host 以本次请求体为准重新构建；面板不传 → 两次都走全量；直接调 API 的调用方须发送预览时的同一 `selected`）；`passphrase` 可选。成功 `data = { status, upload: { noChanges, head, commit? } }`；`head` 为推送后分支头 SHA（无变化时为当前 `origin/<branch>` head，可能为 null）。错误：`remote-changed`（陈旧 head 或 push 被拒）、`invalid-remote-snapshot`、git 错误、设置错误等。成功后 baseline 整体替换（§6.7）。
 
 ### 11.5 `/action` 请求矩阵
 
@@ -1445,7 +1445,7 @@ window.__ModuleLoader__.load({
 
 ### 12.2 `SyncPanel` 列表
 
-**行选择**：每行“配置”“数据”两个复选框；仅当远程已加载（`remote.loaded`）且该行非本机路径插件时显示/生效；默认在两个方面适用时勾选（配置：任一侧有配置或可能冲突；数据：任一侧有数据；为简化，可对本机/远程存在的可同步行默认勾选，缺失方面由 Host 跳过）。选择保存在面板 state（按插件名），刷新状态后保留；新行默认勾选。远程独有行勾选配置时显示提示“先安装后应用”（Host 会跳过 `plugin-not-installed`）。冲突无法通过勾选绕过：冲突行不论是否勾选，普通 `/apply` 都不处理，需打开 DiffModal。本机路径行无复选框、无动作按钮。
+**行选择**：每行“配置”“数据”两个复选框；仅当远程已加载（`remote.loaded`）且该行非本机路径插件时可用；**默认全部未勾选**，刷新/拉取远程/上传本机后也不会自动勾选（新行同样默认未勾选）。选择保存在面板 state（按插件名），刷新状态后保留用户已有的勾选；勾选项只作用于“应用所选”（远程→本机），不影响“上传本机”。远程独有行勾选配置时显示提示“先安装后应用”（Host 会跳过 `plugin-not-installed`）。冲突无法通过勾选绕过：冲突行不论是否勾选，普通 `/apply` 都不处理，需打开 DiffModal。本机路径行无复选框、无动作按钮。
 
 **行内容**（参考官方 Plugin Manager 列表风格）：
 
@@ -1466,7 +1466,7 @@ window.__ModuleLoader__.load({
 
 - 点击 `安装`/`升级` 直接调用 `/action`（`upgrade` 需远程较新；按钮按 actions 显隐）；`卸载` 先弹确认框（说明不删本地数据目录）；`启用/停用` 调用 `set-enabled`；返回 `pendingBuilds` 弹 BuildApprovalModal；返回 `restart-required` 在 Toast/操作结果区醒目显示重启提示；`overridden` 成功但附警告；失败显示 `application/stage/error` 诊断与 warnings。
 - 操作完成后调用 `/status` 刷新；DiffModal 成功关闭后同样刷新并 Toast。
-- **底部粘性操作栏**：左侧“已选 X 个插件的配置、Y 个插件数据”；右侧主按钮 **应用所选**（无适用项或没有勾选时禁用；有未解决冲突时禁用并提示“请先打开差异并解决冲突项”）；次按钮 **仅应用远程有更新的项**（【决定】把选择调整为仅保留配置 `remote-changed`、数据 `remote-changed`/`diverged` 的行，然后触发同一 `/apply` 流程；不绕过勾选安全模型）。点击“应用所选”时只为已勾选且适用的方面生成 items；Host 返回逐项结果后 Toast 汇总（全部成功/部分失败），失败项保留在操作结果区。
+- **底部粘性操作栏**：左侧“已选 X 个插件的配置、Y 个插件数据”；右侧主按钮 **应用所选**（无适用项或没有勾选时禁用；勾选了冲突行时禁用并提示“请先打开差异并解决冲突项”）；次按钮 **仅应用远程有更新的项**（【实现】忽略当前勾选，自动选出配置 `remote-changed`、数据 `remote-changed`/`diverged` 的行直接触发同一 `/apply` 流程；`conflict`/`version-conflict` 不在其中）。点击“应用所选”时只为已勾选且适用的方面生成 items；Host 返回逐项结果后 Toast 汇总（全部成功/部分失败），失败项保留在操作结果区。
 - 冲突检测提示：底部栏显示“N 项冲突需在差异窗口中解决”并可点击定位首项。
 - 操作结果区（可选但推荐，常驻在列表下方或可折叠日志）：显示最近一次动作的 `application`、`stage`、`target`、`version`、`warnings`、`error.message`、`restartRequired` 提示、数据备份路径 `backupDir`。**不显示任何密钥**。
 
@@ -1525,11 +1525,11 @@ window.__ModuleLoader__.load({
 保存前在 Client 做基本格式校验（并展示 Host 返回的字段级错误）；保存 → `POST /settings {settings}`（不发送口令），忽略短暂断连，随后轮询 `/status` 重试直到恢复；关闭模态框并刷新。取消不改设置。
 
 **UploadPreviewModal**：
-- 打开流程：可先要求输入口令（若 `syncSecrets=true`）；锁定当前 `selected` 选择快照；调用 `/upload/preview {selected, passphrase?}`；加载态/错误重试。
+- 打开流程：可先要求输入口令（若 `syncSecrets=true`）；调用 `/upload/preview {passphrase?}`（面板不发送 `selected` → Host 视为全部本机可同步插件 `{config:true,data:true}`，与行内勾选项无关）；加载态/错误重试。
 - 展示：仓库/分支/subdir、`expectedHead` 短 SHA；**插件列表变化**：新增（远程安装）、移除（会从远程清单删除并删除其远程配置/数据；醒目标注“本机未安装的远程插件将被移除”）、字段变化（版本/spec/来源/启用）；**配置变化**：写入/删除/保留（计数与插件列表）；**数据文件变化**：新增/更新/删除列表（加密条目标记“加密”）；**密钥提示**：若 `secretsPreserved` 或 `syncSecrets=false` 显示“本机检测到的密钥默认不会上传；远程已有的加密密钥将原样保留，未随本机更新（除非开启加密并输入口令）”；若版本不一致显示警告；若未勾选某些方面，显示“未勾选的方面在远程保持原样；本机已不存在的插件仍会从远程移除”。
 - 若开启 `syncSecrets=true` 且尚未输入口令：提供口令输入（`type=password`）与“重新预览”按钮（带口令重新请求预览，确认是否解锁加密上传）；允许留空，仍可仅上传公开内容（保留远程密文）。
-- 按钮 **上传并推送**：`POST /upload { expectedHead, selected: 预览快照, passphrase }`；成功 Toast `已推送 <commit 短 SHA>` 或“没有变化”；关闭并刷新状态。失败：`remote-changed` 提示“远程已有新提交，请关闭后重新拉取/预览”；其它错误保留模态框显示诊断。提交中禁用关闭/按钮。
-- 文案明确说明：上传以本机清单覆盖远程当前 profile 的插件清单；勾选的配置/数据覆盖远程对应文件；不是合并，是覆盖（除 `selected=false` 的保留项与未解锁保留的旧密文）。
+- 按钮 **上传并推送**：`POST /upload { expectedHead, passphrase }`（不发送 `selected`，全量）；成功 Toast `已推送 <commit 短 SHA>` 或“没有变化”；关闭并刷新状态。失败：`remote-changed` 提示“远程已有新提交，请关闭后重新拉取/预览”；其它错误保留模态框显示诊断。提交中禁用关闭/按钮。
+- 文案明确说明：上传以本机快照覆盖远程当前 profile 的插件清单与配置/数据（不受行内“同步配置/同步数据”勾选影响）；不是合并，是覆盖（除未解锁保留的旧密文）。
 
 **BuildApprovalModal**：当任何动作返回 `pending:true` 打开；标题“需要批准构建脚本”；列出 `pendingBuilds` 包名；警告说明这些包将运行安装/构建脚本，只在信任时批准；按钮 **批准并继续**（用 `approvedBuilds: pendingBuilds` 重试原请求的同一 payload，保留原 action/plugin/决策/passphrase/selected 等）与 **取消**（不重试；关闭；如首次安装已被 pluginManager 回滚/取消，结果不变）。保存 pending 重试回调在 Client state；关闭/失败后清除。**绝不自动重试/自动批准**。
 
