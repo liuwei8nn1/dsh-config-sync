@@ -1,6 +1,24 @@
 // Small view helpers shared by client components (no React here).
 import { DICTS, translate } from './i18n.js';
 
+export function mergeKey(rowId, path) {
+  return `${rowId}\u0000${path}`;
+}
+
+// Send both sides explicitly. Secret fields have a different backend fallback
+// when a caller omits its choice, so an empty map cannot mean "all remote".
+export function mergeFieldChoices(entries, choices) {
+  const out = {};
+  for (const { rowId, diffs } of entries) {
+    const fields = {};
+    for (const { path } of diffs || []) {
+      fields[path] = choices[mergeKey(rowId, path)] === 'local' ? 'local' : 'remote';
+    }
+    if (Object.keys(fields).length) out[rowId] = fields;
+  }
+  return out;
+}
+
 export function isMissing(v) {
   return !!(v && typeof v === 'object' && v.missing === true && Object.keys(v).length === 1);
 }

@@ -196,7 +196,7 @@ var zh = {
   versionBannerNoLocal: "\u672C\u673A\u4E0E\u8FDC\u7A0B\u63D2\u4EF6\u7248\u672C\u4E0D\u4E00\u81F4\uFF1B\u540C\u6B65\u914D\u7F6E\u524D\u5FC5\u987B\u663E\u5F0F\u9009\u62E9\u5904\u7406\u65B9\u5F0F\u3002",
   fieldLocal: "\u672C\u673A",
   fieldRemote: "\u8FDC\u7A0B",
-  mergeHint: "\u6BCF\u4E2A\u5DEE\u5F02\u5B57\u6BB5\u9ED8\u8BA4\u4F7F\u7528\u8FDC\u7A0B\u503C\uFF1B\u9009\u62E9\u201C\u672C\u673A\u201D\u7684\u5B57\u6BB5\u53D6\u672C\u673A\u503C\u3002",
+  mergeHint: "\u5DEE\u5F02\u5B57\u6BB5\u9ED8\u8BA4\u4F7F\u7528\u8FDC\u7A0B\u503C\u3002\u9009\u62E9\u201C\u672C\u673A\u201D\u4F1A\u4FDD\u7559\u672C\u673A\u503C\u3002\u65E0\u6CD5\u53D6\u5F97\u8FDC\u7A0B\u5BC6\u94A5\u65F6\u4FDD\u7559\u5DF2\u6709\u7684\u672C\u673A\u5BC6\u94A5\u3002",
   configFieldChoices: "\u5DEE\u5F02\u5B57\u6BB5\uFF08\u5408\u5E76\u65F6\u751F\u6548\uFF09",
   secretValueChanged: "\u5BC6\u94A5\u503C\u6709\u5DEE\u5F02",
   configSecretsOnlyDiff: "\u516C\u5F00\u914D\u7F6E\u4E00\u81F4\uFF0C\u4EC5\u5BC6\u94A5\u503C\u5B58\u5728\u5DEE\u5F02\uFF08\u5185\u5BB9\u5DF2\u9690\u85CF\uFF09\u3002",
@@ -257,7 +257,7 @@ var zh = {
   cancel: "\u53D6\u6D88",
   uploadTitle: "\u4E0A\u4F20\u672C\u673A\u5230\u8FDC\u7A0B",
   uploadPreparing: "\u6B63\u5728\u62C9\u53D6\u8FDC\u7A0B\u5E76\u8BA1\u7B97\u5C06\u53D1\u751F\u7684\u53D8\u66F4\u2026",
-  uploadSemantics: "\u4E0A\u4F20\u4F1A\u7528\u672C\u673A\u5185\u5BB9\u66F4\u65B0\u8FDC\u7A0B\u8BE5 profile\uFF1A\u8BF7\u5728\u4E0B\u65B9\u52FE\u9009\u8981\u4E0A\u4F20\u7684\u914D\u7F6E/\u6570\u636E\uFF08\u9ED8\u8BA4\u5168\u90E8\u4E0D\u52FE\u9009\uFF0C\u672A\u52FE\u9009\u7684\u63D2\u4EF6\u5728\u8FDC\u7A0B\u4FDD\u6301\u539F\u6837\uFF1B\u4E0E\u4E3B\u754C\u9762\u7684\u201C\u540C\u6B65\u914D\u7F6E/\u540C\u6B65\u6570\u636E\u201D\u52FE\u9009\u65E0\u5173\uFF09\uFF1B\u63D2\u4EF6\u6E05\u5355\u6309\u672C\u673A\u5168\u91CF\u66F4\u65B0\uFF0C\u8FDC\u7A0B\u5B58\u5728\u4F46\u672C\u673A\u672A\u5B89\u88C5\u7684\u63D2\u4EF6\u4F1A\u4ECE\u8FDC\u7A0B\u8BE5 profile \u5FEB\u7167\u79FB\u9664\u3002",
+  uploadSemantics: "\u5728\u8FD9\u91CC\u5355\u72EC\u52FE\u9009\u8981\u4E0A\u4F20\u7684\u914D\u7F6E\u3001\u6570\u636E\u548C\u8BBE\u7F6E\u3002\u63D2\u4EF6\u6E05\u5355\u4F1A\u6309\u672C\u673A\u5B89\u88C5\u60C5\u51B5\u5168\u91CF\u66F4\u65B0\u3002\u672A\u52FE\u9009\u7684\u5185\u5BB9\u4F1A\u4FDD\u7559\u5728\u8FDC\u7A0B\uFF0C\u5305\u62EC\u672C\u673A\u672A\u5B89\u88C5\u63D2\u4EF6\u7684\u914D\u7F6E\u548C\u6570\u636E\u3002",
   uploadPickTitle: "\u9009\u62E9\u8981\u4E0A\u4F20\u7684\u5185\u5BB9",
   uploadPickHint: "\u9ED8\u8BA4\u5168\u90E8\u4E0D\u52FE\u9009\uFF1B\u53EA\u4E0A\u4F20\u4F60\u52FE\u9009\u7684\u63D2\u4EF6\u914D\u7F6E/\u6570\u636E\uFF0C\u672A\u52FE\u9009\u7684\u63D2\u4EF6\u8FDC\u7A0B\u4FDD\u6301\u539F\u6837\u3002",
   uploadPickAllConfig: "\u5168\u9009\u914D\u7F6E",
@@ -308,6 +308,7 @@ var zh = {
   passphraseRequired: "\u9700\u8981\u53E3\u4EE4",
   "err.busy": "\u5DF2\u6709\u540C\u6B65\u64CD\u4F5C\u6B63\u5728\u8FDB\u884C\uFF0C\u8BF7\u7A0D\u5019\u518D\u8BD5\u3002",
   "err.invalid-settings": "\u8BBE\u7F6E\u65E0\u6548\uFF0C\u8BF7\u68C0\u67E5 Git \u5730\u5740\u3001\u5206\u652F\u3001\u5B50\u76EE\u5F55\u548C\u8DEF\u5F84\u3002",
+  "err.preview-stale": "\u672C\u673A\u5185\u5BB9\u6216\u4E0A\u4F20\u9009\u9879\u5DF2\u53D8\u5316\uFF0C\u8BF7\u91CD\u65B0\u9884\u89C8\u518D\u4E0A\u4F20\u3002",
   "err.remote-changed": "\u8FDC\u7A0B\u5206\u652F\u5DF2\u53D8\u5316\uFF0C\u8BF7\u5237\u65B0\u8FDC\u7A0B\u5E76\u91CD\u65B0\u9884\u89C8\u3002",
   "err.conflict": "\u5B58\u5728\u51B2\u7A81\uFF0C\u9700\u8981\u663E\u5F0F\u9009\u62E9\u5904\u7406\u65B9\u5F0F\u3002",
   "err.version-conflict": "\u63D2\u4EF6\u7248\u672C\u4E0D\u4E00\u81F4\uFF0C\u8BF7\u5148\u5904\u7406\u7248\u672C\u51B2\u7A81\u3002",
@@ -522,7 +523,7 @@ var en = {
   versionBannerNoLocal: "Local and remote plugin versions differ; choose how to handle it before syncing config.",
   fieldLocal: "Local",
   fieldRemote: "Remote",
-  mergeHint: "Each differing field uses the remote value by default; fields marked \u201CLocal\u201D take the local value.",
+  mergeHint: "Differing fields default to Remote. Choose Local to keep a local value. Existing local secrets are kept if remote values are unavailable.",
   configFieldChoices: "Diff fields (used by merge)",
   secretValueChanged: "Secret value differs",
   configSecretsOnlyDiff: "Public config matches; only secret values differ (content hidden).",
@@ -583,7 +584,7 @@ var en = {
   cancel: "Cancel",
   uploadTitle: "Upload local to remote",
   uploadPreparing: "Pulling remote and computing changes\u2026",
-  uploadSemantics: "Upload updates this profile\u2019s remote snapshot with local content: pick what to upload below (nothing is checked by default; unchecked plugins stay as-is remotely; independent of the main \u201CSync config / Sync data\u201D checkboxes). The plugin list is always updated from local, and plugins present remotely but not installed locally are removed from this profile\u2019s remote snapshot.",
+  uploadSemantics: "Choose which configs, data and settings to upload here. The plugin list always reflects this device. Unchecked content stays on the remote, including config and data for plugins missing from this device.",
   uploadPickTitle: "Choose what to upload",
   uploadPickHint: "Nothing is checked by default; only checked plugin config/data is uploaded, unchecked plugins stay unchanged remotely.",
   uploadPickAllConfig: "All configs",
@@ -634,6 +635,7 @@ var en = {
   passphraseRequired: "Passphrase required",
   "err.busy": "Another sync operation is running; try again shortly.",
   "err.invalid-settings": "Invalid settings; check Git URL, branch, subdir and paths.",
+  "err.preview-stale": "Local content or upload options changed. Preview again before uploading.",
   "err.remote-changed": "Remote branch changed; refresh and preview again.",
   "err.conflict": "Conflict exists; choose an explicit resolution.",
   "err.version-conflict": "Plugin versions differ; resolve the version conflict first.",
@@ -753,6 +755,20 @@ function translate(lang, key, params) {
 }
 
 // src/client/helpers.js
+function mergeKey(rowId, path) {
+  return `${rowId}\0${path}`;
+}
+function mergeFieldChoices(entries, choices) {
+  const out = {};
+  for (const { rowId, diffs } of entries) {
+    const fields = {};
+    for (const { path } of diffs || []) {
+      fields[path] = choices[mergeKey(rowId, path)] === "local" ? "local" : "remote";
+    }
+    if (Object.keys(fields).length) out[rowId] = fields;
+  }
+  return out;
+}
 function isMissing(v) {
   return !!(v && typeof v === "object" && v.missing === true && Object.keys(v).length === 1);
 }
@@ -1505,9 +1521,6 @@ function DataDiff({ data, passphrase, syncSecrets, busy, onSubmit }) {
 
 // src/client/components/DiffModal.jsx
 var import_jsx_runtime6 = require("react/jsx-runtime");
-function mergeKey(rowId, path) {
-  return `${rowId}\0${path}`;
-}
 function ConfigTab({ plugin, source, list, cfg, stamp, passphrase, busy, runAction, reload }) {
   const t = useT();
   const isSettingSource = !!source;
@@ -1517,19 +1530,8 @@ function ConfigTab({ plugin, source, list, cfg, stamp, passphrase, busy, runActi
   const [choices, setChoices] = (0, import_react4.useState)({});
   (0, import_react4.useEffect)(() => {
     setChoices({});
-  }, [plugin, source, cfg.localHash, cfg.remoteHash]);
-  const fieldChoices = (0, import_react4.useMemo)(() => {
-    const out = {};
-    for (const entry of entries) {
-      const rowId = entry.rowId;
-      const map = {};
-      for (const d of entry.diffs || []) {
-        if (choices[mergeKey(rowId, d.path)] === "local") map[d.path] = "local";
-      }
-      if (Object.keys(map).length > 0) out[rowId] = map;
-    }
-    return out;
-  }, [choices, entries]);
+  }, [plugin, source, cfg.localHash, cfg.remoteHash, stamp?.local, stamp?.remote]);
+  const fieldChoices = (0, import_react4.useMemo)(() => mergeFieldChoices(entries, choices), [choices, entries]);
   const setChoice = (rowId, path, value) => {
     setChoices((prev) => ({ ...prev, [mergeKey(rowId, path)]: value }));
   };
@@ -2065,7 +2067,7 @@ function UploadPreviewModal({ passphrase, onClose, onDone, initialSelection, onS
       if (!aliveRef.current || mine !== seqRef.current) return;
       setPreview(data);
       if (Array.isArray(data.choices)) setChoices(data.choices);
-      if (typeof data.expectedHead === "string" && data.expectedHead !== "") expectedHeadRef.current = data.expectedHead;
+      expectedHeadRef.current = data.expectedHead ?? null;
       setError(null);
       setPhase("ready");
     } catch (err) {
@@ -2100,9 +2102,7 @@ function UploadPreviewModal({ passphrase, onClose, onDone, initialSelection, onS
     const current = cleanSelectionMap(selectionRef.current);
     const pruned = pruneSelectionToChoices(current, choices);
     if (JSON.stringify(pruned) === JSON.stringify(current)) return;
-    selectionRef.current = pruned;
-    setSelection(pruned);
-    onSelectionChange?.(pruned);
+    applySelection(pruned);
   }, [choices, phase, onSelectionChange]);
   const toggleAspect = (name, aspect, checked) => {
     if (uploading) return;
@@ -2133,7 +2133,8 @@ function UploadPreviewModal({ passphrase, onClose, onDone, initialSelection, onS
     setError(null);
     try {
       const res = await api("upload", {
-        expectedHead: preview.expectedHead ?? expectedHeadRef.current ?? null,
+        expectedHead: preview.expectedHead ?? null,
+        expectedLocalStamp: preview.expectedLocalStamp,
         passphrase: typeof passphrase === "string" ? passphrase : "",
         selected: buildSelectedPayload(selectionRef.current)
       });

@@ -5,12 +5,8 @@ import { HelpTip } from './HelpTip.jsx';
 import { useT } from '../t-context.js';
 import { api } from '../api.js';
 import {
-  errorText, formatValue, prettyJson, sideBySideRows, settingEntryDescription,
+  errorText, formatValue, prettyJson, sideBySideRows, settingEntryDescription, mergeKey, mergeFieldChoices,
 } from '../helpers.js';
-
-function mergeKey(rowId, path) {
-  return `${rowId}\u0000${path}`;
-}
 
 function ConfigTab({ plugin, source, list, cfg, stamp, passphrase, busy, runAction, reload }) {
   const t = useT();
@@ -24,20 +20,9 @@ function ConfigTab({ plugin, source, list, cfg, stamp, passphrase, busy, runActi
 
   useEffect(() => {
     setChoices({});
-  }, [plugin, source, cfg.localHash, cfg.remoteHash]);
+  }, [plugin, source, cfg.localHash, cfg.remoteHash, stamp?.local, stamp?.remote]);
 
-  const fieldChoices = useMemo(() => {
-    const out = {};
-    for (const entry of entries) {
-      const rowId = entry.rowId;
-      const map = {};
-      for (const d of entry.diffs || []) {
-        if (choices[mergeKey(rowId, d.path)] === 'local') map[d.path] = 'local';
-      }
-      if (Object.keys(map).length > 0) out[rowId] = map;
-    }
-    return out;
-  }, [choices, entries]);
+  const fieldChoices = useMemo(() => mergeFieldChoices(entries, choices), [choices, entries]);
 
   const setChoice = (rowId, path, value) => {
     setChoices((prev) => ({ ...prev, [mergeKey(rowId, path)]: value }));

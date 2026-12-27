@@ -92,7 +92,7 @@ export function UploadPreviewModal({ passphrase, onClose, onDone, initialSelecti
       if (!aliveRef.current || mine !== seqRef.current) return;
       setPreview(data);
       if (Array.isArray(data.choices)) setChoices(data.choices);
-      if (typeof data.expectedHead === 'string' && data.expectedHead !== '') expectedHeadRef.current = data.expectedHead;
+      expectedHeadRef.current = data.expectedHead ?? null;
       setError(null);
       setPhase('ready');
     } catch (err) {
@@ -129,15 +129,13 @@ export function UploadPreviewModal({ passphrase, onClose, onDone, initialSelecti
   };
 
   // Drop restored keys that no longer exist in the current upload choices (uninstalled plugin,
-  // removed setting source, or aspects no longer present) without re-fetching the preview.
+  // removed setting source, or aspects no longer present) and bind the preview to the pruned selection.
   useEffect(() => {
     if (phase !== 'ready' || choices.length === 0) return;
     const current = cleanSelectionMap(selectionRef.current);
     const pruned = pruneSelectionToChoices(current, choices);
     if (JSON.stringify(pruned) === JSON.stringify(current)) return;
-    selectionRef.current = pruned;
-    setSelection(pruned);
-    onSelectionChange?.(pruned);
+    applySelection(pruned);
   }, [choices, phase, onSelectionChange]);
 
   const toggleAspect = (name, aspect, checked) => {
@@ -173,7 +171,8 @@ export function UploadPreviewModal({ passphrase, onClose, onDone, initialSelecti
     setError(null);
     try {
       const res = await api('upload', {
-        expectedHead: preview.expectedHead ?? expectedHeadRef.current ?? null,
+        expectedHead: preview.expectedHead ?? null,
+        expectedLocalStamp: preview.expectedLocalStamp,
         passphrase: typeof passphrase === 'string' ? passphrase : '',
         selected: buildSelectedPayload(selectionRef.current),
       });

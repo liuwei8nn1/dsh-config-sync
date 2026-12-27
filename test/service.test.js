@@ -80,7 +80,7 @@ test('end-to-end service: refresh, upload preview/upload, second device edit, di
 
     // upload succeeds
     const up = await A_svc.upload({
-      expectedHead: preview.expectedHead,
+      expectedHead: preview.expectedHead, expectedLocalStamp: preview.expectedLocalStamp,
       selected: { alpha: { config: true, data: true } },
     });
     assert.equal(up.noChanges, false);
@@ -93,7 +93,7 @@ test('end-to-end service: refresh, upload preview/upload, second device edit, di
     const preview2 = await A_svc.previewUpload({ selected: { alpha: { config: true, data: true } } });
     assert.equal(preview2.changes.configsChanged, 0);
     assert.equal(preview2.changes.dataDetails.length, 0);
-    const up2 = await A_svc.upload({ expectedHead: preview2.expectedHead, selected: { alpha: { config: true, data: true } } });
+    const up2 = await A_svc.upload({ expectedHead: preview2.expectedHead, expectedLocalStamp: preview2.expectedLocalStamp, selected: { alpha: { config: true, data: true } } });
     assert.equal(up2.noChanges, true);
 
     // Device B clones and uploads modified config + data
@@ -102,7 +102,7 @@ test('end-to-end service: refresh, upload preview/upload, second device edit, di
     const Bpreview = await B_svc.previewUpload({ selected: { alpha: { config: true, data: true } } });
     assert.ok(Bpreview.changes.configDetails.some((d) => d.plugin === 'alpha' && d.change === 'changed'));
     assert.ok(Bpreview.changes.dataDetails.some((d) => d.plugin === 'alpha' && d.path === 'notes.txt' && d.change === 'changed'));
-    const Bup = await B_svc.upload({ expectedHead: Bpreview.expectedHead, selected: { alpha: { config: true, data: true } } });
+    const Bup = await B_svc.upload({ expectedHead: Bpreview.expectedHead, expectedLocalStamp: Bpreview.expectedLocalStamp, selected: { alpha: { config: true, data: true } } });
     assert.equal(Bup.noChanges, false);
 
     // A refreshes and sees remote changes
@@ -143,7 +143,7 @@ test('end-to-end service: refresh, upload preview/upload, second device edit, di
     B.pm.state.push(bundle('gamma', '0.2.0', { enabled: true }));
     await B_svc.refresh();
     const Bp2 = await B_svc.previewUpload({ selected: { alpha: { config: true, data: true }, gamma: { config: true, data: true } } });
-    await B_svc.upload({ expectedHead: Bp2.expectedHead, selected: { alpha: { config: true, data: true }, gamma: { config: true, data: true } } });
+    await B_svc.upload({ expectedHead: Bp2.expectedHead, expectedLocalStamp: Bp2.expectedLocalStamp, selected: { alpha: { config: true, data: true }, gamma: { config: true, data: true } } });
     await A_svc.refresh();
     const stGamma = await A_svc.status();
     const gammaRow = stGamma.rows.find((r) => r.name === 'gamma');
@@ -170,7 +170,7 @@ test('end-to-end service: refresh, upload preview/upload, second device edit, di
     A.rows[0].override = { model: 'local-edit', maxTokens: 200 };
     B.rows[0].override = { model: 'remote-edit-2', maxTokens: 200 };
     const Bp3 = await B_svc.previewUpload({ selected: { alpha: { config: true, data: true }, gamma: { config: true, data: true } } });
-    await B_svc.upload({ expectedHead: Bp3.expectedHead, selected: { alpha: { config: true, data: true }, gamma: { config: true, data: true } } });
+    await B_svc.upload({ expectedHead: Bp3.expectedHead, expectedLocalStamp: Bp3.expectedLocalStamp, selected: { alpha: { config: true, data: true }, gamma: { config: true, data: true } } });
     await A_svc.refresh();
     const conflictStatus = await A_svc.status();
     assert.equal(conflictStatus.rows.find((r) => r.name === 'alpha').config.state, 'conflict');
@@ -197,7 +197,7 @@ test('upload with explicit selection: choices list, cached preview, unselected a
     assert.ok(alphaChoice);
     assert.equal(alphaChoice.configEntries, 1);
     assert.equal(alphaChoice.dataFiles, 1);
-    const up1 = await svc.upload({ expectedHead: full.expectedHead, selected: { alpha: { config: true, data: true } } });
+    const up1 = await svc.upload({ expectedHead: full.expectedHead, expectedLocalStamp: full.expectedLocalStamp, selected: { alpha: { config: true, data: true } } });
 
     // Nothing selected: cached preview (no git fetch) shows no changes once remote matches local.
     const empty = await svc.previewUpload({ selected: {}, cached: true, expectedHead: up1.head });
@@ -213,7 +213,7 @@ test('upload with explicit selection: choices list, cached preview, unselected a
     assert.equal(cfgOnly.changes.configsChanged, 1);
     assert.equal(cfgOnly.changes.dataFilesChanged, 0);
     assert.equal(cfgOnly.changes.dataFilesAdded, 0);
-    await svc.upload({ expectedHead: cfgOnly.expectedHead, selected: { alpha: { config: true } } });
+    await svc.upload({ expectedHead: cfgOnly.expectedHead, expectedLocalStamp: cfgOnly.expectedLocalStamp, selected: { alpha: { config: true } } });
 
     const st = await svc.status();
     const row = st.rows.find((r) => r.name === 'alpha');
@@ -235,17 +235,17 @@ test('uploading only a selected aspect keeps the previous baseline for unselecte
     const B_svc = makeService(B.env, { gitUrl: fakeUrl, pluginManager: () => B.pm, configEditor: () => B.editor });
 
     const p0 = await A_svc.previewUpload({ selected: { alpha: { config: true, data: true } } });
-    await A_svc.upload({ expectedHead: p0.expectedHead, selected: { alpha: { config: true, data: true } } });
+    await A_svc.upload({ expectedHead: p0.expectedHead, expectedLocalStamp: p0.expectedLocalStamp, selected: { alpha: { config: true, data: true } } });
     await B_svc.refresh();
     // Establish B's baseline with a no-op upload of the matching snapshot.
     const pB0 = await B_svc.previewUpload({ selected: { alpha: { config: true, data: true } } });
-    await B_svc.upload({ expectedHead: pB0.expectedHead, selected: { alpha: { config: true, data: true } } });
+    await B_svc.upload({ expectedHead: pB0.expectedHead, expectedLocalStamp: pB0.expectedLocalStamp, selected: { alpha: { config: true, data: true } } });
 
     // A changes config only and uploads config only.
     A.rows[0].override = { model: 'v2' };
     const pA = await A_svc.previewUpload({ selected: { alpha: { config: true } } });
     assert.equal(pA.changes.configsChanged, 1);
-    await A_svc.upload({ expectedHead: pA.expectedHead, selected: { alpha: { config: true } } });
+    await A_svc.upload({ expectedHead: pA.expectedHead, expectedLocalStamp: pA.expectedLocalStamp, selected: { alpha: { config: true } } });
 
     // B sees the remote config update, then uploads data only (config not selected).
     await B_svc.refresh();
@@ -255,7 +255,7 @@ test('uploading only a selected aspect keeps the previous baseline for unselecte
     fs.writeFileSync(path.join(B.env.dshHome, 'alpha', 'notes.txt'), 'd2\n');
     const pB = await B_svc.previewUpload({ selected: { alpha: { data: true } } });
     assert.equal(pB.changes.dataFilesChanged, 1);
-    const upB = await B_svc.upload({ expectedHead: pB.expectedHead, selected: { alpha: { data: true } } });
+    const upB = await B_svc.upload({ expectedHead: pB.expectedHead, expectedLocalStamp: pB.expectedLocalStamp, selected: { alpha: { data: true } } });
     rowB = upB.status.rows.find((r) => r.name === 'alpha');
     assert.equal(rowB.data.state, 'equal');
     // The unselected config aspect must keep its old baseline, so it is still a remote update (not local-changed).
@@ -293,8 +293,12 @@ test('service diff and secret upload/passphrase handling with encrypted configs 
     assert.ok(p0.warnings.some((w) => w.includes('密钥文件')));
     assert.ok(p0.warnings.some((w) => w.includes('密钥字段')));
     // upload without passphrase: succeeds but omits local secret values
-    const u0 = await service.upload({ expectedHead: p0.expectedHead, selected: { vault: { config: true, data: true } } });
+    const u0 = await service.upload({ expectedHead: p0.expectedHead, expectedLocalStamp: p0.expectedLocalStamp, selected: { vault: { config: true, data: true } } });
     assert.equal(u0.status.remote.loaded, true);
+    assert.equal(u0.status.rows.find((r) => r.name === 'vault').config.state, 'equal');
+    rows[0].override.apiKey = 'edited-after-marker-only';
+    assert.equal((await service.status()).rows.find((r) => r.name === 'vault').config.state, 'local-changed');
+    rows[0].override.apiKey = 'local-secret';
     const profileDir = path.join(service.workdir(), 'dsh-sync', 'profiles', 'desktop');
     const cfgPath = path.join(profileDir, 'configs', `${safeName('vault')}.json`);
     const cfgText = fs.readFileSync(cfgPath, 'utf8');
@@ -310,7 +314,7 @@ test('service diff and secret upload/passphrase handling with encrypted configs 
     const p1 = await service.previewUpload({ selected: { vault: { config: true, data: true } }, passphrase: 'pw123' });
     assert.equal(p1.needsPassphrase, false);
     assert.equal(p1.changes.encryptedLocalSecrets, 2);
-    const u1 = await service.upload({ expectedHead: p1.expectedHead, selected: { vault: { config: true, data: true } }, passphrase: 'pw123' });
+    const u1 = await service.upload({ expectedHead: p1.expectedHead, expectedLocalStamp: p1.expectedLocalStamp, selected: { vault: { config: true, data: true } }, passphrase: 'pw123' });
     assert.equal(u1.noChanges, false);
     assert.equal(fs.existsSync(secretsEnvPath), true);
     assert.equal(fs.readFileSync(secretsEnvPath, 'utf8').includes('secret-value'), false);
@@ -381,7 +385,7 @@ test('service actions: upgrade rejects non-newer, set-enabled follows remote, re
     // remote has p@2.0.0 enabled true
     pm.state[0] = bundle('p', '2.0.0', { enabled: true, update: 'registry' });
     const preview = await service.previewUpload({ selected: { p: { config: true, data: true } } });
-    await service.upload({ expectedHead: preview.expectedHead, selected: { p: { config: true, data: true } } });
+    await service.upload({ expectedHead: preview.expectedHead, expectedLocalStamp: preview.expectedLocalStamp, selected: { p: { config: true, data: true } } });
     pm.state[0] = bundle('p', '1.0.0', { enabled: false, removable: true, update: 'registry' });
     await service.refresh();
     const st = await service.status();
