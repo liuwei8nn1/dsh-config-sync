@@ -1,0 +1,2763 @@
+window.__ModuleLoader__.load({
+  id: "@liuwei8nn1/dsh-config-sync",
+  factory(require) {
+    var module = { exports: {} };
+    var exports = module.exports;
+var __defProp = Object.defineProperty;
+var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+var __getOwnPropNames = Object.getOwnPropertyNames;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __export = (target, all) => {
+  for (var name in all)
+    __defProp(target, name, { get: all[name], enumerable: true });
+};
+var __copyProps = (to, from, except, desc) => {
+  if (from && typeof from === "object" || typeof from === "function") {
+    for (let key of __getOwnPropNames(from))
+      if (!__hasOwnProp.call(to, key) && key !== except)
+        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+  }
+  return to;
+};
+var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+
+// src/client/index.jsx
+var index_exports = {};
+__export(index_exports, {
+  PANEL_ID: () => PANEL_ID,
+  apply: () => apply,
+  inject: () => inject
+});
+module.exports = __toCommonJS(index_exports);
+var import_react8 = require("react");
+
+// src/client/components/SyncPanel.jsx
+var import_react7 = require("react");
+
+// src/client/api.js
+var API_PREFIX = "/dsh-config-sync/api";
+var ApiError = class extends Error {
+  constructor(code, message, details, status) {
+    super(message || code || "request failed");
+    this.name = "ApiError";
+    this.code = code || "error";
+    this.details = details;
+    this.status = status;
+  }
+};
+async function api(route, payload = {}) {
+  let url;
+  try {
+    url = new URL(`${API_PREFIX}/${route}`, document.baseURI);
+  } catch {
+    url = `${API_PREFIX}/${route}`;
+  }
+  let res;
+  try {
+    res = await fetch(url, {
+      method: "POST",
+      headers: { "content-type": "application/json", accept: "application/json" },
+      body: JSON.stringify(payload ?? {}),
+      credentials: "same-origin"
+    });
+  } catch (e) {
+    throw new ApiError("network", e && e.message || "network error", void 0, 0);
+  }
+  let json = null;
+  try {
+    json = await res.json();
+  } catch {
+    json = null;
+  }
+  if (!json || typeof json !== "object") {
+    throw new ApiError("bad-response", `HTTP ${res.status}`, void 0, res.status);
+  }
+  if (json.ok !== true) {
+    const err = json.error || {};
+    throw new ApiError(err.code || "error", err.message || `HTTP ${res.status}`, err.details, res.status);
+  }
+  return json.data;
+}
+
+// src/client/i18n.js
+var NS = "dshConfigSync";
+var zh = {
+  entryLabel: "\u914D\u7F6E\u540C\u6B65",
+  tabLabel: "\u914D\u7F6E\u540C\u6B65",
+  title: "\u914D\u7F6E\u540C\u6B65",
+  subtitle: "\u624B\u52A8\u901A\u8FC7 SSH Git \u4ED3\u5E93\u5728\u591A\u53F0\u673A\u5668\u4E4B\u95F4\u540C\u6B65\u7B2C\u4E09\u65B9\u63D2\u4EF6\u3001\u63D2\u4EF6\u914D\u7F6E\u4E0E\u79C1\u6709\u6570\u636E\u76EE\u5F55",
+  refresh: "\u62C9\u53D6\u8FDC\u7A0B",
+  refreshing: "\u6B63\u5728\u62C9\u53D6\u2026",
+  settings: "\u8BBE\u7F6E",
+  uploadButton: "\u4E0A\u4F20\u672C\u673A\u2026",
+  notLoaded: "\u5C1A\u672A\u62C9\u53D6\u8FDC\u7A0B\u6570\u636E",
+  notLoadedHint: "\u70B9\u51FB\u201C\u62C9\u53D6\u8FDC\u7A0B\u201D\u83B7\u53D6\u8FDC\u7A0B\u5FEB\u7167\u540E\u5373\u53EF\u5BF9\u6BD4\u3001\u5B89\u88C5\u3001\u5E94\u7528\u6216\u4E0A\u4F20\u3002",
+  refreshDone: "\u5DF2\u62C9\u53D6\u8FDC\u7A0B\u6570\u636E",
+  device: "\u8BBE\u5907",
+  branch: "\u5206\u652F",
+  subdir: "\u5B50\u76EE\u5F55",
+  head: "\u5F53\u524D\u63D0\u4EA4",
+  lastRefresh: "\u4E0A\u6B21\u62C9\u53D6",
+  never: "\u4ECE\u672A",
+  remoteNotLoaded: "\u8FDC\u7A0B\u672A\u52A0\u8F7D",
+  sumConflicts: "\u51B2\u7A81",
+  sumConfigConflicts: "\u914D\u7F6E\u51B2\u7A81",
+  sumDataConflicts: "\u6570\u636E\u51B2\u7A81",
+  sumVersionConflicts: "\u7248\u672C\u51B2\u7A81",
+  sumUpdatable: "\u53EF\u5347\u7EA7",
+  sumRemoteOnly: "\u4EC5\u8FDC\u7A0B",
+  sumEnabledMismatch: "\u542F\u7528\u72B6\u6001\u4E0D\u540C",
+  sumConfigUpdates: "\u914D\u7F6E\u6709\u66F4\u65B0",
+  sumDataUpdates: "\u6570\u636E\u6709\u66F4\u65B0",
+  sumLocalPathOnly: "\u672C\u673A\u4E13\u7528",
+  loading: "\u52A0\u8F7D\u4E2D\u2026",
+  loadFailed: "\u52A0\u8F7D\u72B6\u6001\u5931\u8D25",
+  retry: "\u91CD\u8BD5",
+  colSyncConfig: "\u540C\u6B65\u914D\u7F6E",
+  colSyncData: "\u540C\u6B65\u6570\u636E",
+  badgeLocalOnly: "\u4EC5\u672C\u673A\u4E13\u7528\u63D2\u4EF6",
+  badgeRemoteOnly: "\u4EC5\u8FDC\u7A0B\uFF08\u672A\u5B89\u88C5\uFF09",
+  badgeLocalOnlyNoRemote: "\u4EC5\u672C\u673A\uFF08\u8FDC\u7A0B\u65E0\uFF09",
+  badgeInstalled: "\u5DF2\u5B89\u88C5",
+  localVersion: "\u672C\u673A",
+  remoteVersion: "\u8FDC\u7A0B",
+  versionUnknown: "\u7248\u672C\u672A\u77E5",
+  enabled: "\u542F\u7528",
+  disabled: "\u505C\u7528",
+  alignEnable: "\u542F\u7528\uFF08\u5BF9\u9F50\u8FDC\u7A0B\uFF09",
+  alignDisable: "\u505C\u7528\uFF08\u5BF9\u9F50\u8FDC\u7A0B\uFF09",
+  install: "\u5B89\u88C5",
+  upgrade: "\u5347\u7EA7",
+  remove: "\u5378\u8F7D",
+  viewConfigDiff: "\u914D\u7F6E\u5DEE\u5F02",
+  viewDataDiff: "\u6570\u636E\u5DEE\u5F02",
+  resolveConflict: "\u89E3\u51B3\u51B2\u7A81",
+  resolveVersion: "\u5904\u7406\u7248\u672C\u51B2\u7A81",
+  stateConfigNone: "\u65E0\u914D\u7F6E",
+  stateConfigEqual: "\u4E00\u81F4",
+  stateConfigRemoteChanged: "\u8FDC\u7A0B\u6709\u66F4\u65B0",
+  stateConfigLocalChanged: "\u672C\u673A\u5DF2\u4FEE\u6539",
+  stateConfigConflict: "\u51B2\u7A81",
+  stateConfigVersionConflict: "\u7248\u672C\u4E0D\u4E00\u81F4",
+  stateConfigUnsyncable: "\u4E0D\u53EF\u540C\u6B65",
+  stateConfigMissingLocal: "\u7F3A\u5C11\u672C\u673A\u63D2\u4EF6",
+  stateDataNone: "\u65E0\u6570\u636E",
+  stateDataEqual: "\u4E00\u81F4",
+  stateDataRemoteChanged: "\u8FDC\u7A0B\u6709\u66F4\u65B0",
+  stateDataLocalChanged: "\u672C\u673A\u5DF2\u4FEE\u6539",
+  stateDataDiverged: "\u53CC\u65B9\u5404\u6709\u4FEE\u6539",
+  stateDataConflict: "\u51B2\u7A81",
+  stateDataNeedsPassphrase: "\u9700\u8981\u53E3\u4EE4",
+  applySelected: "\u5E94\u7528\u6240\u9009",
+  applying: "\u6B63\u5728\u5E94\u7528\u2026",
+  selectedSummary: "\u5DF2\u9009 {config} \u4E2A\u63D2\u4EF6\u7684\u914D\u7F6E\u3001{data} \u4E2A\u63D2\u4EF6\u7684\u6570\u636E",
+  conflictHint: "\u6709 {count} \u9879\u51B2\u7A81\u9700\u5148\u5728\u5DEE\u5F02\u7A97\u53E3\u4E2D\u89E3\u51B3\uFF08\u70B9\u51FB\u51B2\u7A81\u5FBD\u6807\u6216\u201C\u89E3\u51B3\u51B2\u7A81\u201D\uFF09\u3002",
+  nothingToApply: "\u6240\u9009\u9879\u76EE\u4E2D\u6CA1\u6709\u53EF\u81EA\u52A8\u5E94\u7528\u7684\u8FDC\u7A0B\u66F4\u65B0\u3002",
+  applyDone: "\u5E94\u7528\u5B8C\u6210",
+  applyPartial: "\u90E8\u5206\u9879\u76EE\u5DF2\u5904\u7406\uFF0C\u8BF7\u67E5\u770B\u7ED3\u679C\u4E0E\u63D0\u793A\u3002",
+  modalConfig: "\u914D\u7F6E",
+  modalData: "\u6570\u636E",
+  close: "\u5173\u95ED",
+  loadingDiff: "\u6B63\u5728\u52A0\u8F7D\u5DEE\u5F02\u2026",
+  diffFailed: "\u52A0\u8F7D\u5DEE\u5F02\u5931\u8D25",
+  configEmpty: "\u4E24\u4FA7\u6CA1\u6709\u53EF\u663E\u793A\u7684\u914D\u7F6E\u5DEE\u5F02\u3002",
+  dataEmpty: "\u4E24\u4FA7\u6CA1\u6709\u6570\u636E\u6587\u4EF6\u3002",
+  rowId: "\u914D\u7F6E\u884C",
+  moduleName: "\u6A21\u5757",
+  fieldPath: "\u5B57\u6BB5\u8DEF\u5F84",
+  baseValue: "\u57FA\u7EBF\u503C",
+  localValue: "\u672C\u673A\u503C",
+  remoteValue: "\u8FDC\u7A0B\u503C",
+  missing: "\uFF08\u4E0D\u5B58\u5728\uFF09",
+  secretHidden: "\u2022\u2022\u2022\u2022\u2022\u2022\uFF08\u5DF2\u52A0\u5BC6/\u5DF2\u9690\u85CF\uFF09",
+  unsyncableNotice: "\u5B58\u5728\u4E0D\u53EF\u5E8F\u5217\u5316\u7684\u914D\u7F6E\uFF08\u5982 !!js\uFF09\uFF0C\u5DF2\u8DF3\u8FC7\u540C\u6B65\uFF1A{rows}",
+  secretPathsNotice: "\u5BC6\u94A5\u5B57\u6BB5\u7684\u503C\u4E0D\u4F1A\u4EE5\u660E\u6587\u663E\u793A\uFF1A{paths}",
+  remoteSecretsNote: "\u8FDC\u7A0B\u5305\u542B\u52A0\u5BC6\u7684\u914D\u7F6E\u5BC6\u94A5\uFF1B\u8F93\u5165\u53E3\u4EE4\u540E\u624D\u4F1A\u4F7F\u7528\u8FDC\u7A0B\u5BC6\u94A5\u503C\uFF0C\u5426\u5219\u4FDD\u7559\u672C\u673A\u5BC6\u94A5\u3002",
+  useRemoteAll: "\u4F7F\u7528\u8FDC\u7A0B\u5168\u90E8",
+  useLocalAll: "\u4FDD\u7559\u672C\u673A\u5168\u90E8",
+  applySelectedFields: "\u5408\u5E76\u5E76\u5E94\u7528\u6240\u9009\u5B57\u6BB5",
+  mergeConfig: "\u5408\u5E76\u914D\u7F6E",
+  useRemoteNoUpgrade: "\u4F7F\u7528\u8FDC\u7A0B\u914D\u7F6E\uFF08\u4E0D\u5347\u7EA7\uFF09",
+  upgradeApply: "\u5347\u7EA7\u5E76\u5E94\u7528\u8FDC\u7A0B\u914D\u7F6E",
+  keepLocal: "\u4FDD\u7559\u672C\u673A\u914D\u7F6E",
+  versionBanner: "\u672C\u673A\u7248\u672C {local} \u4E0E\u8FDC\u7A0B\u7248\u672C {remote} \u4E0D\u4E00\u81F4\uFF1B\u540C\u6B65\u914D\u7F6E\u524D\u5FC5\u987B\u663E\u5F0F\u9009\u62E9\u5904\u7406\u65B9\u5F0F\u3002",
+  versionBannerNoLocal: "\u672C\u673A\u4E0E\u8FDC\u7A0B\u63D2\u4EF6\u7248\u672C\u4E0D\u4E00\u81F4\uFF1B\u540C\u6B65\u914D\u7F6E\u524D\u5FC5\u987B\u663E\u5F0F\u9009\u62E9\u5904\u7406\u65B9\u5F0F\u3002",
+  fieldLocal: "\u672C\u673A",
+  fieldRemote: "\u8FDC\u7A0B",
+  mergeHint: "\u6BCF\u4E2A\u5DEE\u5F02\u5B57\u6BB5\u9ED8\u8BA4\u4F7F\u7528\u8FDC\u7A0B\u503C\uFF1B\u9009\u62E9\u201C\u672C\u673A\u201D\u7684\u5B57\u6BB5\u53D6\u672C\u673A\u503C\u3002",
+  dataFileEqual: "\u4E00\u81F4",
+  dataFileRemoteOnly: "\u4EC5\u8FDC\u7A0B\u65B0\u589E",
+  dataFileLocalOnly: "\u4EC5\u672C\u673A\u65B0\u589E",
+  dataFileRemoteChanged: "\u8FDC\u7A0B\u6709\u66F4\u65B0",
+  dataFileLocalChanged: "\u672C\u673A\u5DF2\u4FEE\u6539",
+  dataFileConflict: "\u51B2\u7A81",
+  dataFileLocked: "\u5DF2\u52A0\u5BC6\uFF08\u9700\u53E3\u4EE4\uFF09",
+  dataFileSecretOmitted: "\u672C\u673A\u5BC6\u94A5\uFF08\u672A\u540C\u6B65\uFF09",
+  fileConflictUnresolved: "\u8BF7\u4E3A\u6BCF\u4E2A\u51B2\u7A81\u6587\u4EF6\u9009\u62E9\u201C\u672C\u673A\u201D\u6216\u201C\u8FDC\u7A0B\u201D\uFF08\u6587\u672C\u4E5F\u53EF\u5408\u5E76\u7F16\u8F91\uFF09\u3002",
+  useLocalAllData: "\u4F7F\u7528\u672C\u673A\u5168\u90E8",
+  useRemoteAllData: "\u4F7F\u7528\u8FDC\u7A0B\u5168\u90E8",
+  applySelectedFiles: "\u5E94\u7528\u6240\u9009\u6587\u4EF6",
+  chooseLocal: "\u672C\u673A",
+  chooseRemote: "\u8FDC\u7A0B",
+  mergeEdit: "\u5408\u5E76\u7F16\u8F91",
+  loadLocal: "\u4ECE\u672C\u673A\u8F7D\u5165",
+  loadRemote: "\u4ECE\u8FDC\u7A0B\u8F7D\u5165",
+  mergedContent: "\u5408\u5E76\u540E\u7684\u6587\u672C",
+  binaryNoMerge: "\u4E8C\u8FDB\u5236\u6587\u4EF6\u53EA\u80FD\u6574\u4FA7\u9009\u62E9\u672C\u673A\u6216\u8FDC\u7A0B\u3002",
+  secretFileNote: "\u5BC6\u94A5\u6587\u4EF6\u5185\u5BB9\u5DF2\u9690\u85CF\uFF0C\u53EA\u80FD\u6574\u4FA7\u9009\u62E9\u672C\u673A\u6216\u8FDC\u7A0B\uFF1B\u9009\u62E9\u8FDC\u7A0B\u9700\u8981\u53E3\u4EE4\u3002",
+  lockedNote: "\u8FDC\u7A0B\u6587\u4EF6\u5DF2\u52A0\u5BC6\uFF0C\u9700\u8981\u53E3\u4EE4\u89E3\u5BC6\u540E\u624D\u80FD\u5BF9\u6BD4\u548C\u5E94\u7528\u3002",
+  passphrase: "\u53E3\u4EE4",
+  passphrasePlaceholder: "\u53EA\u5728\u5F53\u524D\u9875\u9762\u5185\u5B58\u4E2D\u4F7F\u7528\uFF0C\u4E0D\u4F1A\u4FDD\u5B58",
+  passphraseHint: "\u53E3\u4EE4\u4EC5\u4FDD\u5B58\u5728\u5F53\u524D\u9875\u9762\u7EC4\u4EF6\u7684\u5185\u5B58\u4E2D\uFF0C\u968F\u8BF7\u6C42\u53D1\u9001\uFF1B\u4E0D\u4F1A\u5199\u5165\u78C1\u76D8\u3001\u65E5\u5FD7\u6216 Git\u3002",
+  reloadDiff: "\u4F7F\u7528\u53E3\u4EE4\u91CD\u65B0\u5BF9\u6BD4",
+  dataSecretsOmitted: "\u672C\u673A\u8BC6\u522B\u5230 {count} \u4E2A\u5BC6\u94A5\u6587\u4EF6\uFF0C\u672A\u7EB3\u5165\u516C\u5F00\u540C\u6B65\u3002",
+  dataApplyDone: "\u6570\u636E\u6587\u4EF6\u5DF2\u5E94\u7528",
+  settingsTitle: "\u914D\u7F6E\u540C\u6B65\u8BBE\u7F6E",
+  gitUrl: "Git \u4ED3\u5E93\u5730\u5740\uFF08\u4EC5 SSH\uFF09",
+  gitUrlHint: "\u53EA\u63A5\u53D7 git@host:path \u6216 ssh://\u2026 \u5F62\u5F0F\uFF1B\u4E0D\u5141\u8BB8 http/https\u3001file \u6216\u672C\u5730\u8DEF\u5F84\u3002",
+  branchLabel: "\u5206\u652F",
+  subdirLabel: "\u4ED3\u5E93\u5185\u5B50\u76EE\u5F55",
+  sshKeyPath: "SSH \u79C1\u94A5\u8DEF\u5F84\uFF08\u53EF\u9009\uFF09",
+  cacheDir: "\u7F13\u5B58\u76EE\u5F55\uFF08\u53EF\u9009\uFF09",
+  cacheDirHint: "\u7559\u7A7A\u4F7F\u7528\u672C\u63D2\u4EF6\u6570\u636E\u76EE\u5F55\u4E0B\u7684 repo\uFF1B\u8BE5\u76EE\u5F55\u7531\u63D2\u4EF6\u7BA1\u7406\uFF0C\u5237\u65B0\u4F1A checkout -f \u91CD\u7F6E\u5DF2\u8DDF\u8E2A\u6587\u4EF6\uFF0C\u4E0A\u4F20\u53EA\u5199\u5165 <subdir>/profiles/<profile>\u3002",
+  syncSecrets: "\u542F\u7528\u52A0\u5BC6\u5BC6\u94A5\u540C\u6B65\uFF08\u5B9E\u9A8C\u6027\uFF09",
+  syncSecretsHint: "\u9ED8\u8BA4\u5173\u95ED\u3002\u5173\u95ED\u65F6\u8BC6\u522B\u5230\u7684\u5BC6\u94A5\u6587\u4EF6\u4E0D\u4F1A\u4E0A\u4F20\uFF0C\u914D\u7F6E\u4E2D\u7684\u5BC6\u94A5\u5B57\u6BB5\u53EA\u5199\u5165\u9690\u85CF\u6807\u8BB0\u3002\u5F00\u542F\u540E\u9700\u8981\u4F60\u8F93\u5165\u53E3\u4EE4\uFF0C\u4F7F\u7528 AES-256-GCM + scrypt \u52A0\u5BC6\uFF1B\u672C\u63D2\u4EF6\u6CA1\u6709\u5185\u7F6E\u5BC6\u94A5\uFF0C\u53E3\u4EE4\u4E0D\u4F1A\u4FDD\u5B58\u3002\u5BC6\u94A5\u68C0\u6D4B\u5E76\u975E\u5B8C\u7F8E\uFF0C\u8BF7\u81EA\u884C\u786E\u8BA4\u540C\u6B65\u5185\u5BB9\u3002",
+  settingsNote: "\u4FDD\u5B58\u540E\u672C\u63D2\u4EF6\u4F1A\u91CD\u65B0\u52A0\u8F7D\uFF1B\u82E5\u754C\u9762\u77ED\u6682\u65AD\u5F00\u8FDE\u63A5\uFF0C\u8BF7\u7A0D\u5019\u91CD\u8BD5\u3002",
+  save: "\u4FDD\u5B58",
+  saving: "\u6B63\u5728\u4FDD\u5B58\u2026",
+  saved: "\u8BBE\u7F6E\u5DF2\u4FDD\u5B58",
+  cancel: "\u53D6\u6D88",
+  uploadTitle: "\u4E0A\u4F20\u672C\u673A\u5230\u8FDC\u7A0B",
+  uploadPreparing: "\u6B63\u5728\u62C9\u53D6\u8FDC\u7A0B\u5E76\u8BA1\u7B97\u5C06\u53D1\u751F\u7684\u53D8\u66F4\u2026",
+  uploadSemantics: "\u4E0A\u4F20\u4F1A\u7528\u672C\u673A\u63D2\u4EF6\u5217\u8868\u8986\u76D6\u8FDC\u7A0B\u8BE5 profile \u7684\u5FEB\u7167\uFF1B\u52FE\u9009\u7684\u914D\u7F6E/\u6570\u636E\u5199\u5165\u672C\u673A\u5185\u5BB9\uFF0C\u672A\u52FE\u9009\u7684\u9879\u4FDD\u7559\u8FDC\u7A0B\u73B0\u6709\u5185\u5BB9\uFF1B\u8FDC\u7A0B\u5B58\u5728\u4F46\u672C\u673A\u672A\u5B89\u88C5\u7684\u63D2\u4EF6\u4F1A\u4ECE\u8BE5 profile \u7684\u8FDC\u7A0B\u5FEB\u7167\u4E2D\u79FB\u9664\u3002",
+  uploadChanges: "\u5C06\u53D1\u751F\u7684\u8FDC\u7A0B\u53D8\u66F4",
+  pluginsAdded: "\u65B0\u589E\u63D2\u4EF6",
+  pluginsRemoved: "\u79FB\u9664\u63D2\u4EF6",
+  pluginsChanged: "\u63D2\u4EF6\u4FE1\u606F\u53D8\u5316",
+  configsAdded: "\u65B0\u589E\u914D\u7F6E",
+  configsRemoved: "\u79FB\u9664\u914D\u7F6E",
+  configsChanged: "\u914D\u7F6E\u53D8\u5316",
+  dataFilesAdded: "\u65B0\u589E\u6570\u636E\u6587\u4EF6",
+  dataFilesRemoved: "\u79FB\u9664\u6570\u636E\u6587\u4EF6",
+  dataFilesChanged: "\u6570\u636E\u6587\u4EF6\u53D8\u5316",
+  uploadNoChanges: "\u6CA1\u6709\u53D8\u5316\uFF08\u4E0D\u4F1A\u4EA7\u751F\u65B0\u63D0\u4EA4\uFF09",
+  secretsPreservedNote: "\u8FDC\u7A0B\u52A0\u5BC6\u5BC6\u94A5\u5C06\u4FDD\u7559\uFF0C\u672A\u968F\u672C\u673A\u66F4\u65B0\u3002",
+  uploadWarnings: "\u63D0\u793A",
+  uploadConfirm: "\u4E0A\u4F20\u5E76\u63A8\u9001",
+  uploadingNow: "\u6B63\u5728\u4E0A\u4F20\u5E76\u63A8\u9001\u2026",
+  uploaded: "\u5DF2\u4E0A\u4F20\u5E76\u63A8\u9001\uFF1A{head}",
+  uploadedNoChanges: "\u8FDC\u7A0B\u6CA1\u6709\u53D8\u5316\uFF0C\u65E0\u9700\u63D0\u4EA4",
+  previewAgain: "\u91CD\u65B0\u9884\u89C8",
+  previewFailed: "\u9884\u89C8\u5931\u8D25",
+  passphraseNeededUpload: "\u68C0\u6D4B\u5230\u5BC6\u94A5\u5185\u5BB9\u9700\u8981\u53E3\u4EE4\u624D\u80FD\u52A0\u5BC6\u4E0A\u4F20\uFF1B\u4E0D\u8F93\u5165\u53E3\u4EE4\u4E5F\u53EF\u4EE5\u4E0A\u4F20\uFF0C\u4F46\u672C\u673A\u5BC6\u94A5\u4F1A\u88AB\u8DF3\u8FC7\u5E76\u4FDD\u7559\u8FDC\u7A0B\u5DF2\u6709\u52A0\u5BC6\u5BC6\u94A5\u3002",
+  buildTitle: "\u9700\u8981\u6279\u51C6\u6784\u5EFA\u811A\u672C",
+  buildWarning: "\u4EE5\u4E0B\u4F9D\u8D56\u5305\u542B\u5B89\u88C5/\u6784\u5EFA\u811A\u672C\u3002\u63D2\u4EF6\u7BA1\u7406\u5668\u9700\u8981\u4F60\u7684\u660E\u786E\u6279\u51C6\u624D\u4F1A\u8FD0\u884C\u5B83\u4EEC\uFF1B\u672C\u63D2\u4EF6\u4E0D\u4F1A\u81EA\u52A8\u6279\u51C6\u3002",
+  approveAndContinue: "\u6279\u51C6\u5E76\u7EE7\u7EED",
+  reject: "\u53D6\u6D88",
+  confirmRemoveTitle: "\u5378\u8F7D\u63D2\u4EF6",
+  confirmRemoveMessage: "\u786E\u5B9A\u8981\u5378\u8F7D\u672C\u673A\u63D2\u4EF6 {name} \u5417\uFF1F\u5378\u8F7D\u4E0D\u4F1A\u5220\u9664\u672C\u673A\u6570\u636E\u76EE\u5F55\uFF08~/.dsh/<\u63D2\u4EF6\u6570\u636E\u76EE\u5F55>\uFF09\uFF0C\u4E5F\u4E0D\u4F1A\u4FEE\u6539\u8FDC\u7A0B\u5FEB\u7167\u3002",
+  actionDone: "\u64CD\u4F5C\u5B8C\u6210",
+  restartRequired: "\u9700\u8981\u91CD\u542F DSH \u540E\u751F\u6548",
+  operationResult: "\u6700\u8FD1\u64CD\u4F5C\u7ED3\u679C",
+  dismiss: "\u5173\u95ED\u63D0\u793A",
+  details: "\u8BE6\u60C5",
+  warnings: "\u8B66\u544A",
+  errorGeneric: "\u8BF7\u6C42\u5931\u8D25",
+  copy: "\u590D\u5236",
+  error: "\u9519\u8BEF",
+  ok: "\u5B8C\u6210",
+  passphraseRequired: "\u9700\u8981\u53E3\u4EE4",
+  "err.busy": "\u5DF2\u6709\u540C\u6B65\u64CD\u4F5C\u6B63\u5728\u8FDB\u884C\uFF0C\u8BF7\u7A0D\u5019\u518D\u8BD5\u3002",
+  "err.invalid-settings": "\u8BBE\u7F6E\u65E0\u6548\uFF0C\u8BF7\u68C0\u67E5 Git \u5730\u5740\u3001\u5206\u652F\u3001\u5B50\u76EE\u5F55\u548C\u8DEF\u5F84\u3002",
+  "err.remote-changed": "\u8FDC\u7A0B\u5206\u652F\u5DF2\u53D8\u5316\uFF0C\u8BF7\u5237\u65B0\u8FDC\u7A0B\u5E76\u91CD\u65B0\u9884\u89C8\u3002",
+  "err.conflict": "\u5B58\u5728\u51B2\u7A81\uFF0C\u9700\u8981\u663E\u5F0F\u9009\u62E9\u5904\u7406\u65B9\u5F0F\u3002",
+  "err.version-conflict": "\u63D2\u4EF6\u7248\u672C\u4E0D\u4E00\u81F4\uFF0C\u8BF7\u5148\u5904\u7406\u7248\u672C\u51B2\u7A81\u3002",
+  "err.passphrase-required": "\u9700\u8981\u8F93\u5165\u53E3\u4EE4\u3002",
+  "err.bad-passphrase": "\u53E3\u4EE4\u9519\u8BEF\u6216\u52A0\u5BC6\u6570\u636E\u635F\u574F\u3002",
+  "err.conflict-unresolved": "\u8FD8\u6709\u51B2\u7A81\u6587\u4EF6\u672A\u9009\u62E9\u5904\u7406\u65B9\u5F0F\u3002",
+  "err.apply-partial": "\u90E8\u5206\u914D\u7F6E\u9879\u672A\u80FD\u5E94\u7528\uFF0C\u57FA\u7EBF\u672A\u66F4\u65B0\u3002",
+  "err.plugin-not-installed": "\u672C\u673A\u5C1A\u672A\u5B89\u88C5\u8BE5\u63D2\u4EF6\u3002",
+  "err.config-editor-unavailable": "\u914D\u7F6E\u7F16\u8F91\u5668\u5F53\u524D\u4E0D\u53EF\u7528\u3002",
+  "err.plugin-manager-unavailable": "\u63D2\u4EF6\u7BA1\u7406\u5668\u5F53\u524D\u4E0D\u53EF\u7528\u3002",
+  "err.auth-failed": "SSH \u8BA4\u8BC1\u5931\u8D25\uFF0C\u8BF7\u68C0\u67E5\u5BC6\u94A5\u4E0E\u4ED3\u5E93\u6743\u9650\u3002",
+  "err.network": "\u7F51\u7EDC\u8FDE\u63A5\u5931\u8D25\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u4E0E SSH \u914D\u7F6E\u3002",
+  "err.timeout": "Git \u64CD\u4F5C\u8D85\u65F6\u3002",
+  "err.not-found": "\u8FDC\u7A0B\u4ED3\u5E93\u6216\u63A5\u53E3\u4E0D\u5B58\u5728\u3002",
+  "err.git-missing": "\u672A\u627E\u5230 git \u547D\u4EE4\u3002",
+  "err.no-remote-config": "\u8FDC\u7A0B\u6CA1\u6709\u8BE5\u63D2\u4EF6\u7684\u914D\u7F6E\u3002",
+  "err.unsyncable": "\u914D\u7F6E\u5305\u542B\u4E0D\u53EF\u5E8F\u5217\u5316\u7684\u503C\uFF08\u5982 !!js\uFF09\uFF0C\u65E0\u6CD5\u540C\u6B65\u3002",
+  "err.not-upgradable": "\u65E0\u6CD5\u5347\u7EA7\uFF1A\u8FDC\u7A0B\u7248\u672C\u4E0D\u662F\u66F4\u65B0\u7684 SemVer \u7248\u672C\u3002",
+  "err.manual-update-required": "\u8BE5 Git \u63D2\u4EF6\u9700\u8981\u5728\u63D2\u4EF6\u7BA1\u7406\u5668\u4E2D\u624B\u52A8\u66F4\u65B0\u3002",
+  "err.expect": "\u64CD\u4F5C\u672A\u6210\u529F\uFF0C\u8BF7\u67E5\u770B\u8BE6\u60C5\u3002",
+  "err.unsafe-path": "\u8DEF\u5F84\u4E0D\u5B89\u5168\uFF0C\u5DF2\u62D2\u7EDD\u5199\u5165\u3002",
+  "err.merge-not-allowed": "\u8BE5\u6587\u4EF6\u4E0D\u652F\u6301\u5408\u5E76\u7F16\u8F91\u3002",
+  "err.invalid-merge": "\u5408\u5E76\u5185\u5BB9\u65E0\u6548\u3002",
+  "err.forbidden-origin": "\u8DE8\u7AD9\u8BF7\u6C42\u88AB\u62D2\u7EDD\u3002",
+  "err.invalid-json": "\u8BF7\u6C42\u683C\u5F0F\u9519\u8BEF\u3002",
+  "err.body-too-large": "\u8BF7\u6C42\u4F53\u8FC7\u5927\u3002",
+  "err.settings-unavailable": "\u65E0\u6CD5\u4FDD\u5B58\u8BBE\u7F6E\uFF08\u914D\u7F6E\u7F16\u8F91\u5668\u4E0D\u53EF\u7528\uFF09\u3002",
+  "err.install-failed": "\u5B89\u88C5\u5931\u8D25\u3002",
+  "err.upgrade-failed": "\u5347\u7EA7\u5931\u8D25\u3002",
+  "err.remove-failed": "\u5378\u8F7D\u5931\u8D25\u3002",
+  "err.enable-failed": "\u542F\u7528/\u505C\u7528\u5931\u8D25\u3002",
+  "err.corrupt-remote": "\u8FDC\u7A0B\u5FEB\u7167\u6570\u636E\u635F\u574F\uFF0C\u8BF7\u91CD\u65B0\u62C9\u53D6\u3002",
+  "err.missing-remote-file": "\u8FDC\u7A0B\u6587\u4EF6\u5185\u5BB9\u7F3A\u5931\uFF0C\u8BF7\u91CD\u65B0\u62C9\u53D6\u3002",
+  "err.no-version-conflict": "\u672C\u673A\u4E0E\u8FDC\u7A0B\u7248\u672C\u4E00\u81F4\uFF0C\u65E0\u9700\u5904\u7406\u7248\u672C\u51B2\u7A81\u3002",
+  "err.not-installed": "\u672C\u673A\u672A\u5B89\u88C5\u8BE5\u63D2\u4EF6\u3002",
+  "err.already-installed": "\u672C\u673A\u5DF2\u5B89\u88C5\u8BE5\u63D2\u4EF6\u3002",
+  "err.not-in-remote": "\u8FDC\u7A0B\u6CA1\u6709\u8BE5\u63D2\u4EF6\u8BB0\u5F55\u3002",
+  "err.not-removable": "\u8BE5\u63D2\u4EF6\u4E0D\u53EF\u5378\u8F7D\u3002",
+  "err.unknown-plugin": "\u627E\u4E0D\u5230\u63D2\u4EF6\u8BB0\u5F55\u3002",
+  "err.remote-not-loaded": "\u5C1A\u672A\u62C9\u53D6\u8FDC\u7A0B\u6570\u636E\uFF0C\u8BF7\u5148\u62C9\u53D6\u8FDC\u7A0B\u3002",
+  colPlugin: "\u63D2\u4EF6",
+  colVersionState: "\u7248\u672C\u4E0E\u72B6\u6001",
+  colConfig: "\u914D\u7F6E",
+  colData: "\u6570\u636E",
+  colActions: "\u64CD\u4F5C",
+  lineDiffTitle: "\u884C\u7EA7\u5DEE\u5F02",
+  fileTooLargeNote: "\u6587\u4EF6\u8F83\u5927\uFF0C\u672A\u663E\u793A\u5B8C\u6574\u6587\u672C\u5DEE\u5F02\uFF0C\u4EC5\u663E\u793A\u5143\u6570\u636E\u3002",
+  backupDirNote: "\u5907\u4EFD\u76EE\u5F55\uFF1A{path}",
+  secretSyncDisabledNote: "\u5F53\u524D\u672A\u542F\u7528\u201C\u52A0\u5BC6\u540C\u6B65\u5BC6\u94A5\u201D\uFF0C\u65E0\u6CD5\u5E94\u7528\u8FDC\u7A0B\u52A0\u5BC6\u7684\u5BC6\u94A5\u6587\u4EF6\uFF1B\u8BF7\u5148\u5728\u8BBE\u7F6E\u4E2D\u542F\u7528\u3002",
+  noPlugins: "\u6CA1\u6709\u53EF\u663E\u793A\u7684\u63D2\u4EF6\u3002",
+  encryptedLabel: "\u5DF2\u52A0\u5BC6",
+  binaryLabel: "\u4E8C\u8FDB\u5236",
+  textLabel: "\u6587\u672C",
+  "err.cache-dir-invalid": "\u7F13\u5B58\u76EE\u5F55\u4E0D\u53EF\u7528\uFF08\u76EE\u5F55\u5DF2\u5B58\u5728\u4E14\u975E\u7A7A\uFF0C\u6216\u4E0D\u662F Git \u4ED3\u5E93\uFF09\u3002",
+  "err.git-error": "Git \u547D\u4EE4\u5931\u8D25\uFF0C\u8BF7\u67E5\u770B\u8BE6\u60C5\u3002",
+  "err.internal-error": "\u5185\u90E8\u9519\u8BEF\u3002",
+  "err.invalid-body": "\u8BF7\u6C42\u4F53\u8BFB\u53D6\u5931\u8D25\u3002",
+  "err.invalid-context": "\u7F3A\u5C11 DSH profile \u4E0A\u4E0B\u6587\u3002",
+  "err.invalid-decision": "\u672A\u77E5\u7684\u5904\u7406\u65B9\u5F0F\u3002",
+  "err.invalid-git-url": "Git \u5730\u5740\u65E0\u6548\uFF1A\u53EA\u63A5\u53D7 git@host:path \u6216 ssh:// \u5F62\u5F0F\u3002",
+  "err.invalid-request": "\u8BF7\u6C42\u53C2\u6570\u65E0\u6548\u3002",
+  "err.invalid-spec": "\u63D2\u4EF6\u5B89\u88C5\u6765\u6E90 spec \u65E0\u6548\u3002",
+  "err.method-not-allowed": "\u4EC5\u652F\u6301 POST \u8BF7\u6C42\u3002",
+  "err.remote-file-missing": "\u8FDC\u7A0B\u6587\u4EF6\u5185\u5BB9\u7F3A\u5931\uFF0C\u8BF7\u91CD\u65B0\u62C9\u53D6\u8FDC\u7A0B\u3002",
+  "err.secret-sync-disabled": "\u672A\u542F\u7528\u201C\u52A0\u5BC6\u540C\u6B65\u5BC6\u94A5\u201D\uFF0C\u65E0\u6CD5\u5E94\u7528\u8FDC\u7A0B\u52A0\u5BC6\u7684\u5BC6\u94A5\u5185\u5BB9\u3002",
+  "err.service-unavailable": "\u540C\u6B65\u670D\u52A1\u5C1A\u672A\u5C31\u7EEA\uFF0C\u8BF7\u7A0D\u5019\u91CD\u8BD5\u3002",
+  "err.unknown-action": "\u672A\u77E5\u64CD\u4F5C\u3002",
+  "err.apply-config-failed": "\u90E8\u5206\u914D\u7F6E\u884C\u672A\u80FD\u5E94\u7528\uFF0C\u57FA\u7EBF\u672A\u66F4\u65B0\u3002"
+};
+var en = {
+  entryLabel: "Config Sync",
+  tabLabel: "Config Sync",
+  title: "Config Sync",
+  subtitle: "Manually sync third-party plugins, plugin config overrides and private data directories across machines through an SSH Git repository",
+  refresh: "Pull remote",
+  refreshing: "Pulling\u2026",
+  settings: "Settings",
+  uploadButton: "Upload local\u2026",
+  notLoaded: "Remote data has not been pulled yet",
+  notLoadedHint: "Click \u201CPull remote\u201D to fetch the remote snapshot; then you can compare, install, apply or upload.",
+  refreshDone: "Remote data pulled",
+  device: "Device",
+  branch: "Branch",
+  subdir: "Subdir",
+  head: "Head",
+  lastRefresh: "Last pull",
+  never: "Never",
+  remoteNotLoaded: "Remote not loaded",
+  sumConflicts: "Conflicts",
+  sumConfigConflicts: "Config conflicts",
+  sumDataConflicts: "Data conflicts",
+  sumVersionConflicts: "Version conflicts",
+  sumUpdatable: "Updatable",
+  sumRemoteOnly: "Remote only",
+  sumEnabledMismatch: "Enabled mismatch",
+  sumConfigUpdates: "Config updates",
+  sumDataUpdates: "Data updates",
+  sumLocalPathOnly: "Local-only path plugins",
+  loading: "Loading\u2026",
+  loadFailed: "Failed to load status",
+  retry: "Retry",
+  colSyncConfig: "Sync config",
+  colSyncData: "Sync data",
+  badgeLocalOnly: "Local-path plugin only",
+  badgeRemoteOnly: "Remote only (not installed)",
+  badgeLocalOnlyNoRemote: "Local only (not on remote)",
+  badgeInstalled: "Installed",
+  localVersion: "Local",
+  remoteVersion: "Remote",
+  versionUnknown: "unknown version",
+  enabled: "Enabled",
+  disabled: "Disabled",
+  alignEnable: "Enable (match remote)",
+  alignDisable: "Disable (match remote)",
+  install: "Install",
+  upgrade: "Upgrade",
+  remove: "Uninstall",
+  viewConfigDiff: "Config diff",
+  viewDataDiff: "Data diff",
+  resolveConflict: "Resolve conflict",
+  resolveVersion: "Resolve version conflict",
+  stateConfigNone: "No config",
+  stateConfigEqual: "Equal",
+  stateConfigRemoteChanged: "Remote changed",
+  stateConfigLocalChanged: "Local changed",
+  stateConfigConflict: "Conflict",
+  stateConfigVersionConflict: "Version mismatch",
+  stateConfigUnsyncable: "Unsyncable",
+  stateConfigMissingLocal: "Plugin missing locally",
+  stateDataNone: "No data",
+  stateDataEqual: "Equal",
+  stateDataRemoteChanged: "Remote changed",
+  stateDataLocalChanged: "Local changed",
+  stateDataDiverged: "Both sides changed",
+  stateDataConflict: "Conflict",
+  stateDataNeedsPassphrase: "Passphrase needed",
+  applySelected: "Apply selected",
+  applying: "Applying\u2026",
+  selectedSummary: "{config} plugin config(s), {data} plugin data set(s) selected",
+  conflictHint: "{count} conflict(s) must be resolved in the diff dialog first (click a conflict badge or \u201CResolve conflict\u201D).",
+  nothingToApply: "Nothing among the selected items can be applied automatically.",
+  applyDone: "Apply finished",
+  applyPartial: "Some items were processed; check the results and messages.",
+  modalConfig: "Config",
+  modalData: "Data",
+  close: "Close",
+  loadingDiff: "Loading diff\u2026",
+  diffFailed: "Failed to load diff",
+  configEmpty: "No config differences to show.",
+  dataEmpty: "No data files on either side.",
+  rowId: "Row",
+  moduleName: "Module",
+  fieldPath: "Field path",
+  baseValue: "Base value",
+  localValue: "Local value",
+  remoteValue: "Remote value",
+  missing: "(absent)",
+  secretHidden: "\u2022\u2022\u2022\u2022\u2022\u2022 (encrypted / hidden)",
+  unsyncableNotice: "Non-serializable config (e.g. !!js) is skipped: {rows}",
+  secretPathsNotice: "Secret field values are never shown in plaintext: {paths}",
+  remoteSecretsNote: "Remote contains encrypted config secrets; a passphrase is needed to use remote secret values, otherwise local secrets are kept.",
+  useRemoteAll: "Use all remote",
+  useLocalAll: "Keep all local",
+  applySelectedFields: "Merge & apply selected fields",
+  mergeConfig: "Merge config",
+  useRemoteNoUpgrade: "Use remote config (no upgrade)",
+  upgradeApply: "Upgrade & apply remote config",
+  keepLocal: "Keep local config",
+  versionBanner: "Local version {local} differs from remote version {remote}; you must choose how to handle it before syncing config.",
+  versionBannerNoLocal: "Local and remote plugin versions differ; choose how to handle it before syncing config.",
+  fieldLocal: "Local",
+  fieldRemote: "Remote",
+  mergeHint: "Each differing field uses the remote value by default; fields marked \u201CLocal\u201D take the local value.",
+  dataFileEqual: "Equal",
+  dataFileRemoteOnly: "Added remotely",
+  dataFileLocalOnly: "Added locally",
+  dataFileRemoteChanged: "Remote changed",
+  dataFileLocalChanged: "Local changed",
+  dataFileConflict: "Conflict",
+  dataFileLocked: "Encrypted (passphrase needed)",
+  dataFileSecretOmitted: "Local secret (not synced)",
+  fileConflictUnresolved: "Choose Local or Remote for every conflicting file (text files may also be merged).",
+  useLocalAllData: "Use all local",
+  useRemoteAllData: "Use all remote",
+  applySelectedFiles: "Apply selected files",
+  chooseLocal: "Local",
+  chooseRemote: "Remote",
+  mergeEdit: "Merge edit",
+  loadLocal: "Load local",
+  loadRemote: "Load remote",
+  mergedContent: "Merged text",
+  binaryNoMerge: "Binary files can only take one whole side (local or remote).",
+  secretFileNote: "Secret file content is hidden; choose one whole side. Choosing remote requires a passphrase.",
+  lockedNote: "Remote file is encrypted; a passphrase is required to compare and apply it.",
+  passphrase: "Passphrase",
+  passphrasePlaceholder: "Kept only in page memory, never saved",
+  passphraseHint: "The passphrase stays only in this component\u2019s memory and is sent with requests; it is never written to disk, logs or Git.",
+  reloadDiff: "Reload diff with passphrase",
+  dataSecretsOmitted: "{count} secret file(s) detected locally and excluded from public sync.",
+  dataApplyDone: "Data files applied",
+  settingsTitle: "Config Sync settings",
+  gitUrl: "Git repository URL (SSH only)",
+  gitUrlHint: "Only git@host:path or ssh://\u2026 is accepted; http/https, file and local paths are rejected.",
+  branchLabel: "Branch",
+  subdirLabel: "Subdirectory in repository",
+  sshKeyPath: "SSH private key path (optional)",
+  cacheDir: "Cache directory (optional)",
+  cacheDirHint: "Empty uses repo/ under this plugin\u2019s data directory. The cache is plugin-managed: refresh resets tracked files with checkout -f, upload writes only <subdir>/profiles/<profile>.",
+  syncSecrets: "Enable encrypted secret sync (experimental)",
+  syncSecretsHint: "Off by default. When off, detected secret files are not uploaded and secret config fields become hidden markers only. When on, you enter a passphrase and encryption uses AES-256-GCM + scrypt; there is no built-in key and the passphrase is never stored. Secret detection is not perfect\u2014review what you sync.",
+  settingsNote: "Saving reloads this plugin; if the UI briefly disconnects, wait a moment and retry.",
+  save: "Save",
+  saving: "Saving\u2026",
+  saved: "Settings saved",
+  cancel: "Cancel",
+  uploadTitle: "Upload local to remote",
+  uploadPreparing: "Pulling remote and computing changes\u2026",
+  uploadSemantics: "Upload replaces this profile\u2019s remote snapshot with the local plugin list; checked config/data aspects write local content, unchecked aspects keep existing remote content; plugins present remotely but not installed locally are removed from this profile\u2019s remote snapshot.",
+  uploadChanges: "Remote changes to be made",
+  pluginsAdded: "Plugins added",
+  pluginsRemoved: "Plugins removed",
+  pluginsChanged: "Plugins changed",
+  configsAdded: "Configs added",
+  configsRemoved: "Configs removed",
+  configsChanged: "Configs changed",
+  dataFilesAdded: "Data files added",
+  dataFilesRemoved: "Data files removed",
+  dataFilesChanged: "Data files changed",
+  uploadNoChanges: "No changes (no new commit)",
+  secretsPreservedNote: "Remote encrypted secrets will be preserved and not updated from this machine.",
+  uploadWarnings: "Notes",
+  uploadConfirm: "Upload & push",
+  uploadingNow: "Uploading and pushing\u2026",
+  uploaded: "Uploaded and pushed: {head}",
+  uploadedNoChanges: "Remote already matches; nothing to commit",
+  previewAgain: "Preview again",
+  previewFailed: "Preview failed",
+  passphraseNeededUpload: "Secret content needs a passphrase to encrypt and upload; you may upload without one, but local secrets are skipped and existing remote encrypted secrets are preserved.",
+  buildTitle: "Build scripts need approval",
+  buildWarning: "The following dependencies contain install/build scripts. The plugin manager requires your explicit approval before running them; this plugin never auto-approves.",
+  approveAndContinue: "Approve & continue",
+  reject: "Cancel",
+  confirmRemoveTitle: "Uninstall plugin",
+  confirmRemoveMessage: "Uninstall local plugin {name}? Uninstalling does not delete the local data directory (~/.dsh/<plugin data dir>) and does not change the remote snapshot.",
+  actionDone: "Done",
+  restartRequired: "Restart DSH to apply this change",
+  operationResult: "Last operation",
+  dismiss: "Dismiss",
+  details: "Details",
+  warnings: "Warnings",
+  errorGeneric: "Request failed",
+  copy: "Copy",
+  error: "Error",
+  ok: "OK",
+  passphraseRequired: "Passphrase required",
+  "err.busy": "Another sync operation is running; try again shortly.",
+  "err.invalid-settings": "Invalid settings; check Git URL, branch, subdir and paths.",
+  "err.remote-changed": "Remote branch changed; refresh and preview again.",
+  "err.conflict": "Conflict exists; choose an explicit resolution.",
+  "err.version-conflict": "Plugin versions differ; resolve the version conflict first.",
+  "err.passphrase-required": "A passphrase is required.",
+  "err.bad-passphrase": "Wrong passphrase or corrupted encrypted data.",
+  "err.conflict-unresolved": "Some conflicting files have no choice yet.",
+  "err.apply-partial": "Some config entries failed; baseline was not updated.",
+  "err.plugin-not-installed": "Plugin is not installed locally.",
+  "err.config-editor-unavailable": "Config editor is unavailable.",
+  "err.plugin-manager-unavailable": "Plugin manager is unavailable.",
+  "err.auth-failed": "SSH authentication failed; check your key and repository access.",
+  "err.network": "Network connection failed; check network and SSH settings.",
+  "err.timeout": "Git operation timed out.",
+  "err.not-found": "Remote repository or endpoint not found.",
+  "err.git-missing": "git executable not found.",
+  "err.no-remote-config": "Remote has no config for this plugin.",
+  "err.unsyncable": "Config contains non-serializable values (e.g. !!js) and cannot be synced.",
+  "err.not-upgradable": "Cannot upgrade: remote version is not a newer SemVer.",
+  "err.manual-update-required": "This Git plugin must be updated manually in the plugin manager.",
+  "err.expect": "Operation did not succeed; see details.",
+  "err.unsafe-path": "Unsafe path rejected.",
+  "err.merge-not-allowed": "This file cannot be merged.",
+  "err.invalid-merge": "Merged content is invalid.",
+  "err.forbidden-origin": "Cross-site request rejected.",
+  "err.invalid-json": "Malformed request.",
+  "err.body-too-large": "Request body too large.",
+  "err.settings-unavailable": "Cannot save settings (config editor unavailable).",
+  "err.install-failed": "Install failed.",
+  "err.upgrade-failed": "Upgrade failed.",
+  "err.remove-failed": "Uninstall failed.",
+  "err.enable-failed": "Enable/disable failed.",
+  "err.corrupt-remote": "Remote snapshot is corrupted; pull again.",
+  "err.missing-remote-file": "Remote file content is missing; pull again.",
+  "err.no-version-conflict": "Local and remote versions match; no version conflict.",
+  "err.not-installed": "Plugin is not installed locally.",
+  "err.already-installed": "Plugin is already installed locally.",
+  "err.not-in-remote": "Plugin is not in the remote snapshot.",
+  "err.not-removable": "Plugin cannot be uninstalled.",
+  "err.unknown-plugin": "Plugin record not found.",
+  "err.remote-not-loaded": "Remote data has not been pulled yet; pull remote first.",
+  colPlugin: "Plugin",
+  colVersionState: "Version & state",
+  colConfig: "Config",
+  colData: "Data",
+  colActions: "Actions",
+  lineDiffTitle: "Line diff",
+  fileTooLargeNote: "File is large; the full text diff is omitted and only metadata is shown.",
+  backupDirNote: "Backup directory: {path}",
+  secretSyncDisabledNote: "Encrypted secret sync is disabled; remote encrypted secret files cannot be applied until it is enabled in Settings.",
+  noPlugins: "No plugins to show.",
+  encryptedLabel: "encrypted",
+  binaryLabel: "binary",
+  textLabel: "text",
+  "err.cache-dir-invalid": "Cache directory is unusable (non-empty non-repository directory or invalid).",
+  "err.git-error": "Git command failed; see details.",
+  "err.internal-error": "Internal error.",
+  "err.invalid-body": "Failed to read the request body.",
+  "err.invalid-context": "Missing DSH profile context.",
+  "err.invalid-decision": "Unknown decision.",
+  "err.invalid-git-url": "Invalid Git URL: only git@host:path or ssh:// forms are accepted.",
+  "err.invalid-request": "Invalid request parameters.",
+  "err.invalid-spec": "Invalid plugin install spec.",
+  "err.method-not-allowed": "Only POST requests are supported.",
+  "err.remote-file-missing": "Remote file content is missing; pull remote again.",
+  "err.secret-sync-disabled": "Encrypted secret sync is disabled; remote encrypted secret content cannot be applied.",
+  "err.service-unavailable": "Sync service is not ready yet; try again shortly.",
+  "err.unknown-action": "Unknown action.",
+  "err.apply-config-failed": "Some config entries failed; baseline was not updated."
+};
+var DICTS = { zh, en };
+function resolveLang(active) {
+  const s = String(active || "").toLowerCase();
+  if (s.startsWith("en")) return "en";
+  if (s.startsWith("zh")) return "zh";
+  return "zh";
+}
+function translate(lang, key, params) {
+  const dict = DICTS[lang] || DICTS.zh;
+  let text = dict[key];
+  if (text === void 0) text = DICTS.zh[key] ?? DICTS.en[key] ?? key;
+  if (params && typeof text === "string") {
+    for (const [k, v] of Object.entries(params)) {
+      text = text.split(`{${k}}`).join(String(v));
+    }
+  }
+  return text;
+}
+
+// src/client/helpers.js
+function isMissing(v) {
+  return !!(v && typeof v === "object" && v.missing === true && Object.keys(v).length === 1);
+}
+function isSecretMarker(v) {
+  return !!(v && typeof v === "object" && v.$dshSyncSecret === true);
+}
+function containsSecretMarker(v, depth = 0) {
+  if (depth > 12 || v === null || typeof v !== "object") return false;
+  if (isSecretMarker(v)) return true;
+  if (Array.isArray(v)) return v.some((x) => containsSecretMarker(x, depth + 1));
+  for (const key of Object.keys(v)) {
+    if (containsSecretMarker(v[key], depth + 1)) return true;
+  }
+  return false;
+}
+function formatValue(v, t) {
+  if (isMissing(v)) return t("missing");
+  if (containsSecretMarker(v)) return t("secretHidden");
+  if (v === null) return "null";
+  if (typeof v === "string") return v;
+  if (typeof v === "number" || typeof v === "boolean") return String(v);
+  try {
+    const text = JSON.stringify(v, null, 2);
+    if (typeof text === "string") return text.length > 4e3 ? `${text.slice(0, 4e3)}\u2026` : text;
+  } catch {
+  }
+  return String(v);
+}
+function shortHead(h) {
+  if (typeof h !== "string" || h === "") return "\u2014";
+  return h.length > 7 ? h.slice(0, 7) : h;
+}
+function formatTime(iso) {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return String(iso);
+  try {
+    return d.toLocaleString();
+  } catch {
+    return d.toISOString();
+  }
+}
+function errorText(t, err) {
+  const tr = typeof t === "function" ? t : (key) => key;
+  if (!err) return tr("errorGeneric");
+  const code = typeof err.code === "string" ? err.code : "";
+  if (code) {
+    const key = `err.${code}`;
+    const known = Object.prototype.hasOwnProperty.call(DICTS.zh, key) || Object.prototype.hasOwnProperty.call(DICTS.en, key);
+    if (known) {
+      const text = tr(key);
+      if (typeof text === "string" && text !== key && text !== "") return text;
+    }
+  }
+  const message = typeof err.message === "string" && err.message !== "" ? err.message : "";
+  if (message) return message;
+  return tr("errorGeneric");
+}
+function utf8ToBase64(text) {
+  const str = String(text ?? "");
+  if (typeof TextEncoder !== "undefined" && typeof btoa === "function") {
+    const bytes = new TextEncoder().encode(str);
+    let binary = "";
+    const chunk = 32768;
+    for (let i = 0; i < bytes.length; i += chunk) {
+      binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return btoa(binary);
+  }
+  return Buffer.from(str, "utf8").toString("base64");
+}
+function toneForConfigState(state) {
+  switch (state) {
+    case "equal":
+      return "ok";
+    case "remote-changed":
+      return "info";
+    case "local-changed":
+      return "warn";
+    case "conflict":
+    case "version-conflict":
+      return "danger";
+    case "unsyncable":
+    case "missing-local-plugin":
+      return "muted";
+    default:
+      return "muted";
+  }
+}
+function toneForDataState(state) {
+  switch (state) {
+    case "equal":
+      return "ok";
+    case "remote-changed":
+      return "info";
+    case "local-changed":
+    case "diverged":
+      return "warn";
+    case "conflict":
+      return "danger";
+    case "needs-passphrase":
+      return "warn";
+    default:
+      return "muted";
+  }
+}
+
+// src/client/t-context.js
+var import_react = require("react");
+var TCtx = (0, import_react.createContext)(null);
+function useT() {
+  const t = (0, import_react.useContext)(TCtx);
+  return typeof t === "function" ? t : (key) => key;
+}
+
+// src/client/components/PluginRow.jsx
+var import_jsx_runtime = require("react/jsx-runtime");
+var CONFIG_LABEL = {
+  none: "stateConfigNone",
+  equal: "stateConfigEqual",
+  "remote-changed": "stateConfigRemoteChanged",
+  "local-changed": "stateConfigLocalChanged",
+  conflict: "stateConfigConflict",
+  "version-conflict": "stateConfigVersionConflict",
+  unsyncable: "stateConfigUnsyncable",
+  "missing-local-plugin": "stateConfigMissingLocal"
+};
+var DATA_LABEL = {
+  none: "stateDataNone",
+  equal: "stateDataEqual",
+  "remote-changed": "stateDataRemoteChanged",
+  "local-changed": "stateDataLocalChanged",
+  diverged: "stateDataDiverged",
+  conflict: "stateDataConflict",
+  "needs-passphrase": "stateDataNeedsPassphrase"
+};
+function versionText(v, t) {
+  return typeof v === "string" && v !== "" ? v : t("versionUnknown");
+}
+function PluginRow({ row, sel, onToggle, busy, onAction, onOpenDiff, onRemoveRequest, remoteLoaded = true }) {
+  const t = useT();
+  const isLocalPath = !!row.localPathOnly;
+  const local = row.local || null;
+  const remote = row.remote || null;
+  const cfg = row.config || { state: "none" };
+  const data = row.data || { state: "none" };
+  const cfgKey = CONFIG_LABEL[cfg.state] || "stateConfigNone";
+  const dataKey = DATA_LABEL[data.state] || "stateDataNone";
+  const both = !!local && !!remote && !isLocalPath;
+  const checkboxEnabled = remoteLoaded && !isLocalPath && (!!local || !!remote);
+  const canOpenCfg = !isLocalPath && !!remote && cfg.state !== "none";
+  const canOpenData = !isLocalPath && !!remote && data.state !== "none";
+  const checkedConfig = !!(sel && sel.config);
+  const checkedData = !!(sel && sel.data);
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", { className: isLocalPath ? "is-local-path" : void 0, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { "data-label": t("colPlugin"), children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "dsh-sync-cell", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "dsh-sync-plugin-name", children: row.name }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "dsh-sync-meta-line", children: [
+        isLocalPath ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "dsh-sync-badge is-neutral", children: t("badgeLocalOnly") }) : null,
+        !isLocalPath && !local && remote ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "dsh-sync-badge is-info", children: t("badgeRemoteOnly") }) : null,
+        !isLocalPath && local && !remote ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "dsh-sync-badge is-neutral", children: t("badgeLocalOnlyNoRemote") }) : null,
+        both ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "dsh-sync-badge is-ok", children: t("badgeInstalled") }) : null
+      ] }),
+      local && local.spec ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "dsh-sync-sub dsh-sync-mono", style: { marginTop: 2, wordBreak: "break-all" }, children: local.spec }) : null
+    ] }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { "data-label": t("colVersionState"), children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "dsh-sync-cell", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "dsh-sync-meta-line", style: { marginTop: 0 }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { className: "dsh-sync-version", children: [
+          t("localVersion"),
+          " ",
+          versionText(local && local.version, t)
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "dsh-sync-arrow", children: "\u2192" }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { className: "dsh-sync-version", children: [
+          t("remoteVersion"),
+          " ",
+          versionText(remote && remote.version, t)
+        ] }),
+        row.versionCompare === "remote-newer" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "dsh-sync-badge is-info", children: t("upgrade") }) : null,
+        row.versionCompare === "local-newer" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "dsh-sync-badge is-warn", children: "local > remote" }) : null,
+        row.versionCompare === "incomparable" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "dsh-sync-badge is-muted", children: "\u2260 semver" }) : null
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "dsh-sync-meta-line", children: [
+        local ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+          t("localVersion"),
+          " ",
+          local.enabled ? t("enabled") : t("disabled")
+        ] }) : null,
+        remote ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+          t("remoteVersion"),
+          " ",
+          remote.enabled ? t("enabled") : t("disabled")
+        ] }) : null,
+        row.enabledMismatch ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "dsh-sync-badge is-warn", children: t("sumEnabledMismatch") }) : null
+      ] })
+    ] }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { "data-label": t("colConfig"), children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "dsh-sync-cell", children: [
+      canOpenCfg ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+        "button",
+        {
+          type: "button",
+          className: `dsh-sync-badge is-${toneForConfigState(cfg.state)}`,
+          onClick: () => onOpenDiff(row.name, "config"),
+          disabled: busy,
+          title: t("viewConfigDiff"),
+          children: t(cfgKey)
+        }
+      ) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: `dsh-sync-badge is-${isLocalPath ? "muted" : toneForConfigState(cfg.state)}`, children: t(cfgKey) }),
+      cfg.unsyncable ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "dsh-sync-sub", style: { marginTop: 4 }, children: t("stateConfigUnsyncable") }) : null
+    ] }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { "data-label": t("colData"), children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "dsh-sync-cell", children: [
+      canOpenData ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+        "button",
+        {
+          type: "button",
+          className: `dsh-sync-badge is-${toneForDataState(data.state)}`,
+          onClick: () => onOpenDiff(row.name, "data"),
+          disabled: busy,
+          title: t("viewDataDiff"),
+          children: t(dataKey)
+        }
+      ) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: `dsh-sync-badge is-${isLocalPath ? "muted" : toneForDataState(data.state)}`, children: t(dataKey) }),
+      data.secretsOmitted > 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "dsh-sync-sub", style: { marginTop: 4 }, children: t("dataSecretsOmitted", { count: data.secretsOmitted }) }) : null
+    ] }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { "data-label": t("colActions"), children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "dsh-sync-cell dsh-sync-row-actions", children: [
+      row.actions && row.actions.install ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", className: "dsh-sync-btn is-primary is-small", onClick: () => onAction("install", row.name), disabled: busy, children: t("install") }) : null,
+      row.actions && row.actions.upgrade ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", className: "dsh-sync-btn is-primary is-small", onClick: () => onAction("upgrade", row.name), disabled: busy, children: t("upgrade") }) : null,
+      row.actions && row.actions.setEnabled ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", className: "dsh-sync-btn is-small", onClick: () => onAction("set-enabled", row.name), disabled: busy, children: remote && remote.enabled ? t("alignEnable") : t("alignDisable") }) : null,
+      row.actions && row.actions.remove ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", className: "dsh-sync-btn is-danger is-small", onClick: () => onRemoveRequest(row.name), disabled: busy, children: t("remove") }) : null,
+      cfg.conflict || data.conflict ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+        "button",
+        {
+          type: "button",
+          className: "dsh-sync-btn is-danger is-small",
+          onClick: () => onOpenDiff(row.name, cfg.conflict ? "config" : "data"),
+          disabled: busy,
+          children: cfg.state === "version-conflict" && cfg.conflict ? t("resolveVersion") : t("resolveConflict")
+        }
+      ) : null,
+      canOpenCfg && !cfg.conflict ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", className: "dsh-sync-btn is-ghost is-small", onClick: () => onOpenDiff(row.name, "config"), disabled: busy, children: t("viewConfigDiff") }) : null,
+      canOpenData && !data.conflict ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", className: `dsh-sync-btn is-small${data.state === "needs-passphrase" ? "" : " is-ghost"}`, onClick: () => onOpenDiff(row.name, "data"), disabled: busy, children: t("viewDataDiff") }) : null
+    ] }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { "data-label": t("colSyncConfig"), children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", { className: `dsh-sync-check${checkboxEnabled ? "" : " is-disabled"}`, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+        "input",
+        {
+          type: "checkbox",
+          checked: checkboxEnabled && checkedConfig,
+          disabled: !checkboxEnabled || busy,
+          onChange: (e) => onToggle(row.name, "config", e.target.checked),
+          "aria-label": `${t("colSyncConfig")} ${row.name}`
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t("colSyncConfig") })
+    ] }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { "data-label": t("colSyncData"), children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", { className: `dsh-sync-check${checkboxEnabled ? "" : " is-disabled"}`, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+        "input",
+        {
+          type: "checkbox",
+          checked: checkboxEnabled && checkedData,
+          disabled: !checkboxEnabled || busy,
+          onChange: (e) => onToggle(row.name, "data", e.target.checked),
+          "aria-label": `${t("colSyncData")} ${row.name}`
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t("colSyncData") })
+    ] }) })
+  ] });
+}
+
+// src/client/components/DiffModal.jsx
+var import_react4 = require("react");
+
+// src/client/components/Modal.jsx
+var import_react2 = require("react");
+var import_jsx_runtime2 = require("react/jsx-runtime");
+function Modal({ title, subtitle, onClose, wide = false, children, footer, busy = false }) {
+  const t = useT();
+  const closeRef = (0, import_react2.useRef)(null);
+  (0, import_react2.useEffect)(() => {
+    const prev = typeof document !== "undefined" ? document.activeElement : null;
+    try {
+      closeRef.current?.focus?.();
+    } catch {
+    }
+    const onKey = (e) => {
+      if (e.key === "Escape" && !busy) {
+        e.stopPropagation();
+        try {
+          onClose?.();
+        } catch {
+        }
+      }
+    };
+    try {
+      document.addEventListener("keydown", onKey, true);
+    } catch {
+    }
+    return () => {
+      try {
+        document.removeEventListener("keydown", onKey, true);
+      } catch {
+      }
+      try {
+        if (prev && typeof prev.focus === "function") prev.focus();
+      } catch {
+      }
+    };
+  }, [busy, onClose]);
+  return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+    "div",
+    {
+      className: "dsh-sync-modal-backdrop",
+      onMouseDown: (e) => {
+        if (e.target === e.currentTarget && !busy) onClose?.();
+      },
+      children: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
+        "div",
+        {
+          className: `dsh-sync-modal${wide ? " is-wide" : ""}`,
+          role: "dialog",
+          "aria-modal": "true",
+          "aria-label": typeof title === "string" ? title : void 0,
+          children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "dsh-sync-modal-head", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { style: { minWidth: 0 }, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h3", { className: "dsh-sync-modal-title", children: title }),
+                subtitle ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { className: "dsh-sync-modal-sub", children: subtitle }) : null
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("button", { ref: closeRef, type: "button", className: "dsh-sync-btn is-ghost is-icon", "aria-label": t("close"), title: t("close"), onClick: onClose, disabled: busy, children: "\u2715" })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "dsh-sync-modal-body", children }),
+            footer ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "dsh-sync-modal-foot", children: footer }) : null
+          ]
+        }
+      )
+    }
+  );
+}
+
+// src/client/components/DataDiff.jsx
+var import_react3 = require("react");
+var import_jsx_runtime3 = require("react/jsx-runtime");
+var STATUS_LABEL = {
+  equal: "dataFileEqual",
+  "remote-only": "dataFileRemoteOnly",
+  "local-only": "dataFileLocalOnly",
+  "remote-changed": "dataFileRemoteChanged",
+  "local-changed": "dataFileLocalChanged",
+  conflict: "dataFileConflict",
+  "remote-encrypted-locked": "dataFileLocked",
+  "local-secret-omitted": "dataFileSecretOmitted"
+};
+var STATUS_TONE = {
+  equal: "ok",
+  "remote-only": "info",
+  "remote-changed": "info",
+  "local-only": "warn",
+  "local-changed": "warn",
+  "local-secret-omitted": "warn",
+  conflict: "danger",
+  "remote-encrypted-locked": "warn"
+};
+function defaultChoice(file) {
+  if (file.status === "conflict" || file.status === "remote-encrypted-locked") return "";
+  if (file.status === "remote-only" || file.status === "remote-changed") return "remote";
+  return "local";
+}
+function fmtSize(n) {
+  const num = Number(n) || 0;
+  if (num >= 1024 * 1024) return `${(num / (1024 * 1024)).toFixed(1)} MiB`;
+  if (num >= 1024) return `${(num / 1024).toFixed(1)} KiB`;
+  return `${num} B`;
+}
+function DataDiff({ data, passphrase, syncSecrets, busy, onSubmit }) {
+  const t = useT();
+  const files = (0, import_react3.useMemo)(() => Array.isArray(data?.files) ? data.files : [], [data]);
+  const signature = (0, import_react3.useMemo)(
+    () => JSON.stringify(files.map((f) => [f.path, f.status, !!f.locked, !!f.canMerge, f.remoteMeta?.sha256 ?? null])),
+    [files]
+  );
+  const buildInitial = () => {
+    const map = {};
+    for (const f of files) map[f.path] = defaultChoice(f);
+    return map;
+  };
+  const [choices, setChoices] = (0, import_react3.useState)(buildInitial);
+  const [texts, setTexts] = (0, import_react3.useState)({});
+  (0, import_react3.useEffect)(() => {
+    setChoices(buildInitial());
+    setTexts({});
+  }, [signature]);
+  const choose = (file, choice) => {
+    setChoices((prev) => ({ ...prev, [file.path]: choice }));
+    if (choice === "merged") {
+      setTexts((prev) => Object.prototype.hasOwnProperty.call(prev, file.path) ? prev : { ...prev, [file.path]: file.textRemote ?? file.textLocal ?? "" });
+    }
+  };
+  const loadText = (path, text) => setTexts((prev) => ({ ...prev, [path]: text ?? "" }));
+  const anyLocked = files.some((f) => f.locked);
+  const missingChoice = files.filter((f) => !choices[f.path]);
+  const lockedNeedPass = files.filter((f) => f.locked && choices[f.path] === "remote" && syncSecrets && !passphrase);
+  const lockedBlocked = files.filter((f) => f.locked && choices[f.path] === "remote" && !syncSecrets);
+  const unresolved = missingChoice.length + lockedNeedPass.length + lockedBlocked.length;
+  const setAll = (choice) => {
+    const next = {};
+    for (const f of files) {
+      if (choice === "remote" && f.locked && !syncSecrets) next[f.path] = "";
+      else next[f.path] = choice;
+    }
+    setChoices(next);
+  };
+  const apply2 = () => {
+    if (busy || files.length === 0 || unresolved > 0) return;
+    const payload = {};
+    for (const f of files) {
+      const choice = choices[f.path];
+      if (!choice) continue;
+      if (choice === "merged") {
+        payload[f.path] = { choice: "merged", contentBase64: utf8ToBase64(texts[f.path] ?? "") };
+      } else {
+        payload[f.path] = { choice };
+      }
+    }
+    const conflictish = data?.state === "conflict" || files.some((f) => f.status === "conflict" || f.status === "remote-encrypted-locked");
+    onSubmit(conflictish ? "resolve-data" : "apply-data", payload);
+  };
+  if (files.length === 0) {
+    return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dsh-sync-notice", children: t("dataEmpty") });
+  }
+  return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { style: { display: "flex", flexDirection: "column", gap: 10 }, children: [
+    anyLocked ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dsh-sync-notice is-warn", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { children: t("lockedNote") }),
+      !syncSecrets ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { style: { marginTop: 4 }, children: t("secretSyncDisabledNote") }) : null
+    ] }) }) : null,
+    data?.secretsOmitted > 0 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dsh-sync-notice", children: t("dataSecretsOmitted", { count: data.secretsOmitted }) }) : null,
+    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { style: { display: "flex", flexDirection: "column", gap: 8 }, children: files.map((f) => {
+      const choice = choices[f.path] || "";
+      const lm = f.localMeta;
+      const rm = f.remoteMeta;
+      const canMerge = !!f.canMerge && f.status !== "equal" && !f.secret && !f.binary;
+      return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dsh-sync-file", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dsh-sync-file-head", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "dsh-sync-file-path", children: f.path }),
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: `dsh-sync-badge is-${STATUS_TONE[f.status] || "muted"}`, children: t(STATUS_LABEL[f.status] || f.status) }),
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "dsh-sync-sub", children: [
+            lm ? `${t("localVersion")} ${fmtSize(lm.size)}${lm.secret ? ` \xB7 ${t("secretHidden")}` : ""}` : t("missing"),
+            " \xB7 ",
+            rm ? `${t("remoteVersion")} ${fmtSize(rm.size)}${rm.encrypted ? ` \xB7 ${t("encryptedLabel")}` : ""}${rm.locked ? " \u{1F512}" : ""}` : t("missing")
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dsh-sync-file-body", children: [
+          f.secret ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "dsh-sync-hint", children: t("secretFileNote") }) : null,
+          !f.secret && f.binary && f.status !== "equal" ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "dsh-sync-hint", children: t("binaryNoMerge") }) : null,
+          f.large ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "dsh-sync-hint", children: t("fileTooLargeNote") }) : null,
+          /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dsh-sync-choice-row", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dsh-sync-seg", role: "group", "aria-label": `${f.path} choice`, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+                "button",
+                {
+                  type: "button",
+                  className: choice === "local" ? "is-active" : "",
+                  "aria-pressed": choice === "local",
+                  onClick: () => choose(f, "local"),
+                  disabled: busy,
+                  children: t("chooseLocal")
+                }
+              ),
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+                "button",
+                {
+                  type: "button",
+                  className: choice === "remote" ? "is-active" : "",
+                  "aria-pressed": choice === "remote",
+                  onClick: () => choose(f, "remote"),
+                  disabled: busy || f.locked && !syncSecrets,
+                  title: f.locked && !syncSecrets ? t("secretSyncDisabledNote") : void 0,
+                  children: t("chooseRemote")
+                }
+              )
+            ] }),
+            canMerge ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+              "button",
+              {
+                type: "button",
+                className: `dsh-sync-btn is-small${choice === "merged" ? " is-primary" : ""}`,
+                onClick: () => choose(f, "merged"),
+                disabled: busy,
+                "aria-pressed": choice === "merged",
+                children: t("mergeEdit")
+              }
+            ) : null,
+            !choice ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "dsh-sync-hint", style: { color: "var(--dsh-sync-warn)" }, children: t("fileConflictUnresolved") }) : null
+          ] }),
+          choice === "merged" && canMerge ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dsh-sync-merge-editor", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dsh-sync-choice-row", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", className: "dsh-sync-btn is-small", onClick: () => loadText(f.path, f.textLocal ?? ""), disabled: busy, children: t("loadLocal") }),
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", className: "dsh-sync-btn is-small", onClick: () => loadText(f.path, f.textRemote ?? ""), disabled: busy, children: t("loadRemote") }),
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "dsh-sync-hint", children: t("mergedContent") })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+              "textarea",
+              {
+                className: "dsh-sync-textarea",
+                "aria-label": `${t("mergedContent")}: ${f.path}`,
+                value: texts[f.path] ?? "",
+                onChange: (e) => loadText(f.path, e.target.value),
+                spellCheck: false,
+                rows: 10,
+                disabled: busy
+              }
+            )
+          ] }) : null,
+          !f.secret && Array.isArray(f.lineDiff) && f.lineDiff.length > 0 && f.status !== "equal" ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("details", { className: "dsh-sync-diff-toggle", open: f.status === "conflict" || f.status === "remote-changed" || f.status === "remote-only", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("summary", { children: t("lineDiffTitle") }),
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dsh-sync-line-diff", style: { marginTop: 6 }, role: "group", "aria-label": `${t("lineDiffTitle")}: ${f.path}`, children: f.lineDiff.map((ln, i) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: `dsh-sync-line${ln.t === "+" ? " is-add" : ln.t === "-" ? " is-del" : ""}`, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "ln", children: ln.a ?? "" }),
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "ln", children: ln.b ?? "" }),
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "sign", children: ln.t === " " ? " " : ln.t }),
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: ln.text })
+            ] }, i)) })
+          ] }) : null
+        ] })
+      ] }, f.path);
+    }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "dsh-sync-bottom-actions", style: { justifyContent: "flex-end", paddingTop: 4 }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", className: "dsh-sync-btn", onClick: () => setAll("local"), disabled: busy, children: t("useLocalAllData") }),
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", className: "dsh-sync-btn", onClick: () => setAll("remote"), disabled: busy, children: t("useRemoteAllData") }),
+      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { type: "button", className: "dsh-sync-btn is-primary", onClick: apply2, disabled: busy || unresolved > 0, children: t("applySelectedFiles") })
+    ] }),
+    unresolved > 0 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("p", { className: "dsh-sync-hint", style: { color: "var(--dsh-sync-warn)", textAlign: "right" }, children: missingChoice.length > 0 ? t("fileConflictUnresolved") : t("passphraseRequired") }) : null
+  ] });
+}
+
+// src/client/components/DiffModal.jsx
+var import_jsx_runtime4 = require("react/jsx-runtime");
+function valueClass(v) {
+  if (isMissing(v)) return " is-missing";
+  return "";
+}
+function mergeKey(rowId, path) {
+  return `${rowId}\0${path}`;
+}
+function ConfigTab({ plugin, list, cfg, passphrase, busy, runAction, reload }) {
+  const t = useT();
+  const entries = Array.isArray(cfg.entries) ? cfg.entries : [];
+  const versionMismatch = !!cfg.versionMismatch || cfg.state === "version-conflict" || cfg.forcedByVersion === true;
+  const canUpgrade = !!(list && list.versionCompare === "remote-newer" && list.actions && list.actions.upgrade);
+  const [choices, setChoices] = (0, import_react4.useState)({});
+  (0, import_react4.useEffect)(() => {
+    setChoices({});
+  }, [plugin, cfg.localHash, cfg.remoteHash]);
+  const fieldChoices = (0, import_react4.useMemo)(() => {
+    const out = {};
+    for (const entry of entries) {
+      const rowId = entry.rowId;
+      const map = {};
+      for (const d of entry.diffs || []) {
+        if (choices[mergeKey(rowId, d.path)] === "local") map[d.path] = "local";
+      }
+      if (Object.keys(map).length > 0) out[rowId] = map;
+    }
+    return out;
+  }, [choices, entries]);
+  const setChoice = (rowId, path, value) => {
+    setChoices((prev) => ({ ...prev, [mergeKey(rowId, path)]: value }));
+  };
+  const setAllLocal = () => {
+    const next = {};
+    for (const entry of entries) {
+      for (const d of entry.diffs || []) next[mergeKey(entry.rowId, d.path)] = "local";
+    }
+    setChoices(next);
+  };
+  const setAllRemote = () => setChoices({});
+  const run = (payload) => {
+    if (busy) return;
+    runAction({ ...payload, plugin, passphrase: passphrase || "" }, { onSuccess: () => reload() });
+  };
+  const runMerge = () => {
+    if (versionMismatch) run({ action: "resolve-version", decision: "merge", fieldChoices });
+    else run({ action: "resolve-config", decision: "merge", fieldChoices });
+  };
+  const runWhole = (decision) => {
+    if (versionMismatch) {
+      if (decision === "local") run({ action: "resolve-version", decision: "keep-local" });
+      else if (decision === "merge") run({ action: "resolve-version", decision: "merge", fieldChoices });
+      else run({ action: "resolve-version", decision: "use-remote" });
+    } else {
+      run({ action: "resolve-config", decision, ...decision === "merge" ? { fieldChoices } : {} });
+    }
+  };
+  const secretList = [];
+  const sp = cfg.secretPaths || {};
+  for (const side of ["local", "remote"]) {
+    const map = sp[side] || {};
+    for (const rowId of Object.keys(map)) {
+      for (const p of map[rowId] || []) secretList.push(`${rowId}:${p}`);
+    }
+  }
+  const unsyncable = Array.isArray(cfg.unsyncable) ? cfg.unsyncable : [];
+  const canMerge = !cfg.unsyncable;
+  return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { style: { display: "flex", flexDirection: "column", gap: 10 }, children: [
+    cfg.remoteSecretsEncrypted ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-sync-notice is-warn", children: t("remoteSecretsNote") }) : null,
+    unsyncable.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-sync-notice is-warn", children: t("unsyncableNotice", { rows: unsyncable.map((u) => `${u.rowId || "?"}${u.reason ? ` (${u.reason})` : ""}`).join(", ") }) }) : null,
+    secretList.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-sync-notice", children: t("secretPathsNotice", { paths: secretList.slice(0, 20).join(", ") }) }) : null,
+    versionMismatch ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-sync-notice is-danger", role: "alert", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { children: list && list.local && list.remote ? t("versionBanner", { local: list.local.version ?? "?", remote: list.remote.version ?? "?" }) : t("versionBannerNoLocal") }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-sync-bottom-actions", children: [
+        canUpgrade ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", className: "dsh-sync-btn is-primary", disabled: busy, onClick: () => run({ action: "resolve-version", decision: "upgrade-apply" }), children: t("upgradeApply") }) : null,
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", className: `dsh-sync-btn${canUpgrade ? "" : " is-primary"}`, disabled: busy, onClick: () => run({ action: "resolve-version", decision: "use-remote" }), children: t("useRemoteNoUpgrade") }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", className: "dsh-sync-btn", disabled: busy, onClick: () => run({ action: "resolve-version", decision: "keep-local" }), children: t("keepLocal") })
+      ] })
+    ] }) : null,
+    entries.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-sync-notice", children: t("configEmpty") }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { style: { display: "flex", flexDirection: "column", gap: 10 }, children: [
+      !versionMismatch && cfg.conflict ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-sync-notice is-danger", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { children: t("stateConfigConflict") }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-sync-bottom-actions", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", className: "dsh-sync-btn", disabled: busy, onClick: () => runWhole("local"), children: t("useLocalAll") }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", className: "dsh-sync-btn is-primary", disabled: busy, onClick: () => runWhole("remote"), children: t("useRemoteAll") })
+        ] })
+      ] }) : null,
+      entries.map((entry) => {
+        const rowId = entry.rowId;
+        const diffs = Array.isArray(entry.diffs) ? entry.diffs : [];
+        return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-sync-entry", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-sync-entry-head", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { children: [
+              t("rowId"),
+              ": ",
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("b", { children: rowId })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { children: [
+              t("moduleName"),
+              ": ",
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("b", { children: entry.moduleName ?? "?" })
+            ] }),
+            !entry.localPresent ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-sync-badge is-info", children: t("badgeRemoteOnly") }) : null,
+            !entry.remotePresent ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-sync-badge is-neutral", children: t("badgeLocalOnlyNoRemote") }) : null
+          ] }),
+          diffs.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-sync-sub", style: { padding: "8px 10px" }, children: t("configEmpty") }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { style: { overflowX: "auto" }, children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("table", { className: "dsh-sync-diff-table", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("tr", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("th", { className: "col-path", children: t("fieldPath") }),
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("th", { className: "col-val", children: t("baseValue") }),
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("th", { className: "col-val", children: t("localValue") }),
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("th", { className: "col-val", children: t("remoteValue") }),
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("th", { className: "col-choice", children: t("mergeConfig") })
+            ] }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("tbody", { children: diffs.map((d) => {
+              const local = choices[mergeKey(rowId, d.path)] === "local";
+              return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("tr", { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("td", { className: "col-path", "data-label": t("fieldPath"), children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-sync-path", children: d.path === "" ? "(root)" : d.path }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("td", { className: "col-val", "data-label": t("baseValue"), children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("pre", { className: `dsh-sync-val${valueClass(d.base)}`, children: formatValue(d.base, t) }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("td", { className: "col-val", "data-label": t("localValue"), children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("pre", { className: `dsh-sync-val is-local${valueClass(d.local)}`, children: formatValue(d.local, t) }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("td", { className: "col-val", "data-label": t("remoteValue"), children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("pre", { className: `dsh-sync-val is-remote${valueClass(d.remote)}`, children: formatValue(d.remote, t) }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("td", { className: "col-choice", "data-label": t("mergeConfig"), children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-sync-seg", role: "group", "aria-label": `${d.path} merge choice`, children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+                    "button",
+                    {
+                      type: "button",
+                      className: local ? "is-active" : "",
+                      "aria-pressed": local,
+                      disabled: busy,
+                      onClick: () => setChoice(rowId, d.path, "local"),
+                      children: t("fieldLocal")
+                    }
+                  ),
+                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+                    "button",
+                    {
+                      type: "button",
+                      className: !local ? "is-active" : "",
+                      "aria-pressed": !local,
+                      disabled: busy,
+                      onClick: () => setChoice(rowId, d.path, "remote"),
+                      children: t("fieldRemote")
+                    }
+                  )
+                ] }) })
+              ] }, d.path);
+            }) })
+          ] }) })
+        ] }, rowId);
+      }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "dsh-sync-hint", children: t("mergeHint") }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-sync-bottom-actions", style: { justifyContent: "flex-end" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("button", { type: "button", className: "dsh-sync-btn is-small", onClick: setAllLocal, disabled: busy || !canMerge, children: [
+          t("fieldLocal"),
+          " \xD7 ",
+          t("useLocalAll")
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("button", { type: "button", className: "dsh-sync-btn is-small", onClick: setAllRemote, disabled: busy || !canMerge, children: [
+          t("fieldRemote"),
+          " \xD7 ",
+          t("useRemoteAll")
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", className: "dsh-sync-btn is-primary", onClick: runMerge, disabled: busy || !canMerge, children: t("applySelectedFields") })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-sync-bottom-actions", style: { justifyContent: "flex-end" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", className: "dsh-sync-btn is-small", disabled: busy, onClick: () => runWhole("local"), children: t("useLocalAll") }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", className: "dsh-sync-btn is-small", disabled: busy, onClick: () => runWhole("remote"), children: t("useRemoteAll") })
+      ] })
+    ] })
+  ] });
+}
+function DiffModal({ plugin, initialTab, passphrase, onPassphraseChange, syncSecrets, busy: externalBusy = false, onClose, runAction, onChanged }) {
+  const t = useT();
+  const [tab, setTab] = (0, import_react4.useState)(initialTab === "data" ? "data" : "config");
+  const [state, setState] = (0, import_react4.useState)({ phase: "loading", diff: null, error: null });
+  const alive = (0, import_react4.useRef)(true);
+  const seq = (0, import_react4.useRef)(0);
+  const loadDiff = (0, import_react4.useCallback)(async (pw) => {
+    const mine = ++seq.current;
+    setState((prev) => ({ ...prev, phase: "loading", error: null }));
+    try {
+      const res = await api("diff", { plugin, passphrase: typeof pw === "string" ? pw : "" });
+      if (!alive.current || mine !== seq.current) return;
+      setState({ phase: "ready", diff: res && res.diff ? res.diff : null, error: null });
+    } catch (err2) {
+      if (!alive.current || mine !== seq.current) return;
+      setState({ phase: "error", diff: null, error: err2 });
+    }
+  }, [plugin]);
+  (0, import_react4.useEffect)(() => {
+    alive.current = true;
+    loadDiff(passphrase);
+    return () => {
+      alive.current = false;
+    };
+  }, [plugin]);
+  const diff = state.diff;
+  const list = diff ? diff.list : null;
+  const cfg = diff ? diff.config : null;
+  const data = diff ? diff.data : null;
+  const loading = state.phase === "loading";
+  const reload = (0, import_react4.useCallback)(async () => {
+    onChanged?.();
+    await loadDiff(passphrase);
+  }, [loadDiff, onChanged, passphrase]);
+  const busy = loading || !!externalBusy;
+  const err = state.phase === "error" ? state.error : null;
+  return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+    Modal,
+    {
+      title: `${list ? list.name : plugin} \xB7 ${tab === "data" ? t("modalData") : t("modalConfig")}`,
+      subtitle: t("title"),
+      onClose,
+      wide: true,
+      busy,
+      footer: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_jsx_runtime4.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", className: "dsh-sync-btn", onClick: onClose, children: t("close") }) }),
+      children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { style: { display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center", justifyContent: "space-between" }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-sync-tabs", role: "tablist", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+              "button",
+              {
+                type: "button",
+                role: "tab",
+                "aria-selected": tab === "config",
+                className: `dsh-sync-tab${tab === "config" ? " is-active" : ""}`,
+                onClick: () => setTab("config"),
+                children: t("modalConfig")
+              }
+            ),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+              "button",
+              {
+                type: "button",
+                role: "tab",
+                "aria-selected": tab === "data",
+                className: `dsh-sync-tab${tab === "data" ? " is-active" : ""}`,
+                onClick: () => setTab("data"),
+                children: t("modalData")
+              }
+            )
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-sync-passphrase", style: { padding: 0, border: "none", background: "transparent" }, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("label", { htmlFor: "dsh-sync-diff-pass", className: "dsh-sync-hint", children: t("passphrase") }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+              "input",
+              {
+                id: "dsh-sync-diff-pass",
+                className: "dsh-sync-input",
+                type: "password",
+                autoComplete: "off",
+                spellCheck: false,
+                value: passphrase || "",
+                placeholder: t("passphrasePlaceholder"),
+                onChange: (e) => onPassphraseChange?.(e.target.value),
+                style: { minWidth: 180 }
+              }
+            ),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", className: "dsh-sync-btn is-small", onClick: () => loadDiff(passphrase), disabled: loading, children: t("reloadDiff") })
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "dsh-sync-hint", style: { margin: 0 }, children: t("passphraseHint") }),
+        loading ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-sync-loading", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-sync-spinner", "aria-hidden": "true" }),
+          t("loadingDiff")
+        ] }) : null,
+        err ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-sync-notice is-danger", role: "alert", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-sync-notice-title", children: t("diffFailed") }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { children: errorText(t, err) })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", className: "dsh-sync-btn", onClick: () => loadDiff(passphrase), children: t("retry") })
+        ] }) : null,
+        !err && !loading && tab === "config" && cfg ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+          ConfigTab,
+          {
+            plugin,
+            list,
+            cfg,
+            passphrase,
+            busy,
+            runAction,
+            reload
+          }
+        ) : null,
+        !err && !loading && tab === "data" && data ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+          DataDiff,
+          {
+            data,
+            passphrase,
+            syncSecrets: !!syncSecrets,
+            busy,
+            onSubmit: (action, fileChoices) => {
+              runAction(
+                { action, plugin, fileChoices, passphrase: passphrase || "" },
+                { onSuccess: () => reload() }
+              );
+            }
+          }
+        ) : null
+      ]
+    }
+  );
+}
+
+// src/client/components/SettingsModal.jsx
+var import_react5 = require("react");
+var import_jsx_runtime5 = require("react/jsx-runtime");
+function delay(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+function SettingsModal({ status, onClose, onSaved }) {
+  const t = useT();
+  const s = status && status.settings || {};
+  const [form, setForm] = (0, import_react5.useState)({
+    gitUrl: s.gitUrl || "",
+    branch: s.branch || "",
+    subdir: s.subdir || "",
+    sshKeyPath: s.sshKeyPath || "",
+    cacheDir: s.cacheDir || "",
+    syncSecrets: !!s.syncSecrets
+  });
+  const [saving, setSaving] = (0, import_react5.useState)(false);
+  const [error, setError] = (0, import_react5.useState)("");
+  const setField = (key, value) => setForm((prev) => ({ ...prev, [key]: value }));
+  const save = async () => {
+    if (saving) return;
+    setSaving(true);
+    setError("");
+    try {
+      const data = await api("settings", { settings: form });
+      setSaving(false);
+      onSaved?.(data);
+    } catch (err) {
+      if (err && (err.code === "network" || err.code === "bad-response")) {
+        for (let i = 0; i < 8; i += 1) {
+          await delay(600);
+          try {
+            const st = await api("status");
+            if (st && st.settings) {
+              setSaving(false);
+              onSaved?.(st);
+              return;
+            }
+          } catch {
+          }
+        }
+      }
+      setSaving(false);
+      setError(errorText(t, err));
+    }
+  };
+  return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
+    Modal,
+    {
+      title: t("settingsTitle"),
+      onClose,
+      busy: saving,
+      footer: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "dsh-sync-btn", onClick: onClose, disabled: saving, children: t("cancel") }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("button", { type: "button", className: "dsh-sync-btn is-primary", onClick: save, disabled: saving, children: [
+          saving ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "dsh-sync-spinner", "aria-hidden": "true" }) : null,
+          saving ? t("saving") : t("save")
+        ] })
+      ] }),
+      children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-sync-field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("label", { htmlFor: "dsh-sync-set-giturl", children: t("gitUrl") }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("input", { id: "dsh-sync-set-giturl", className: "dsh-sync-input", type: "text", spellCheck: false, value: form.gitUrl, onChange: (e) => setField("gitUrl", e.target.value), disabled: saving }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "dsh-sync-hint", children: t("gitUrlHint") })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-sync-field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("label", { htmlFor: "dsh-sync-set-branch", children: t("branchLabel") }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("input", { id: "dsh-sync-set-branch", className: "dsh-sync-input", type: "text", spellCheck: false, value: form.branch, onChange: (e) => setField("branch", e.target.value), disabled: saving })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-sync-field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("label", { htmlFor: "dsh-sync-set-subdir", children: t("subdirLabel") }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("input", { id: "dsh-sync-set-subdir", className: "dsh-sync-input", type: "text", spellCheck: false, value: form.subdir, onChange: (e) => setField("subdir", e.target.value), disabled: saving })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-sync-field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("label", { htmlFor: "dsh-sync-set-ssh", children: t("sshKeyPath") }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("input", { id: "dsh-sync-set-ssh", className: "dsh-sync-input", type: "text", spellCheck: false, value: form.sshKeyPath, onChange: (e) => setField("sshKeyPath", e.target.value), disabled: saving })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-sync-field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("label", { htmlFor: "dsh-sync-set-cache", children: t("cacheDir") }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("input", { id: "dsh-sync-set-cache", className: "dsh-sync-input", type: "text", spellCheck: false, value: form.cacheDir, onChange: (e) => setField("cacheDir", e.target.value), disabled: saving }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "dsh-sync-hint", children: t("cacheDirHint") })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { className: "dsh-sync-checkline", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("input", { type: "checkbox", checked: !!form.syncSecrets, onChange: (e) => setField("syncSecrets", e.target.checked), disabled: saving }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: t("syncSecrets") })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "dsh-sync-hint", children: t("syncSecretsHint") }),
+        error ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "dsh-sync-notice is-danger", role: "alert", children: error }) : null,
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "dsh-sync-hint", children: t("settingsNote") })
+      ]
+    }
+  );
+}
+
+// src/client/components/UploadPreviewModal.jsx
+var import_react6 = require("react");
+var import_jsx_runtime6 = require("react/jsx-runtime");
+function ChangeGroup({ label, items }) {
+  if (!Array.isArray(items) || items.length === 0) return null;
+  const shown = items.slice(0, 100);
+  return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dsh-sync-upload-group", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dsh-sync-upload-group-title", children: [
+      label,
+      " (",
+      items.length,
+      ")"
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("ul", { className: "dsh-sync-upload-items", children: shown.map((it, i) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("li", { children: String(it) }, i)) }),
+    items.length > shown.length ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dsh-sync-hint", children: [
+      "\u2026 +",
+      items.length - shown.length
+    ] }) : null
+  ] });
+}
+function UploadPreviewModal({ status, selected, passphrase, onPassphraseChange, onClose, onDone }) {
+  const t = useT();
+  const [phase, setPhase] = (0, import_react6.useState)("loading");
+  const [preview, setPreview] = (0, import_react6.useState)(null);
+  const [error, setError] = (0, import_react6.useState)(null);
+  const aliveRef = (0, import_react6.useRef)(true);
+  (0, import_react6.useEffect)(() => {
+    aliveRef.current = true;
+    return () => {
+      aliveRef.current = false;
+    };
+  }, []);
+  const runPreview = (0, import_react6.useCallback)(async (pwd) => {
+    setPhase("loading");
+    setError(null);
+    try {
+      const data = await api("upload/preview", {
+        selected: selected || {},
+        passphrase: typeof pwd === "string" ? pwd : ""
+      });
+      if (!aliveRef.current) return;
+      setPreview(data);
+      setPhase("ready");
+    } catch (err) {
+      if (!aliveRef.current) return;
+      setError(err);
+      setPhase("error");
+    }
+  }, [selected]);
+  (0, import_react6.useEffect)(() => {
+    runPreview(passphrase);
+  }, []);
+  const loading = phase === "loading";
+  const uploading = phase === "uploading";
+  const ch = preview && preview.changes ? preview.changes : null;
+  const doUpload = async () => {
+    if (uploading || loading || !preview || !ch || !ch.hasChanges) return;
+    setPhase("uploading");
+    setError(null);
+    try {
+      const res = await api("upload", {
+        expectedHead: preview.expectedHead ?? null,
+        selected: selected || {},
+        passphrase: typeof passphrase === "string" ? passphrase : ""
+      });
+      if (!aliveRef.current) return;
+      onDone?.(res);
+    } catch (err) {
+      if (!aliveRef.current) return;
+      setError(err);
+      setPhase("ready");
+    }
+  };
+  const secretSyncEnabled = !!(status && status.secretSync && status.secretSync.enabled);
+  const needsPass = !!(preview && preview.needsPassphrase) || !!(ch && ch.needsPassphrase);
+  const showPass = secretSyncEnabled || needsPass;
+  const dataItems = ch && Array.isArray(ch.dataDetails) ? ch.dataDetails.map((d) => `${d.plugin}: ${d.path} (${d.change})`) : [];
+  const numericData = ch ? [`${t("dataFilesAdded")}: ${ch.dataFilesAdded || 0}`, `${t("dataFilesChanged")}: ${ch.dataFilesChanged || 0}`, `${t("dataFilesRemoved")}: ${ch.dataFilesRemoved || 0}`] : [];
+  const canUpload = !!ch && !!ch.hasChanges && !loading && !uploading;
+  const footer = /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "dsh-sync-btn", onClick: () => runPreview(passphrase), disabled: loading || uploading, children: t("previewAgain") }),
+    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "dsh-sync-btn", onClick: onClose, disabled: uploading, children: t("cancel") }),
+    /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("button", { type: "button", className: "dsh-sync-btn is-primary", onClick: doUpload, disabled: !canUpload, children: [
+      uploading ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "dsh-sync-spinner", "aria-hidden": "true" }) : null,
+      uploading ? t("uploadingNow") : t("uploadConfirm")
+    ] })
+  ] });
+  return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(Modal, { title: t("uploadTitle"), onClose, busy: uploading, wide: true, footer, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "dsh-sync-hint", children: t("uploadSemantics") }),
+    loading ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dsh-sync-loading", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "dsh-sync-spinner", "aria-hidden": "true" }),
+      t("uploadPreparing")
+    ] }) : null,
+    error ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "dsh-sync-notice is-danger", role: "alert", children: errorText(t, error) }) : null,
+    showPass ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dsh-sync-passphrase", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("label", { htmlFor: "dsh-sync-upload-pass", className: "dsh-sync-hint", style: { minWidth: 56 }, children: t("passphrase") }),
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+        "input",
+        {
+          id: "dsh-sync-upload-pass",
+          className: "dsh-sync-input",
+          type: "password",
+          autoComplete: "off",
+          value: passphrase || "",
+          placeholder: t("passphrasePlaceholder"),
+          onChange: (e) => onPassphraseChange?.(e.target.value),
+          disabled: uploading
+        }
+      )
+    ] }) : null,
+    needsPass ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "dsh-sync-hint", children: t("passphraseNeededUpload") }) : null,
+    showPass && !needsPass ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "dsh-sync-hint", children: t("passphraseHint") }) : null,
+    !loading && ch ? !ch.hasChanges ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "dsh-sync-notice", children: t("uploadNoChanges") }) : /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dsh-sync-upload-list", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dsh-sync-upload-group-title", style: { margin: 0 }, children: [
+        t("uploadChanges"),
+        preview && preview.expectedHead ? ` \xB7 HEAD ${String(preview.expectedHead).slice(0, 7)}` : ""
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ChangeGroup, { label: t("pluginsAdded"), items: ch.pluginsAdded }),
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ChangeGroup, { label: t("pluginsRemoved"), items: ch.pluginsRemoved }),
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ChangeGroup, { label: t("pluginsChanged"), items: ch.pluginsChanged }),
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ChangeGroup, { label: t("configsAdded"), items: ch.configsAdded }),
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ChangeGroup, { label: t("configsRemoved"), items: ch.configsRemoved }),
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ChangeGroup, { label: t("configsChanged"), items: ch.configsChanged }),
+      ch.dataFilesAdded || ch.dataFilesRemoved || ch.dataFilesChanged ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ChangeGroup, { label: `${t("modalData")} \xB7 ${t("details")}`, items: numericData }) : null,
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ChangeGroup, { label: `${t("modalData")} \xB7 ${t("uploadChanges")}`, items: dataItems })
+    ] }) : null,
+    ch && ch.secretsPreserved ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "dsh-sync-hint", children: t("secretsPreservedNote") }) : null,
+    preview && Array.isArray(preview.warnings) && preview.warnings.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dsh-sync-upload-group", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "dsh-sync-upload-group-title", children: t("uploadWarnings") }),
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("ul", { className: "dsh-sync-upload-items", children: preview.warnings.map((w, i) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("li", { children: String(w) }, i)) })
+    ] }) : null
+  ] });
+}
+
+// src/client/components/BuildApprovalModal.jsx
+var import_jsx_runtime7 = require("react/jsx-runtime");
+function BuildApprovalModal({ pendingBuilds, busy = false, onApprove, onReject }) {
+  const t = useT();
+  const list = Array.isArray(pendingBuilds) ? pendingBuilds : [];
+  return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
+    Modal,
+    {
+      title: t("buildTitle"),
+      onClose: onReject,
+      busy,
+      footer: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: "dsh-sync-btn", onClick: onReject, disabled: busy, children: t("reject") }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("button", { type: "button", className: "dsh-sync-btn is-primary", onClick: onApprove, disabled: busy, children: [
+          busy ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "dsh-sync-spinner", "aria-hidden": "true" }) : null,
+          t("approveAndContinue")
+        ] })
+      ] }),
+      children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { style: { margin: 0 }, children: t("buildWarning") }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("pre", { className: "dsh-sync-builds", children: list.join("\n") })
+      ]
+    }
+  );
+}
+
+// src/client/components/ConfirmModal.jsx
+var import_jsx_runtime8 = require("react/jsx-runtime");
+function ConfirmModal({ title, message, confirmLabel, cancelLabel, danger = false, busy = false, error = "", onConfirm, onCancel }) {
+  const t = useT();
+  return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(
+    Modal,
+    {
+      title: title || t("ok"),
+      onClose: onCancel,
+      busy,
+      footer: /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(import_jsx_runtime8.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { type: "button", className: "dsh-sync-btn", onClick: onCancel, disabled: busy, children: cancelLabel || t("cancel") }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("button", { type: "button", className: `dsh-sync-btn${danger ? " is-danger" : " is-primary"}`, onClick: onConfirm, disabled: busy, children: [
+          busy ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "dsh-sync-spinner", "aria-hidden": "true" }) : null,
+          confirmLabel || t("ok")
+        ] })
+      ] }),
+      children: [
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { style: { margin: 0, color: "var(--dsh-sync-text)" }, children: message }),
+        error ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "dsh-sync-notice is-danger", role: "alert", children: error }) : null
+      ]
+    }
+  );
+}
+
+// src/client/components/Toast.jsx
+var import_jsx_runtime9 = require("react/jsx-runtime");
+function ToastStack({ toasts, onDismiss }) {
+  const t = useT();
+  if (!Array.isArray(toasts) || toasts.length === 0) return null;
+  return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "dsh-sync-toasts", role: "status", "aria-live": "polite", children: toasts.map((toast) => /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: `dsh-sync-toast is-${toast.kind || "info"}`, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "dsh-sync-toast-text", children: toast.text }),
+    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("button", { type: "button", className: "dsh-sync-toast-close", "aria-label": t("dismiss"), title: t("dismiss"), onClick: () => onDismiss?.(toast.id), children: "\u2715" })
+  ] }, toast.id)) });
+}
+
+// src/client/components/SyncPanel.jsx
+var import_jsx_runtime10 = require("react/jsx-runtime");
+function eligibleRow(row, remoteLoaded) {
+  return remoteLoaded && !row.localPathOnly && (!!row.local || !!row.remote);
+}
+function buildApplyItems(rows, selections, onlyRemote) {
+  const items = [];
+  for (const row of rows || []) {
+    if (row.localPathOnly) continue;
+    const sel = selections[row.name] || {};
+    let config = !!sel.config;
+    let data = !!sel.data;
+    if (onlyRemote) {
+      config = config && row.config && row.config.state === "remote-changed";
+      data = data && row.data && (row.data.state === "remote-changed" || row.data.state === "diverged");
+    }
+    if (!config && !data) continue;
+    const item = { plugin: row.name };
+    if (config) item.config = { selected: true };
+    if (data) item.data = { selected: true };
+    items.push(item);
+  }
+  return items;
+}
+function actionSummary(res) {
+  if (!res || typeof res !== "object") return null;
+  const out = {
+    kind: "action",
+    action: res.action || null,
+    plugin: res.plugin || null,
+    decision: res.decision || null,
+    application: res.application || null,
+    stage: res.stage || null,
+    target: res.target || null,
+    version: res.version || null,
+    warnings: Array.isArray(res.warnings) ? res.warnings : [],
+    error: res.error || null,
+    message: typeof res.message === "string" ? res.message : null,
+    restartRequired: !!res.restartRequired || res.application === "restart-required",
+    backupDir: res.backupDir || null
+  };
+  return out;
+}
+function StatCard({ label, value, tone }) {
+  const zero = !value;
+  return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: `dsh-sync-stat${zero ? " is-zero" : tone ? ` is-${tone}` : ""}`, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "dsh-sync-stat-label", children: label }),
+    /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "dsh-sync-stat-value", children: value || 0 })
+  ] });
+}
+function SyncPanel({ embedded = false }) {
+  const t = useT();
+  const [status, setStatus] = (0, import_react7.useState)(null);
+  const [loading, setLoading] = (0, import_react7.useState)(true);
+  const [loadError, setLoadError] = (0, import_react7.useState)(null);
+  const [busyLabel, setBusyLabel] = (0, import_react7.useState)("");
+  const busyRef = (0, import_react7.useRef)(false);
+  const [passphrase, setPassphrase] = (0, import_react7.useState)("");
+  const [selections, setSelections] = (0, import_react7.useState)({});
+  const [toasts, setToasts] = (0, import_react7.useState)([]);
+  const toastSeq = (0, import_react7.useRef)(0);
+  const [result, setResult] = (0, import_react7.useState)(null);
+  const [modal, setModal] = (0, import_react7.useState)(null);
+  const [approval, setApproval] = (0, import_react7.useState)(null);
+  const [removeTarget, setRemoveTarget] = (0, import_react7.useState)(null);
+  const [removeError, setRemoveError] = (0, import_react7.useState)("");
+  const aliveRef = (0, import_react7.useRef)(true);
+  const mounted = (0, import_react7.useCallback)(() => aliveRef.current, []);
+  (0, import_react7.useEffect)(() => {
+    aliveRef.current = true;
+    return () => {
+      aliveRef.current = false;
+    };
+  }, []);
+  const dismissToast = (0, import_react7.useCallback)((id) => {
+    setToasts((prev) => prev.filter((x) => x.id !== id));
+  }, []);
+  const addToast = (0, import_react7.useCallback)((text, kind = "info") => {
+    const id = ++toastSeq.current;
+    setToasts((prev) => [...prev.slice(-4), { id, text, kind }]);
+    if (kind !== "error") {
+      setTimeout(() => {
+        if (mounted()) setToasts((prev) => prev.filter((x) => x.id !== id));
+      }, 4800);
+    }
+  }, [mounted]);
+  const loadStatus = (0, import_react7.useCallback)(async (silent = false) => {
+    if (!silent) setLoading(true);
+    try {
+      const st = await api("status");
+      if (!mounted()) return st;
+      setStatus(st);
+      setLoadError(null);
+      return st;
+    } catch (err) {
+      if (!mounted()) return null;
+      if (!silent) setLoadError(err);
+      return null;
+    } finally {
+      if (mounted() && !silent) setLoading(false);
+    }
+  }, [mounted]);
+  (0, import_react7.useEffect)(() => {
+    loadStatus(false);
+  }, [loadStatus]);
+  const remoteLoaded = !!(status && status.remote && status.remote.loaded);
+  const rows = (0, import_react7.useMemo)(() => status && Array.isArray(status.rows) ? status.rows : [], [status]);
+  (0, import_react7.useEffect)(() => {
+    if (!status) return;
+    const loaded = !!(status.remote && status.remote.loaded);
+    setSelections((prev) => {
+      let changed = false;
+      const next = { ...prev };
+      for (const row of status.rows || []) {
+        if (!eligibleRow(row, loaded)) {
+          if (Object.prototype.hasOwnProperty.call(next, row.name) && (next[row.name]?.config || next[row.name]?.data)) {
+            next[row.name] = { config: false, data: false };
+            changed = true;
+          }
+          continue;
+        }
+        if (!Object.prototype.hasOwnProperty.call(next, row.name)) {
+          next[row.name] = { config: true, data: true };
+          changed = true;
+        }
+      }
+      return changed ? next : prev;
+    });
+  }, [status]);
+  const runExclusive = (0, import_react7.useCallback)(async (label, fn) => {
+    if (busyRef.current) return void 0;
+    busyRef.current = true;
+    setBusyLabel(label);
+    try {
+      return await fn();
+    } finally {
+      busyRef.current = false;
+      if (mounted()) setBusyLabel("");
+    }
+  }, [mounted]);
+  const executeAction = (0, import_react7.useCallback)(async (payload, opts = {}) => {
+    try {
+      const res = await api("action", payload);
+      if (!mounted()) return res;
+      if (res && res.pending) {
+        if (res.status) setStatus(res.status);
+        setApproval({
+          pendingBuilds: Array.isArray(res.pendingBuilds) ? res.pendingBuilds : [],
+          payload,
+          opts,
+          busy: false
+        });
+        return res;
+      }
+      if (res && res.status) setStatus(res.status);
+      else void loadStatus(true);
+      const summary2 = actionSummary(res);
+      if (summary2) setResult(summary2);
+      if (res && res.ok === false) {
+        addToast(errorText(t, res.error || { message: res.message }), "error");
+        opts.onError?.(res);
+        return res;
+      }
+      if (res && res.restartRequired) addToast(t("restartRequired"), "warn");
+      else if (res && res.application === "overridden") addToast(t("operationResult") + " \xB7 " + (res.message || t("actionDone")), "warn");
+      else addToast(t("actionDone"), "success");
+      opts.onSuccess?.(res, payload);
+      return res;
+    } catch (err) {
+      if (!mounted()) return null;
+      setResult({
+        kind: "error",
+        action: payload.action || null,
+        plugin: payload.plugin || null,
+        error: { code: err && err.code, message: errorText(t, err) }
+      });
+      addToast(errorText(t, err), "error");
+      opts.onError?.(err);
+      return null;
+    }
+  }, [addToast, loadStatus, mounted, t]);
+  const runAction = (0, import_react7.useCallback)((payload, opts = {}) => {
+    return runExclusive(`action:${payload && payload.action ? payload.action : "action"}`, () => executeAction(payload, opts));
+  }, [executeAction, runExclusive]);
+  const approveBuilds = (0, import_react7.useCallback)(async () => {
+    const current = approval;
+    if (!current) return;
+    setApproval({ ...current, busy: true });
+    await runExclusive("approve-builds", async () => {
+      const res = await executeAction(
+        { ...current.payload, approvedBuilds: current.pendingBuilds },
+        current.opts
+      );
+      if (!mounted()) return;
+      if (res && res.pending) return;
+      setApproval(null);
+    });
+  }, [approval, executeAction, mounted, runExclusive]);
+  const rejectBuilds = (0, import_react7.useCallback)(() => {
+    if (approval && approval.busy) return;
+    setApproval(null);
+  }, [approval]);
+  const doRefresh = (0, import_react7.useCallback)(() => {
+    return runExclusive("refresh", async () => {
+      try {
+        const data = await api("refresh");
+        if (!mounted()) return;
+        if (data && data.status) setStatus(data.status);
+        else void loadStatus(true);
+        addToast(t("refreshDone"), "success");
+      } catch (err) {
+        if (!mounted()) return;
+        addToast(errorText(t, err), "error");
+      }
+    });
+  }, [addToast, loadStatus, mounted, runExclusive, t]);
+  const toggleSelection = (0, import_react7.useCallback)((name, aspect, checked) => {
+    setSelections((prev) => ({
+      ...prev,
+      [name]: { config: false, data: false, ...prev[name] || {}, [aspect]: !!checked }
+    }));
+  }, []);
+  const conflictRows = (0, import_react7.useMemo)(() => {
+    return rows.filter((row) => {
+      const sel = selections[row.name] || {};
+      return row.config && row.config.conflict && sel.config || row.data && row.data.conflict && sel.data;
+    });
+  }, [rows, selections]);
+  const selectedCounts = (0, import_react7.useMemo)(() => {
+    let config = 0;
+    let data = 0;
+    for (const row of rows) {
+      if (!eligibleRow(row, remoteLoaded)) continue;
+      const sel = selections[row.name] || {};
+      if (sel.config) config += 1;
+      if (sel.data) data += 1;
+    }
+    return { config, data };
+  }, [rows, selections, remoteLoaded]);
+  const remoteOnlyItems = (0, import_react7.useMemo)(() => buildApplyItems(rows, selections, true), [rows, selections]);
+  const applyItems = (0, import_react7.useCallback)(async (items) => {
+    if (!items || items.length === 0) {
+      addToast(t("nothingToApply"), "info");
+      return;
+    }
+    await runExclusive("apply", async () => {
+      try {
+        const data = await api("apply", { items, passphrase: passphrase || "" });
+        if (!mounted()) return;
+        if (data && data.status) setStatus(data.status);
+        else void loadStatus(true);
+        const results = Array.isArray(data && data.results) ? data.results : [];
+        setResult({ kind: "apply", results });
+        let failed = 0;
+        for (const r of results) {
+          for (const aspect of ["config", "data"]) {
+            const o = r && r[aspect];
+            if (o && (o.status === "error" || r.error)) failed += 1;
+          }
+        }
+        if (failed === 0) addToast(t("applyDone"), "success");
+        else addToast(t("applyPartial"), "warn");
+      } catch (err) {
+        if (!mounted()) return;
+        setResult({ kind: "error", error: { code: err && err.code, message: errorText(t, err) } });
+        addToast(errorText(t, err), "error");
+      }
+    });
+  }, [addToast, loadStatus, mounted, passphrase, runExclusive, t]);
+  const onApplySelected = (0, import_react7.useCallback)(() => {
+    if (conflictRows.length > 0) return;
+    const items = buildApplyItems(rows, selections, false);
+    void applyItems(items);
+  }, [applyItems, conflictRows.length, rows, selections]);
+  const onApplyRemoteOnly = (0, import_react7.useCallback)(() => {
+    if (conflictRows.length > 0) return;
+    const items = buildApplyItems(rows, selections, true);
+    void applyItems(items);
+  }, [applyItems, conflictRows.length, rows, selections]);
+  const openDiff = (0, import_react7.useCallback)((plugin, tab) => {
+    if (busyRef.current) return;
+    setModal({ type: "diff", plugin, tab: tab === "data" ? "data" : "config" });
+  }, []);
+  const onActionClick = (0, import_react7.useCallback)((action, plugin) => {
+    if (busyRef.current) return;
+    if (action === "remove") {
+      setRemoveError("");
+      setRemoveTarget(plugin);
+      return;
+    }
+    void runAction({ action, plugin });
+  }, [runAction]);
+  const onRemoveConfirm = (0, import_react7.useCallback)(() => {
+    if (!removeTarget) return;
+    setRemoveError("");
+    void runAction({ action: "remove", plugin: removeTarget }, {
+      onSuccess: () => setRemoveTarget(null),
+      onError: (err) => setRemoveError(errorText(t, err))
+    });
+  }, [removeTarget, runAction, t]);
+  const onUploadDone = (0, import_react7.useCallback)((res) => {
+    setModal(null);
+    if (res && res.status) setStatus(res.status);
+    else void loadStatus(true);
+    const head = res && (res.upload?.head || res.head) || null;
+    const noChanges = !!(res && (res.noChanges || res.upload?.noChanges));
+    if (noChanges) addToast(t("uploadedNoChanges"), "success");
+    else addToast(t("uploaded", { head: shortHead(head) }), "success");
+  }, [addToast, loadStatus, t]);
+  const onSettingsSaved = (0, import_react7.useCallback)((data) => {
+    setModal(null);
+    if (data && Array.isArray(data.rows)) setStatus(data);
+    else void loadStatus(true);
+    addToast(t("saved"), "success");
+  }, [addToast, loadStatus, t]);
+  const busy = !!busyLabel;
+  const settings = status && status.settings || {};
+  const git = status && status.git || {};
+  const summary = status && status.summary || {};
+  const secretSync = !!(status && status.secretSync && status.secretSync.enabled);
+  const rootClass = `dsh-sync-root${embedded ? " dsh-sync-embedded" : ""}`;
+  return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: rootClass, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dsh-sync-inner", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dsh-sync-header", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { style: { minWidth: 0 }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("h2", { className: "dsh-sync-title", children: t("title") }),
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "dsh-sync-subtitle", children: t("subtitle") })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dsh-sync-header-actions", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("button", { type: "button", className: "dsh-sync-btn is-primary", onClick: doRefresh, disabled: busy || loading, children: [
+            busyLabel === "refresh" ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "dsh-sync-spinner", "aria-hidden": "true" }) : null,
+            busyLabel === "refresh" ? t("refreshing") : t("refresh")
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("button", { type: "button", className: "dsh-sync-btn", onClick: () => setModal({ type: "upload" }), disabled: busy || loading || !status, children: t("uploadButton") }),
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("button", { type: "button", className: "dsh-sync-btn", onClick: () => setModal({ type: "settings" }), disabled: busy || loading || !status, children: t("settings") })
+        ] })
+      ] }),
+      status ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dsh-sync-pills", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { className: "dsh-sync-pill", children: [
+          t("gitUrl"),
+          ": ",
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("b", { className: "dsh-sync-mono", children: settings.gitUrl || "\u2014" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { className: "dsh-sync-pill", children: [
+          "profile: ",
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("b", { children: status.profile?.name || "\u2014" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { className: "dsh-sync-pill", children: [
+          t("branch"),
+          ": ",
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("b", { className: "dsh-sync-mono", children: settings.branch || "\u2014" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { className: "dsh-sync-pill", children: [
+          t("subdir"),
+          ": ",
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("b", { className: "dsh-sync-mono", children: settings.subdir || "\u2014" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { className: "dsh-sync-pill", children: [
+          t("head"),
+          ": ",
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("b", { className: "dsh-sync-mono", children: shortHead(git.head || git.remoteHead) })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { className: "dsh-sync-pill", children: [
+          t("lastRefresh"),
+          ": ",
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("b", { children: git.lastRefreshAt ? formatTime(git.lastRefreshAt) : t("never") })
+        ] }),
+        git.error ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { className: "dsh-sync-pill is-error", children: [
+          git.error.code || t("error"),
+          ": ",
+          String(git.error.message || "").slice(0, 120)
+        ] }) : null
+      ] }) : null,
+      secretSync ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dsh-sync-passphrase", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("label", { htmlFor: "dsh-sync-panel-pass", className: "dsh-sync-hint", style: { minWidth: 44 }, children: t("passphrase") }),
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+          "input",
+          {
+            id: "dsh-sync-panel-pass",
+            className: "dsh-sync-input",
+            type: "password",
+            autoComplete: "off",
+            spellCheck: false,
+            value: passphrase,
+            placeholder: t("passphrasePlaceholder"),
+            onChange: (e) => setPassphrase(e.target.value),
+            disabled: busy
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "dsh-sync-hint", children: t("passphraseHint") })
+      ] }) : null,
+      loading && !status ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dsh-sync-loading", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "dsh-sync-spinner", "aria-hidden": "true" }),
+        t("loading")
+      ] }) : null,
+      loadError ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dsh-sync-notice is-danger", role: "alert", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "dsh-sync-notice-title", children: t("loadFailed") }),
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { children: errorText(t, loadError) })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("button", { type: "button", className: "dsh-sync-btn", onClick: () => loadStatus(false), children: t("retry") })
+      ] }) : null,
+      status ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(import_jsx_runtime10.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dsh-sync-summary", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(StatCard, { label: t("sumConflicts"), value: summary.conflicts || 0, tone: "danger" }),
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(StatCard, { label: t("sumVersionConflicts"), value: summary.versionConflicts || 0, tone: "danger" }),
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(StatCard, { label: t("sumUpdatable"), value: summary.updatable || 0, tone: "info" }),
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(StatCard, { label: t("sumRemoteOnly"), value: summary.remoteOnly || 0, tone: "info" }),
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(StatCard, { label: t("sumEnabledMismatch"), value: summary.enabledMismatch || 0, tone: "warn" }),
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(StatCard, { label: t("sumConfigUpdates"), value: summary.configRemoteChanged || 0, tone: "info" }),
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(StatCard, { label: t("sumDataUpdates"), value: summary.dataRemoteChanged || 0, tone: "info" }),
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(StatCard, { label: t("sumLocalPathOnly"), value: summary.localPathOnly || 0 })
+        ] }),
+        !remoteLoaded ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dsh-sync-notice is-info", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "dsh-sync-notice-title", children: t("notLoaded") }),
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "dsh-sync-hint", children: t("notLoadedHint") })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("button", { type: "button", className: "dsh-sync-btn is-primary", onClick: doRefresh, disabled: busy, children: t("refresh") })
+        ] }) : null,
+        rows.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "dsh-sync-notice", children: t("noPlugins") }) : /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "dsh-sync-table-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("table", { className: "dsh-sync-table", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("tr", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("th", { children: t("colPlugin") }),
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("th", { children: t("colVersionState") }),
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("th", { children: t("colConfig") }),
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("th", { children: t("colData") }),
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("th", { children: t("colActions") }),
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("th", { children: t("colSyncConfig") }),
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("th", { children: t("colSyncData") })
+          ] }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("tbody", { children: rows.map((row) => /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+            PluginRow,
+            {
+              row,
+              sel: selections[row.name],
+              remoteLoaded,
+              busy,
+              onToggle: toggleSelection,
+              onAction: onActionClick,
+              onOpenDiff: openDiff,
+              onRemoveRequest: (name) => {
+                setRemoveError("");
+                setRemoveTarget(name);
+              }
+            },
+            row.name
+          )) })
+        ] }) }),
+        result ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dsh-sync-result", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("b", { children: t("operationResult") }),
+          result.kind === "error" ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "is-warn", children: result.error?.message || t("errorGeneric") }) : null,
+          result.kind === "action" ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(import_jsx_runtime10.Fragment, { children: [
+            result.action ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { children: [
+              result.action,
+              result.plugin ? ` \xB7 ${result.plugin}` : ""
+            ] }) : null,
+            result.application ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { children: [
+              "application: ",
+              result.application
+            ] }) : null,
+            result.stage ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { children: [
+              "stage: ",
+              result.stage
+            ] }) : null,
+            result.target ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { children: [
+              "target: ",
+              result.target
+            ] }) : null,
+            result.version ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { children: [
+              "version: ",
+              result.version
+            ] }) : null,
+            result.backupDir ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { children: t("backupDirNote", { path: result.backupDir }) }) : null,
+            result.restartRequired ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "is-warn", children: t("restartRequired") }) : null,
+            result.error ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { className: "is-warn", children: [
+              result.error.code || "",
+              " ",
+              result.error.message || ""
+            ] }) : null,
+            Array.isArray(result.warnings) && result.warnings.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { className: "is-warn", children: [
+              t("warnings"),
+              ": ",
+              result.warnings.join("; ")
+            ] }) : null
+          ] }) : null,
+          result.kind === "apply" ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(import_jsx_runtime10.Fragment, { children: [
+            result.results.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { children: t("nothingToApply") }) : null,
+            result.results.map((r, i) => {
+              const cfg = r.config ? `\u914D\u7F6E:${r.config.status}${r.config.reason ? `(${r.config.reason})` : ""}${r.config.error ? `:${r.config.error.code || r.config.error.message || ""}` : ""}` : "";
+              const dat = r.data ? `\u6570\u636E:${r.data.status}${r.data.reason ? `(${r.data.reason})` : ""}${r.data.error ? `:${r.data.error.code || r.data.error.message || ""}` : ""}` : "";
+              const backup = r.data && r.data.backupDir ? ` \xB7 ${t("backupDirNote", { path: r.data.backupDir })}` : "";
+              const err = r.error ? ` \xB7 ${r.error.code || ""} ${r.error.message || ""}` : "";
+              return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { className: r.error || r.config?.status === "error" || r.data?.status === "error" ? "is-warn" : void 0, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("b", { children: r.plugin }),
+                " ",
+                [cfg, dat].filter(Boolean).join(" / "),
+                backup,
+                err
+              ] }, `${r.plugin}-${i}`);
+            })
+          ] }) : null
+        ] }) : null,
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dsh-sync-bottom", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dsh-sync-bottom-info", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { children: t("selectedSummary", { config: selectedCounts.config, data: selectedCounts.data }) }),
+            conflictRows.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "dsh-sync-bottom-hint", children: t("conflictHint", { count: conflictRows.length }) }) : null
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dsh-sync-bottom-actions", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+              "button",
+              {
+                type: "button",
+                className: "dsh-sync-btn",
+                onClick: onApplyRemoteOnly,
+                disabled: busy || conflictRows.length > 0 || remoteOnlyItems.length === 0,
+                children: t("onlyRemoteUpdated")
+              }
+            ),
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
+              "button",
+              {
+                type: "button",
+                className: "dsh-sync-btn is-primary",
+                onClick: onApplySelected,
+                disabled: busy || conflictRows.length > 0 || selectedCounts.config === 0 && selectedCounts.data === 0,
+                children: [
+                  busyLabel === "apply" ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "dsh-sync-spinner", "aria-hidden": "true" }) : null,
+                  busyLabel === "apply" ? t("applying") : t("applySelected")
+                ]
+              }
+            )
+          ] })
+        ] })
+      ] }) : null
+    ] }),
+    modal && modal.type === "settings" ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(SettingsModal, { status, onClose: () => {
+      if (!busy) setModal(null);
+    }, onSaved: onSettingsSaved }) : null,
+    modal && modal.type === "diff" ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+      DiffModal,
+      {
+        plugin: modal.plugin,
+        initialTab: modal.tab,
+        passphrase,
+        onPassphraseChange: setPassphrase,
+        syncSecrets: secretSync,
+        busy,
+        onClose: () => {
+          if (!busy) setModal(null);
+        },
+        runAction,
+        onChanged: () => {
+          void loadStatus(true);
+        }
+      }
+    ) : null,
+    modal && modal.type === "upload" ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+      UploadPreviewModal,
+      {
+        status,
+        selected: selections,
+        passphrase,
+        onPassphraseChange: setPassphrase,
+        onClose: () => {
+          if (!busy) setModal(null);
+        },
+        onDone: onUploadDone
+      }
+    ) : null,
+    removeTarget ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+      ConfirmModal,
+      {
+        title: t("confirmRemoveTitle"),
+        message: t("confirmRemoveMessage", { name: removeTarget }),
+        confirmLabel: t("remove"),
+        danger: true,
+        busy,
+        error: removeError,
+        onConfirm: onRemoveConfirm,
+        onCancel: () => {
+          if (!busy) setRemoveTarget(null);
+        }
+      }
+    ) : null,
+    approval ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+      BuildApprovalModal,
+      {
+        pendingBuilds: approval.pendingBuilds,
+        busy: !!approval.busy || busy,
+        onApprove: approveBuilds,
+        onReject: rejectBuilds
+      }
+    ) : null,
+    /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(ToastStack, { toasts, onDismiss: dismissToast })
+  ] });
+}
+
+// src/client/styles.js
+var STYLES = `
+.dsh-sync-root {
+  --dsh-sync-radius: var(--dsw-radius-md, 10px);
+  --dsh-sync-radius-sm: var(--dsw-radius-sm, 6px);
+  --dsh-sync-border: 1px solid var(--dsw-alias-border-l3, rgba(128, 128, 128, 0.28));
+  --dsh-sync-border-strong: 1px solid var(--dsw-alias-border-l2, rgba(128, 128, 128, 0.42));
+  --dsh-sync-card: var(--dsw-alias-bg-layer-1, var(--dsw-alias-bg-base, transparent));
+  --dsh-sync-card-2: var(--dsw-alias-bg-layer-2, var(--dsw-alias-bg-layer-1, transparent));
+  --dsh-sync-text: var(--dsw-alias-label-primary, inherit);
+  --dsh-sync-text-2: var(--dsw-alias-label-secondary, inherit);
+  --dsh-sync-text-3: var(--dsw-alias-label-tertiary, var(--dsw-alias-label-caption, inherit));
+  --dsh-sync-accent: var(--dsw-alias-brand-primary, var(--dsw-alias-state-business-primary, #4d6bfe));
+  --dsh-sync-ok: var(--dsw-alias-state-success-primary, #2da44e);
+  --dsh-sync-warn: var(--dsw-alias-state-warn-primary, #d29922);
+  --dsh-sync-danger: var(--dsw-alias-state-error-primary, #d1242f);
+  --dsh-sync-info: var(--dsw-alias-state-business-primary, #4d6bfe);
+  --dsh-sync-mono: var(--dsw-font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  color: var(--dsh-sync-text);
+  font-size: 13px;
+  line-height: 1.5;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.dsh-sync-root *, .dsh-sync-root *::before, .dsh-sync-root *::after { box-sizing: border-box; }
+.dsh-sync-inner { max-width: 1120px; margin: 0 auto; padding: 24px clamp(14px, 3vw, 36px) 120px; display: flex; flex-direction: column; gap: 16px; }
+.dsh-sync-embedded .dsh-sync-inner { padding-top: 12px; }
+
+.dsh-sync-header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.dsh-sync-title { margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; color: var(--dsh-sync-text); }
+.dsh-sync-subtitle { margin: 4px 0 0; color: var(--dsh-sync-text-2); font-size: 12.5px; max-width: 60ch; }
+.dsh-sync-header-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.dsh-sync-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.dsh-sync-pill { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; border: var(--dsh-sync-border); background: var(--dsh-sync-card); color: var(--dsh-sync-text-2); font-size: 11.5px; white-space: nowrap; }
+.dsh-sync-pill b { color: var(--dsh-sync-text); font-weight: 500; }
+.dsh-sync-pill.is-error { color: var(--dsh-sync-danger); border-color: var(--dsh-sync-danger); }
+
+.dsh-sync-btn { appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 6px 12px; min-height: 30px; border-radius: var(--dsh-sync-radius-sm); border: var(--dsh-sync-border); background: var(--dsh-sync-card); color: var(--dsh-sync-text); font: inherit; font-size: 12.5px; cursor: pointer; white-space: nowrap; transition: background 0.12s ease, border-color 0.12s ease; }
+.dsh-sync-btn:hover:not(:disabled) { background: var(--dsw-alias-interactive-bg-hover, var(--dsh-sync-card-2)); }
+.dsh-sync-btn:focus-visible { outline: 2px solid var(--dsw-focus-ring-color, var(--dsh-sync-accent)); outline-offset: 1px; }
+.dsh-sync-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.dsh-sync-btn.is-primary { background: var(--dsw-alias-button-primary-fill, var(--dsh-sync-accent)); color: var(--dsw-alias-label-primary-foreground, #fff); border-color: transparent; }
+.dsh-sync-btn.is-primary:hover:not(:disabled) { background: var(--dsw-alias-button-primary-hover, var(--dsh-sync-accent)); }
+.dsh-sync-btn.is-danger { color: var(--dsh-sync-danger); border-color: var(--dsh-sync-danger); background: transparent; }
+.dsh-sync-btn.is-danger:hover:not(:disabled) { background: var(--dsw-alias-interactive-bg-hover-danger, rgba(209, 36, 47, 0.1)); }
+.dsh-sync-btn.is-ghost { border-color: transparent; background: transparent; color: var(--dsh-sync-text-2); }
+.dsh-sync-btn.is-ghost:hover:not(:disabled) { color: var(--dsh-sync-text); }
+.dsh-sync-btn.is-small { min-height: 24px; padding: 2px 8px; font-size: 11.5px; }
+.dsh-sync-btn.is-icon { padding: 5px; min-height: 28px; min-width: 28px; }
+
+.dsh-sync-notice { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-radius: var(--dsh-sync-radius); border: 1px dashed var(--dsw-alias-border-l2, rgba(128,128,128,0.42)); background: var(--dsh-sync-card); color: var(--dsh-sync-text-2); }
+.dsh-sync-notice.is-info { border-style: solid; border-color: color-mix(in srgb, var(--dsh-sync-info) 35%, transparent); }
+.dsh-sync-notice.is-warn { border-style: solid; border-color: color-mix(in srgb, var(--dsh-sync-warn) 45%, transparent); color: var(--dsh-sync-text); }
+.dsh-sync-notice.is-danger { border-style: solid; border-color: color-mix(in srgb, var(--dsh-sync-danger) 50%, transparent); color: var(--dsh-sync-text); }
+.dsh-sync-notice-title { font-weight: 600; margin-bottom: 2px; color: var(--dsh-sync-text); }
+
+.dsh-sync-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 8px; }
+.dsh-sync-stat { border: var(--dsh-sync-border); background: var(--dsh-sync-card); border-radius: var(--dsh-sync-radius); padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.dsh-sync-stat-label { font-size: 11.5px; color: var(--dsh-sync-text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dsh-sync-stat-value { font-size: 18px; font-weight: 600; line-height: 22px; color: var(--dsh-sync-text); font-variant-numeric: tabular-nums; }
+.dsh-sync-stat.is-danger .dsh-sync-stat-value { color: var(--dsh-sync-danger); }
+.dsh-sync-stat.is-warn .dsh-sync-stat-value { color: var(--dsh-sync-warn); }
+.dsh-sync-stat.is-info .dsh-sync-stat-value { color: var(--dsh-sync-info); }
+.dsh-sync-stat.is-zero .dsh-sync-stat-value { color: var(--dsh-sync-text-3); }
+
+.dsh-sync-table-wrap { border: var(--dsh-sync-border); border-radius: var(--dsh-sync-radius); background: var(--dsh-sync-card); overflow: hidden; }
+.dsh-sync-table { width: 100%; border-collapse: collapse; }
+.dsh-sync-table th { text-align: left; font-weight: 500; font-size: 11.5px; color: var(--dsh-sync-text-2); padding: 9px 10px; border-bottom: var(--dsh-sync-border); background: var(--dsh-sync-card-2); white-space: nowrap; }
+.dsh-sync-table td { padding: 10px; border-bottom: var(--dsh-sync-border); vertical-align: top; }
+.dsh-sync-table tr:last-child td { border-bottom: none; }
+.dsh-sync-table tr.is-local-path td { opacity: 0.78; }
+.dsh-sync-plugin-name { font-family: var(--dsh-sync-mono); font-size: 12px; font-weight: 600; word-break: break-all; color: var(--dsh-sync-text); }
+.dsh-sync-meta-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 4px; color: var(--dsh-sync-text-2); font-size: 11.5px; }
+.dsh-sync-version { font-family: var(--dsh-sync-mono); font-size: 11.5px; }
+.dsh-sync-arrow { color: var(--dsh-sync-text-3); }
+.dsh-sync-sub { color: var(--dsh-sync-text-2); font-size: 11.5px; }
+.dsh-sync-mono { font-family: var(--dsh-sync-mono); }
+
+.dsh-sync-badge { display: inline-flex; align-items: center; gap: 4px; padding: 1px 7px; border-radius: 999px; font-size: 11.5px; line-height: 18px; border: 1px solid transparent; white-space: nowrap; }
+.dsh-sync-badge.is-neutral { background: var(--dsh-sync-card-2); color: var(--dsh-sync-text-2); border-color: var(--dsh-sync-border); }
+.dsh-sync-badge.is-ok { background: color-mix(in srgb, var(--dsh-sync-ok) 12%, transparent); color: var(--dsh-sync-ok); border-color: color-mix(in srgb, var(--dsh-sync-ok) 35%, transparent); }
+.dsh-sync-badge.is-warn { background: color-mix(in srgb, var(--dsh-sync-warn) 14%, transparent); color: var(--dsh-sync-warn); border-color: color-mix(in srgb, var(--dsh-sync-warn) 40%, transparent); }
+.dsh-sync-badge.is-danger { background: color-mix(in srgb, var(--dsh-sync-danger) 12%, transparent); color: var(--dsh-sync-danger); border-color: color-mix(in srgb, var(--dsh-sync-danger) 40%, transparent); }
+.dsh-sync-badge.is-info { background: color-mix(in srgb, var(--dsh-sync-info) 12%, transparent); color: var(--dsh-sync-info); border-color: color-mix(in srgb, var(--dsh-sync-info) 38%, transparent); }
+.dsh-sync-badge.is-muted { background: transparent; color: var(--dsh-sync-text-3); border-color: var(--dsh-sync-border); }
+button.dsh-sync-badge { cursor: pointer; font: inherit; font-size: 11.5px; line-height: 18px; }
+button.dsh-sync-badge:hover { filter: brightness(1.08); }
+
+.dsh-sync-row-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.dsh-sync-checks { display: flex; flex-direction: column; gap: 6px; }
+.dsh-sync-check { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--dsh-sync-text); white-space: nowrap; cursor: pointer; }
+.dsh-sync-check input { margin: 0; accent-color: var(--dsh-sync-accent); }
+.dsh-sync-check.is-disabled { color: var(--dsh-sync-text-3); cursor: not-allowed; }
+
+.dsh-sync-bottom { position: sticky; bottom: 0; z-index: 4; margin-top: 4px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-radius: var(--dsh-sync-radius); border: var(--dsh-sync-border-strong); background: var(--dsw-alias-bg-layer-1, var(--dsw-alias-bg-base, #fff)); box-shadow: var(--dsw-elevation-prominent, 0 4px 18px rgba(0, 0, 0, 0.14)); }
+.dsh-sync-bottom-info { display: flex; flex-direction: column; gap: 2px; min-width: 200px; flex: 1 1 260px; }
+.dsh-sync-bottom-hint { color: var(--dsh-sync-danger); font-size: 12px; }
+.dsh-sync-bottom-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+.dsh-sync-spinner { width: 14px; height: 14px; border-radius: 50%; border: 2px solid color-mix(in srgb, currentColor 30%, transparent); border-top-color: currentColor; animation: dsh-sync-spin 0.8s linear infinite; display: inline-block; flex: none; }
+@keyframes dsh-sync-spin { to { transform: rotate(360deg); } }
+.dsh-sync-loading { display: flex; align-items: center; gap: 8px; color: var(--dsh-sync-text-2); padding: 18px 4px; }
+
+.dsh-sync-result { border: var(--dsh-sync-border); background: var(--dsh-sync-card); border-radius: var(--dsh-sync-radius); padding: 8px 12px; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; font-size: 12px; color: var(--dsh-sync-text-2); }
+.dsh-sync-result b { color: var(--dsh-sync-text); font-weight: 600; }
+.dsh-sync-result .is-warn { color: var(--dsh-sync-warn); }
+
+.dsh-sync-modal-backdrop { position: fixed; inset: 0; z-index: 1000; background: rgba(0, 0, 0, 0.46); display: flex; align-items: center; justify-content: center; padding: 18px; }
+.dsh-sync-modal { width: min(560px, 100%); max-height: calc(100vh - 36px); display: flex; flex-direction: column; background: var(--dsw-alias-bg-layer-1, var(--dsw-alias-bg-base, #fff)); color: var(--dsh-sync-text); border-radius: var(--dsw-radius-lg, 14px); border: 1px solid var(--dsw-elevation-stroke-color, var(--dsw-alias-border-l3, rgba(128,128,128,0.3))); box-shadow: var(--dsw-elevation-prominent, 0 18px 50px rgba(0, 0, 0, 0.3)); overflow: hidden; }
+.dsh-sync-modal.is-wide { width: min(1040px, 100%); }
+.dsh-sync-modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 14px 16px 10px; border-bottom: var(--dsh-sync-border); }
+.dsh-sync-modal-title { margin: 0; font-size: 15px; font-weight: 600; word-break: break-word; }
+.dsh-sync-modal-sub { margin: 4px 0 0; color: var(--dsh-sync-text-2); font-size: 12px; }
+.dsh-sync-modal-body { padding: 12px 16px; overflow-y: auto; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
+.dsh-sync-modal-foot { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; padding: 10px 16px 14px; border-top: var(--dsh-sync-border); }
+
+.dsh-sync-tabs { display: inline-flex; gap: 4px; padding: 3px; border-radius: var(--dsh-sync-radius-sm); background: var(--dsh-sync-card-2); border: var(--dsh-sync-border); align-self: flex-start; }
+.dsh-sync-tab { appearance: none; border: none; background: transparent; color: var(--dsh-sync-text-2); padding: 4px 12px; border-radius: calc(var(--dsh-sync-radius-sm) - 2px); font: inherit; font-size: 12.5px; cursor: pointer; }
+.dsh-sync-tab.is-active { background: var(--dsh-sync-card); color: var(--dsh-sync-text); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
+
+.dsh-sync-field { display: flex; flex-direction: column; gap: 4px; }
+.dsh-sync-field label { font-size: 12px; font-weight: 500; color: var(--dsh-sync-text); }
+.dsh-sync-input, .dsh-sync-textarea { width: 100%; border: var(--dsh-sync-border-strong); border-radius: var(--dsh-sync-radius-sm); background: var(--dsw-alias-bg-base, var(--dsh-sync-card)); color: var(--dsh-sync-text); padding: 6px 9px; font: inherit; font-size: 12.5px; }
+.dsh-sync-input:focus, .dsh-sync-textarea:focus { outline: 2px solid var(--dsw-focus-ring-color, var(--dsh-sync-accent)); outline-offset: -1px; }
+.dsh-sync-textarea { font-family: var(--dsh-sync-mono); font-size: 12px; line-height: 1.5; min-height: 180px; resize: vertical; white-space: pre; }
+.dsh-sync-hint { color: var(--dsh-sync-text-2); font-size: 11.5px; margin: 0; }
+.dsh-sync-checkline { display: inline-flex; align-items: flex-start; gap: 7px; font-size: 12.5px; cursor: pointer; }
+.dsh-sync-checkline input { margin-top: 2px; accent-color: var(--dsh-sync-accent); }
+
+.dsh-sync-passphrase { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px 10px; border-radius: var(--dsh-sync-radius-sm); background: var(--dsh-sync-card); border: var(--dsh-sync-border); }
+.dsh-sync-passphrase .dsh-sync-input { flex: 1 1 200px; width: auto; }
+
+.dsh-sync-entry { border: var(--dsh-sync-border); border-radius: var(--dsh-sync-radius); overflow: hidden; }
+.dsh-sync-entry-head { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; padding: 7px 10px; background: var(--dsh-sync-card-2); border-bottom: var(--dsh-sync-border); font-size: 12px; }
+.dsh-sync-entry-head b { font-family: var(--dsh-sync-mono); font-weight: 600; }
+.dsh-sync-diff-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.dsh-sync-diff-table th { text-align: left; font-size: 11px; font-weight: 500; color: var(--dsh-sync-text-2); padding: 6px 8px; border-bottom: var(--dsh-sync-border); background: var(--dsh-sync-card); }
+.dsh-sync-diff-table td { padding: 6px 8px; border-bottom: var(--dsh-sync-border); vertical-align: top; font-size: 12px; }
+.dsh-sync-diff-table tr:last-child td { border-bottom: none; }
+.dsh-sync-diff-table .col-path { width: 22%; }
+.dsh-sync-diff-table .col-val { width: 24%; }
+.dsh-sync-diff-table .col-choice { width: 104px; }
+.dsh-sync-val { font-family: var(--dsh-sync-mono); font-size: 11.5px; white-space: pre-wrap; word-break: break-word; margin: 0; max-height: 220px; overflow: auto; color: var(--dsh-sync-text); }
+.dsh-sync-val.is-local { background: color-mix(in srgb, var(--dsh-sync-info) 6%, transparent); }
+.dsh-sync-val.is-remote { background: color-mix(in srgb, var(--dsh-sync-ok) 7%, transparent); }
+.dsh-sync-val.is-missing { color: var(--dsh-sync-text-3); font-style: italic; }
+.dsh-sync-val.is-secret { color: var(--dsh-sync-warn); font-style: italic; }
+.dsh-sync-path { font-family: var(--dsh-sync-mono); font-size: 11.5px; word-break: break-all; }
+.dsh-sync-seg { display: inline-flex; border: var(--dsh-sync-border); border-radius: var(--dsh-sync-radius-sm); overflow: hidden; }
+.dsh-sync-seg button { appearance: none; border: none; background: transparent; color: var(--dsh-sync-text-2); padding: 2px 8px; font: inherit; font-size: 11.5px; cursor: pointer; }
+.dsh-sync-seg button + button { border-left: var(--dsh-sync-border); }
+.dsh-sync-seg button.is-active { background: color-mix(in srgb, var(--dsh-sync-accent) 16%, transparent); color: var(--dsh-sync-text); font-weight: 600; }
+.dsh-sync-seg button:hover:not(.is-active) { background: var(--dsw-alias-interactive-bg-hover, transparent); }
+
+.dsh-sync-file { border: var(--dsh-sync-border); border-radius: var(--dsh-sync-radius); overflow: hidden; background: var(--dsh-sync-card); }
+.dsh-sync-file-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 8px 10px; background: var(--dsh-sync-card-2); }
+.dsh-sync-file-path { font-family: var(--dsh-sync-mono); font-size: 12px; font-weight: 600; word-break: break-all; flex: 1 1 160px; }
+.dsh-sync-file-body { padding: 8px 10px; display: flex; flex-direction: column; gap: 8px; border-top: var(--dsh-sync-border); }
+.dsh-sync-line-diff { margin: 0; font-family: var(--dsh-sync-mono); font-size: 11.5px; line-height: 1.55; overflow-x: auto; max-height: 320px; overflow-y: auto; border: var(--dsh-sync-border); border-radius: var(--dsh-sync-radius-sm); background: var(--dsw-alias-bg-base, var(--dsh-sync-card)); padding: 4px 0; }
+.dsh-sync-line { display: flex; white-space: pre; min-width: max-content; padding-right: 10px; }
+.dsh-sync-line .ln { flex: none; width: 38px; text-align: right; padding-right: 8px; color: var(--dsh-sync-text-3); user-select: none; }
+.dsh-sync-line .sign { flex: none; width: 14px; user-select: none; }
+.dsh-sync-line.is-add { background: color-mix(in srgb, var(--dsh-sync-ok) 16%, transparent); color: var(--dsh-sync-text); }
+.dsh-sync-line.is-del { background: color-mix(in srgb, var(--dsh-sync-danger) 14%, transparent); color: var(--dsh-sync-text); }
+.dsh-sync-diff-toggle { font-size: 11.5px; color: var(--dsh-sync-text-2); }
+.dsh-sync-diff-toggle summary { cursor: pointer; user-select: none; }
+.dsh-sync-choice-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.dsh-sync-merge-editor { display: flex; flex-direction: column; gap: 6px; }
+
+.dsh-sync-upload-list { display: flex; flex-direction: column; gap: 6px; }
+.dsh-sync-upload-group { border: var(--dsh-sync-border); border-radius: var(--dsh-sync-radius-sm); padding: 7px 10px; background: var(--dsh-sync-card); }
+.dsh-sync-upload-group-title { font-size: 12px; font-weight: 600; margin-bottom: 2px; }
+.dsh-sync-upload-items { margin: 0; padding-left: 18px; color: var(--dsh-sync-text-2); font-size: 12px; }
+.dsh-sync-upload-items li { word-break: break-all; }
+.dsh-sync-builds { margin: 0; padding: 8px 10px; border-radius: var(--dsh-sync-radius-sm); background: var(--dsh-sync-card-2); border: var(--dsh-sync-border); font-family: var(--dsh-sync-mono); font-size: 12px; max-height: 180px; overflow: auto; white-space: pre-wrap; word-break: break-all; }
+
+.dsh-sync-toasts { position: fixed; right: 18px; bottom: 18px; z-index: 1200; display: flex; flex-direction: column; gap: 8px; max-width: min(420px, calc(100vw - 36px)); pointer-events: none; }
+.dsh-sync-toast { pointer-events: auto; display: flex; align-items: flex-start; gap: 8px; padding: 9px 10px 9px 12px; border-radius: var(--dsh-sync-radius-sm); background: var(--dsw-alias-bg-layer-2, var(--dsw-alias-bg-layer-1, #222)); color: var(--dsh-sync-text); border: var(--dsh-sync-border-strong); border-left: 3px solid var(--dsh-sync-info); box-shadow: var(--dsw-elevation-prominent, 0 6px 20px rgba(0,0,0,0.25)); font-size: 12.5px; word-break: break-word; }
+.dsh-sync-toast.is-success { border-left-color: var(--dsh-sync-ok); }
+.dsh-sync-toast.is-warn { border-left-color: var(--dsh-sync-warn); }
+.dsh-sync-toast.is-error { border-left-color: var(--dsh-sync-danger); }
+.dsh-sync-toast-text { flex: 1; }
+.dsh-sync-toast-close { appearance: none; border: none; background: transparent; color: var(--dsh-sync-text-2); cursor: pointer; padding: 0 2px; font-size: 14px; line-height: 1; }
+
+.dsh-sync-footer-entry { appearance: none; display: flex; align-items: center; gap: 8px; width: 100%; min-height: 34px; padding: 6px 10px; border: none; border-radius: var(--dsw-radius-sm, 8px); background: transparent; color: var(--dsw-alias-label-secondary, var(--dsw-alias-label-primary, inherit)); font: inherit; font-size: 13px; cursor: pointer; text-align: left; }
+.dsh-sync-footer-entry:hover { background: var(--dsw-alias-interactive-bg-hover, rgba(128,128,128,0.12)); color: var(--dsw-alias-label-primary, inherit); }
+.dsh-sync-footer-entry:focus-visible { outline: 2px solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary, #4d6bfe)); outline-offset: -2px; }
+.dsh-sync-footer-entry.is-rail { justify-content: center; padding: 6px; width: auto; }
+.dsh-sync-footer-entry-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dsh-sync-footer-icon { flex: none; display: inline-flex; }
+
+@media (max-width: 820px) {
+  .dsh-sync-table thead { display: none; }
+  .dsh-sync-table, .dsh-sync-table tbody, .dsh-sync-table tr, .dsh-sync-table td { display: block; width: 100%; }
+  .dsh-sync-table tr { border-bottom: var(--dsh-sync-border); padding: 6px 0; }
+  .dsh-sync-table tr:last-child { border-bottom: none; }
+  .dsh-sync-table td { border-bottom: none; padding: 5px 12px; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: flex-start; justify-content: space-between; }
+  .dsh-sync-table td::before { content: attr(data-label); flex: none; width: 84px; color: var(--dsh-sync-text-2); font-size: 11.5px; padding-top: 2px; }
+  .dsh-sync-table td > .dsh-sync-cell { flex: 1 1 180px; min-width: 0; }
+  .dsh-sync-diff-table, .dsh-sync-diff-table tbody, .dsh-sync-diff-table tr, .dsh-sync-diff-table td { display: block; width: 100%; }
+  .dsh-sync-diff-table thead { display: none; }
+  .dsh-sync-diff-table tr { border-bottom: var(--dsh-sync-border); padding: 4px 0; }
+  .dsh-sync-diff-table td { border-bottom: none; padding: 4px 8px; }
+  .dsh-sync-diff-table td::before { content: attr(data-label); display: block; font-size: 11px; color: var(--dsh-sync-text-2); margin-bottom: 2px; }
+  .dsh-sync-diff-table .col-path, .dsh-sync-diff-table .col-val, .dsh-sync-diff-table .col-choice { width: auto; }
+}
+@media (max-width: 520px) {
+  .dsh-sync-inner { padding: 14px 10px 120px; }
+  .dsh-sync-modal-backdrop { padding: 8px; }
+  .dsh-sync-modal { max-height: calc(100vh - 16px); }
+}
+`;
+
+// src/client/index.jsx
+var import_jsx_runtime11 = require("react/jsx-runtime");
+var PANEL_ID = "dsh-config-sync";
+var inject = ["slots", "locale"];
+function report(what, error) {
+  try {
+    const reason = error && error.message ? error.message : String(error);
+    console.warn(`[dsh-config-sync] ${what} failed: ${reason}`);
+  } catch {
+  }
+}
+function activeLocaleOf(ctx) {
+  try {
+    const snap = typeof ctx.locale?.getSnapshot === "function" ? ctx.locale.getSnapshot() : ctx.locale?.getLocale?.();
+    return snap?.active ?? null;
+  } catch {
+    return null;
+  }
+}
+function makeTranslate(ctx) {
+  let bound = null;
+  try {
+    if (typeof ctx.locale?.bind === "function") bound = ctx.locale.bind(NS);
+  } catch (error) {
+    report("locale bind", error);
+  }
+  return (key, params) => {
+    let text;
+    if (bound) {
+      try {
+        text = bound(key, params);
+      } catch {
+        text = void 0;
+      }
+    }
+    if (typeof text !== "string" || text === "" || text === key) {
+      text = translate(resolveLang(activeLocaleOf(ctx)), key, params);
+    }
+    return text;
+  };
+}
+function useLocaleRevision(ctx) {
+  const locale = ctx.locale;
+  const subscribe = (cb) => {
+    try {
+      const off = locale?.subscribe?.(cb);
+      return typeof off === "function" ? off : () => {
+      };
+    } catch {
+      return () => {
+      };
+    }
+  };
+  const getSnapshot = () => {
+    try {
+      const snap = typeof locale?.getSnapshot === "function" ? locale.getSnapshot() : locale?.getLocale?.();
+      return snap?.revision ?? snap?.active ?? 0;
+    } catch {
+      return 0;
+    }
+  };
+  try {
+    return (0, import_react8.useSyncExternalStore)(subscribe, getSnapshot, getSnapshot);
+  } catch {
+    return 0;
+  }
+}
+function SyncIcon({ size = 18 }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
+    "svg",
+    {
+      width: size,
+      height: size,
+      viewBox: "0 0 24 24",
+      fill: "none",
+      stroke: "currentColor",
+      strokeWidth: "1.8",
+      strokeLinecap: "round",
+      strokeLinejoin: "round",
+      "aria-hidden": "true",
+      children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("path", { d: "M20 7h-9" }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("path", { d: "M14 17H5" }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("circle", { cx: "17", cy: "17", r: "3" }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("circle", { cx: "7", cy: "7", r: "3" })
+      ]
+    }
+  );
+}
+function makeSidebarAction(ctx, t, selectPanel) {
+  return function SidebarAction(props) {
+    useLocaleRevision(ctx);
+    const wide = !!props?.wide;
+    const label = t("entryLabel");
+    return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
+      "button",
+      {
+        type: "button",
+        className: `dsh-sync-footer-entry${wide ? "" : " is-rail"}`,
+        title: label,
+        "aria-label": label,
+        onClick: () => {
+          try {
+            selectPanel(PANEL_ID);
+          } catch (error) {
+            report("open panel", error);
+          }
+        },
+        children: [
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "dsh-sync-footer-icon", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(SyncIcon, { size: wide ? 18 : 20 }) }),
+          wide ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "dsh-sync-footer-entry-label", children: label }) : null
+        ]
+      }
+    );
+  };
+}
+function makePanel(ctx, t, embedded) {
+  return function Panel(props) {
+    useLocaleRevision(ctx);
+    const inner = /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(TCtx.Provider, { value: t, children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(SyncPanel, { embedded, ...props }) });
+    return inner;
+  };
+}
+function apply(ctx) {
+  const t = makeTranslate(ctx);
+  try {
+    ctx.effect(() => {
+      const dispose = ctx.locale.register(NS, DICTS);
+      return () => {
+        try {
+          if (typeof dispose === "function") dispose();
+        } catch {
+        }
+      };
+    }, "dsh-config-sync: dictionaries");
+  } catch (error) {
+    report("dictionary registration", error);
+  }
+  try {
+    ctx.effect(() => {
+      if (typeof document === "undefined") return () => {
+      };
+      const style = document.createElement("style");
+      style.setAttribute("data-dsh-config-sync", "");
+      style.textContent = STYLES;
+      document.head.appendChild(style);
+      return () => {
+        try {
+          style.remove();
+        } catch {
+        }
+      };
+    }, "dsh-config-sync: styles");
+  } catch (error) {
+    report("style injection", error);
+  }
+  let selectPanel = () => {
+  };
+  try {
+    const scope = ctx.inject(["layout"], (scoped) => {
+      selectPanel = (panelId) => scoped.layout.selectPanel(panelId);
+    });
+    ctx.effect(() => scope, "dsh-config-sync: layout");
+  } catch (error) {
+    report("layout scope", error);
+  }
+  const Panel = makePanel(ctx, t, false);
+  const EmbeddedPanel = makePanel(ctx, t, true);
+  const SidebarAction = makeSidebarAction(ctx, t, selectPanel);
+  try {
+    ctx.slots.inject("sidebar.footer.action", () => ctx.slots.register({
+      name: "sidebar.footer.action",
+      id: PANEL_ID,
+      order: 1
+    }, SidebarAction));
+  } catch (error) {
+    report("sidebar footer registration", error);
+  }
+  try {
+    ctx.slots.inject("main", () => ctx.slots.register({
+      name: "main",
+      key: PANEL_ID
+    }, Panel));
+  } catch (error) {
+    report("panel registration", error);
+  }
+  try {
+    ctx.slots.inject("plugins.tab", () => ctx.slots.register({
+      name: "plugins.tab",
+      id: PANEL_ID,
+      order: -10,
+      label: () => t("tabLabel"),
+      locale: NS
+    }, EmbeddedPanel));
+  } catch (error) {
+    report("plugins tab registration", error);
+  }
+}
+    return module.exports;
+  },
+});

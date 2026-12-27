@@ -1,0 +1,3 @@
+- insert:
+    - id: dsh-config-sync
+      name: '@liuwei8nn1/dsh-config-sync'

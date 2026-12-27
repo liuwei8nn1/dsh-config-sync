@@ -1,0 +1,102 @@
+import { useState } from 'react';
+import { Modal } from './Modal.jsx';
+import { useT } from '../t-context.js';
+import { api } from '../api.js';
+import { errorText } from '../helpers.js';
+
+function delay(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+export function SettingsModal({ status, onClose, onSaved }) {
+  const t = useT();
+  const s = (status && status.settings) || {};
+  const [form, setForm] = useState({
+    gitUrl: s.gitUrl || '',
+    branch: s.branch || '',
+    subdir: s.subdir || '',
+    sshKeyPath: s.sshKeyPath || '',
+    cacheDir: s.cacheDir || '',
+    syncSecrets: !!s.syncSecrets,
+  });
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState('');
+
+  const setField = (key, value) => setForm((prev) => ({ ...prev, [key]: value }));
+
+  const save = async () => {
+    if (saving) return;
+    setSaving(true);
+    setError('');
+    try {
+      const data = await api('settings', { settings: form });
+      setSaving(false);
+      onSaved?.(data);
+    } catch (err) {
+      // Saving rewrites this plugin's own config row and restarts it; the HTTP response may be
+      // lost while the plugin reloads. Poll status briefly before reporting a failure.
+      if (err && (err.code === 'network' || err.code === 'bad-response')) {
+        for (let i = 0; i < 8; i += 1) {
+          await delay(600);
+          try {
+            const st = await api('status');
+            if (st && st.settings) {
+              setSaving(false);
+              onSaved?.(st);
+              return;
+            }
+          } catch { /* keep polling */ }
+        }
+      }
+      setSaving(false);
+      setError(errorText(t, err));
+    }
+  };
+
+  return (
+    <Modal
+      title={t('settingsTitle')}
+      onClose={onClose}
+      busy={saving}
+      footer={(
+        <>
+          <button type="button" className="dsh-sync-btn" onClick={onClose} disabled={saving}>{t('cancel')}</button>
+          <button type="button" className="dsh-sync-btn is-primary" onClick={save} disabled={saving}>
+            {saving ? <span className="dsh-sync-spinner" aria-hidden="true" /> : null}
+            {saving ? t('saving') : t('save')}
+          </button>
+        </>
+      )}
+    >
+      <div className="dsh-sync-field">
+        <label htmlFor="dsh-sync-set-giturl">{t('gitUrl')}</label>
+        <input id="dsh-sync-set-giturl" className="dsh-sync-input" type="text" spellCheck={false} value={form.gitUrl} onChange={(e) => setField('gitUrl', e.target.value)} disabled={saving} />
+        <p className="dsh-sync-hint">{t('gitUrlHint')}</p>
+      </div>
+      <div className="dsh-sync-field">
+        <label htmlFor="dsh-sync-set-branch">{t('branchLabel')}</label>
+        <input id="dsh-sync-set-branch" className="dsh-sync-input" type="text" spellCheck={false} value={form.branch} onChange={(e) => setField('branch', e.target.value)} disabled={saving} />
+      </div>
+      <div className="dsh-sync-field">
+        <label htmlFor="dsh-sync-set-subdir">{t('subdirLabel')}</label>
+        <input id="dsh-sync-set-subdir" className="dsh-sync-input" type="text" spellCheck={false} value={form.subdir} onChange={(e) => setField('subdir', e.target.value)} disabled={saving} />
+      </div>
+      <div className="dsh-sync-field">
+        <label htmlFor="dsh-sync-set-ssh">{t('sshKeyPath')}</label>
+        <input id="dsh-sync-set-ssh" className="dsh-sync-input" type="text" spellCheck={false} value={form.sshKeyPath} onChange={(e) => setField('sshKeyPath', e.target.value)} disabled={saving} />
+      </div>
+      <div className="dsh-sync-field">
+        <label htmlFor="dsh-sync-set-cache">{t('cacheDir')}</label>
+        <input id="dsh-sync-set-cache" className="dsh-sync-input" type="text" spellCheck={false} value={form.cacheDir} onChange={(e) => setField('cacheDir', e.target.value)} disabled={saving} />
+        <p className="dsh-sync-hint">{t('cacheDirHint')}</p>
+      </div>
+      <label className="dsh-sync-checkline">
+        <input type="checkbox" checked={!!form.syncSecrets} onChange={(e) => setField('syncSecrets', e.target.checked)} disabled={saving} />
+        <span>{t('syncSecrets')}</span>
+      </label>
+      <p className="dsh-sync-hint">{t('syncSecretsHint')}</p>
+      {error ? <div className="dsh-sync-notice is-danger" role="alert">{error}</div> : null}
+      <p className="dsh-sync-hint">{t('settingsNote')}</p>
+    </Modal>
+  );
+}

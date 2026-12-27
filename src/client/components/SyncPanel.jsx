@@ -1,0 +1,619 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { api } from '../api.js';
+import { errorText, formatTime, shortHead } from '../helpers.js';
+import { useT } from '../t-context.js';
+import { PluginRow } from './PluginRow.jsx';
+import { DiffModal } from './DiffModal.jsx';
+import { SettingsModal } from './SettingsModal.jsx';
+import { UploadPreviewModal } from './UploadPreviewModal.jsx';
+import { BuildApprovalModal } from './BuildApprovalModal.jsx';
+import { ConfirmModal } from './ConfirmModal.jsx';
+import { ToastStack } from './Toast.jsx';
+
+function eligibleRow(row, remoteLoaded) {
+  return remoteLoaded && !row.localPathOnly && (!!row.local || !!row.remote);
+}
+
+function buildApplyItems(rows, selections, onlyRemote) {
+  const items = [];
+  for (const row of rows || []) {
+    if (row.localPathOnly) continue;
+    const sel = selections[row.name] || {};
+    let config = !!sel.config;
+    let data = !!sel.data;
+    if (onlyRemote) {
+      config = config && row.config && row.config.state === 'remote-changed';
+      data = data && row.data && (row.data.state === 'remote-changed' || row.data.state === 'diverged');
+    }
+    if (!config && !data) continue;
+    const item = { plugin: row.name };
+    if (config) item.config = { selected: true };
+    if (data) item.data = { selected: true };
+    items.push(item);
+  }
+  return items;
+}
+
+function actionSummary(res) {
+  if (!res || typeof res !== 'object') return null;
+  const out = {
+    kind: 'action',
+    action: res.action || null,
+    plugin: res.plugin || null,
+    decision: res.decision || null,
+    application: res.application || null,
+    stage: res.stage || null,
+    target: res.target || null,
+    version: res.version || null,
+    warnings: Array.isArray(res.warnings) ? res.warnings : [],
+    error: res.error || null,
+    message: typeof res.message === 'string' ? res.message : null,
+    restartRequired: !!res.restartRequired || res.application === 'restart-required',
+    backupDir: res.backupDir || null,
+  };
+  return out;
+}
+
+function StatCard({ label, value, tone }) {
+  const zero = !value;
+  return (
+    <div className={`dsh-sync-stat${zero ? ' is-zero' : (tone ? ` is-${tone}` : '')}`}>
+      <span className="dsh-sync-stat-label">{label}</span>
+      <span className="dsh-sync-stat-value">{value || 0}</span>
+    </div>
+  );
+}
+
+export function SyncPanel({ embedded = false }) {
+  const t = useT();
+  const [status, setStatus] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(null);
+  const [busyLabel, setBusyLabel] = useState('');
+  const busyRef = useRef(false);
+  const [passphrase, setPassphrase] = useState('');
+  const [selections, setSelections] = useState({});
+  const [toasts, setToasts] = useState([]);
+  const toastSeq = useRef(0);
+  const [result, setResult] = useState(null);
+  const [modal, setModal] = useState(null);
+  const [approval, setApproval] = useState(null);
+  const [removeTarget, setRemoveTarget] = useState(null);
+  const [removeError, setRemoveError] = useState('');
+  const aliveRef = useRef(true);
+
+  const mounted = useCallback(() => aliveRef.current, []);
+  useEffect(() => {
+    aliveRef.current = true;
+    return () => { aliveRef.current = false; };
+  }, []);
+
+  const dismissToast = useCallback((id) => {
+    setToasts((prev) => prev.filter((x) => x.id !== id));
+  }, []);
+
+  const addToast = useCallback((text, kind = 'info') => {
+    const id = ++toastSeq.current;
+    setToasts((prev) => [...prev.slice(-4), { id, text, kind }]);
+    if (kind !== 'error') {
+      setTimeout(() => {
+        if (mounted()) setToasts((prev) => prev.filter((x) => x.id !== id));
+      }, 4800);
+    }
+  }, [mounted]);
+
+  const loadStatus = useCallback(async (silent = false) => {
+    if (!silent) setLoading(true);
+    try {
+      const st = await api('status');
+      if (!mounted()) return st;
+      setStatus(st);
+      setLoadError(null);
+      return st;
+    } catch (err) {
+      if (!mounted()) return null;
+      if (!silent) setLoadError(err);
+      return null;
+    } finally {
+      if (mounted() && !silent) setLoading(false);
+    }
+  }, [mounted]);
+
+  useEffect(() => {
+    loadStatus(false);
+  }, [loadStatus]);
+
+  const remoteLoaded = !!(status && status.remote && status.remote.loaded);
+  const rows = useMemo(() => (status && Array.isArray(status.rows) ? status.rows : []), [status]);
+
+  useEffect(() => {
+    if (!status) return;
+    const loaded = !!(status.remote && status.remote.loaded);
+    setSelections((prev) => {
+      let changed = false;
+      const next = { ...prev };
+      for (const row of status.rows || []) {
+        if (!eligibleRow(row, loaded)) {
+          if (Object.prototype.hasOwnProperty.call(next, row.name)
+            && (next[row.name]?.config || next[row.name]?.data)) {
+            next[row.name] = { config: false, data: false };
+            changed = true;
+          }
+          continue;
+        }
+        if (!Object.prototype.hasOwnProperty.call(next, row.name)) {
+          next[row.name] = { config: true, data: true };
+          changed = true;
+        }
+      }
+      return changed ? next : prev;
+    });
+  }, [status]);
+
+  const runExclusive = useCallback(async (label, fn) => {
+    if (busyRef.current) return undefined;
+    busyRef.current = true;
+    setBusyLabel(label);
+    try {
+      return await fn();
+    } finally {
+      busyRef.current = false;
+      if (mounted()) setBusyLabel('');
+    }
+  }, [mounted]);
+
+  const executeAction = useCallback(async (payload, opts = {}) => {
+    try {
+      const res = await api('action', payload);
+      if (!mounted()) return res;
+      if (res && res.pending) {
+        if (res.status) setStatus(res.status);
+        setApproval({
+          pendingBuilds: Array.isArray(res.pendingBuilds) ? res.pendingBuilds : [],
+          payload,
+          opts,
+          busy: false,
+        });
+        return res;
+      }
+      if (res && res.status) setStatus(res.status);
+      else void loadStatus(true);
+      const summary = actionSummary(res);
+      if (summary) setResult(summary);
+      if (res && res.ok === false) {
+        addToast(errorText(t, res.error || { message: res.message }), 'error');
+        opts.onError?.(res);
+        return res;
+      }
+      if (res && res.restartRequired) addToast(t('restartRequired'), 'warn');
+      else if (res && res.application === 'overridden') addToast(t('operationResult') + ' · ' + (res.message || t('actionDone')), 'warn');
+      else addToast(t('actionDone'), 'success');
+      opts.onSuccess?.(res, payload);
+      return res;
+    } catch (err) {
+      if (!mounted()) return null;
+      setResult({
+        kind: 'error',
+        action: payload.action || null,
+        plugin: payload.plugin || null,
+        error: { code: err && err.code, message: errorText(t, err) },
+      });
+      addToast(errorText(t, err), 'error');
+      opts.onError?.(err);
+      return null;
+    }
+  }, [addToast, loadStatus, mounted, t]);
+
+  const runAction = useCallback((payload, opts = {}) => {
+    return runExclusive(`action:${payload && payload.action ? payload.action : 'action'}`, () => executeAction(payload, opts));
+  }, [executeAction, runExclusive]);
+
+  const approveBuilds = useCallback(async () => {
+    const current = approval;
+    if (!current) return;
+    setApproval({ ...current, busy: true });
+    await runExclusive('approve-builds', async () => {
+      const res = await executeAction(
+        { ...current.payload, approvedBuilds: current.pendingBuilds },
+        current.opts,
+      );
+      if (!mounted()) return;
+      if (res && res.pending) return; // executeAction stored the next pending state
+      setApproval(null);
+    });
+  }, [approval, executeAction, mounted, runExclusive]);
+
+  const rejectBuilds = useCallback(() => {
+    if (approval && approval.busy) return;
+    setApproval(null);
+  }, [approval]);
+
+  const doRefresh = useCallback(() => {
+    return runExclusive('refresh', async () => {
+      try {
+        const data = await api('refresh');
+        if (!mounted()) return;
+        if (data && data.status) setStatus(data.status);
+        else void loadStatus(true);
+        addToast(t('refreshDone'), 'success');
+      } catch (err) {
+        if (!mounted()) return;
+        addToast(errorText(t, err), 'error');
+      }
+    });
+  }, [addToast, loadStatus, mounted, runExclusive, t]);
+
+  const toggleSelection = useCallback((name, aspect, checked) => {
+    setSelections((prev) => ({
+      ...prev,
+      [name]: { config: false, data: false, ...(prev[name] || {}), [aspect]: !!checked },
+    }));
+  }, []);
+
+  const conflictRows = useMemo(() => {
+    return rows.filter((row) => {
+      const sel = selections[row.name] || {};
+      return (row.config && row.config.conflict && sel.config)
+        || (row.data && row.data.conflict && sel.data);
+    });
+  }, [rows, selections]);
+
+  const selectedCounts = useMemo(() => {
+    let config = 0;
+    let data = 0;
+    for (const row of rows) {
+      if (!eligibleRow(row, remoteLoaded)) continue;
+      const sel = selections[row.name] || {};
+      if (sel.config) config += 1;
+      if (sel.data) data += 1;
+    }
+    return { config, data };
+  }, [rows, selections, remoteLoaded]);
+
+  const remoteOnlyItems = useMemo(() => buildApplyItems(rows, selections, true), [rows, selections]);
+
+  const applyItems = useCallback(async (items) => {
+    if (!items || items.length === 0) {
+      addToast(t('nothingToApply'), 'info');
+      return;
+    }
+    await runExclusive('apply', async () => {
+      try {
+        const data = await api('apply', { items, passphrase: passphrase || '' });
+        if (!mounted()) return;
+        if (data && data.status) setStatus(data.status);
+        else void loadStatus(true);
+        const results = Array.isArray(data && data.results) ? data.results : [];
+        setResult({ kind: 'apply', results });
+        let failed = 0;
+        for (const r of results) {
+          for (const aspect of ['config', 'data']) {
+            const o = r && r[aspect];
+            if (o && (o.status === 'error' || r.error)) failed += 1;
+          }
+        }
+        if (failed === 0) addToast(t('applyDone'), 'success');
+        else addToast(t('applyPartial'), 'warn');
+      } catch (err) {
+        if (!mounted()) return;
+        setResult({ kind: 'error', error: { code: err && err.code, message: errorText(t, err) } });
+        addToast(errorText(t, err), 'error');
+      }
+    });
+  }, [addToast, loadStatus, mounted, passphrase, runExclusive, t]);
+
+  const onApplySelected = useCallback(() => {
+    if (conflictRows.length > 0) return;
+    const items = buildApplyItems(rows, selections, false);
+    void applyItems(items);
+  }, [applyItems, conflictRows.length, rows, selections]);
+
+  const onApplyRemoteOnly = useCallback(() => {
+    if (conflictRows.length > 0) return;
+    const items = buildApplyItems(rows, selections, true);
+    void applyItems(items);
+  }, [applyItems, conflictRows.length, rows, selections]);
+
+  const openDiff = useCallback((plugin, tab) => {
+    if (busyRef.current) return;
+    setModal({ type: 'diff', plugin, tab: tab === 'data' ? 'data' : 'config' });
+  }, []);
+
+  const onActionClick = useCallback((action, plugin) => {
+    if (busyRef.current) return;
+    if (action === 'remove') {
+      setRemoveError('');
+      setRemoveTarget(plugin);
+      return;
+    }
+    void runAction({ action, plugin });
+  }, [runAction]);
+
+  const onRemoveConfirm = useCallback(() => {
+    if (!removeTarget) return;
+    setRemoveError('');
+    void runAction({ action: 'remove', plugin: removeTarget }, {
+      onSuccess: () => setRemoveTarget(null),
+      onError: (err) => setRemoveError(errorText(t, err)),
+    });
+  }, [removeTarget, runAction, t]);
+
+  const onUploadDone = useCallback((res) => {
+    setModal(null);
+    if (res && res.status) setStatus(res.status);
+    else void loadStatus(true);
+    const head = (res && (res.upload?.head || res.head)) || null;
+    const noChanges = !!(res && (res.noChanges || res.upload?.noChanges));
+    if (noChanges) addToast(t('uploadedNoChanges'), 'success');
+    else addToast(t('uploaded', { head: shortHead(head) }), 'success');
+  }, [addToast, loadStatus, t]);
+
+  const onSettingsSaved = useCallback((data) => {
+    setModal(null);
+    if (data && Array.isArray(data.rows)) setStatus(data);
+    else void loadStatus(true);
+    addToast(t('saved'), 'success');
+  }, [addToast, loadStatus, t]);
+
+  const busy = !!busyLabel;
+  const settings = (status && status.settings) || {};
+  const git = (status && status.git) || {};
+  const summary = (status && status.summary) || {};
+  const secretSync = !!(status && status.secretSync && status.secretSync.enabled);
+  const rootClass = `dsh-sync-root${embedded ? ' dsh-sync-embedded' : ''}`;
+
+  return (
+    <div className={rootClass}>
+      <div className="dsh-sync-inner">
+        <div className="dsh-sync-header">
+          <div style={{ minWidth: 0 }}>
+            <h2 className="dsh-sync-title">{t('title')}</h2>
+            <p className="dsh-sync-subtitle">{t('subtitle')}</p>
+          </div>
+          <div className="dsh-sync-header-actions">
+            <button type="button" className="dsh-sync-btn is-primary" onClick={doRefresh} disabled={busy || loading}>
+              {busyLabel === 'refresh' ? <span className="dsh-sync-spinner" aria-hidden="true" /> : null}
+              {busyLabel === 'refresh' ? t('refreshing') : t('refresh')}
+            </button>
+            <button type="button" className="dsh-sync-btn" onClick={() => setModal({ type: 'upload' })} disabled={busy || loading || !status}>
+              {t('uploadButton')}
+            </button>
+            <button type="button" className="dsh-sync-btn" onClick={() => setModal({ type: 'settings' })} disabled={busy || loading || !status}>
+              {t('settings')}
+            </button>
+          </div>
+        </div>
+
+        {status ? (
+          <div className="dsh-sync-pills">
+            <span className="dsh-sync-pill">{t('gitUrl')}: <b className="dsh-sync-mono">{settings.gitUrl || '—'}</b></span>
+            <span className="dsh-sync-pill">profile: <b>{status.profile?.name || '—'}</b></span>
+            <span className="dsh-sync-pill">{t('branch')}: <b className="dsh-sync-mono">{settings.branch || '—'}</b></span>
+            <span className="dsh-sync-pill">{t('subdir')}: <b className="dsh-sync-mono">{settings.subdir || '—'}</b></span>
+            <span className="dsh-sync-pill">{t('head')}: <b className="dsh-sync-mono">{shortHead(git.head || git.remoteHead)}</b></span>
+            <span className="dsh-sync-pill">{t('lastRefresh')}: <b>{git.lastRefreshAt ? formatTime(git.lastRefreshAt) : t('never')}</b></span>
+            {git.error ? <span className="dsh-sync-pill is-error">{git.error.code || t('error')}: {String(git.error.message || '').slice(0, 120)}</span> : null}
+          </div>
+        ) : null}
+
+        {secretSync ? (
+          <div className="dsh-sync-passphrase">
+            <label htmlFor="dsh-sync-panel-pass" className="dsh-sync-hint" style={{ minWidth: 44 }}>{t('passphrase')}</label>
+            <input
+              id="dsh-sync-panel-pass"
+              className="dsh-sync-input"
+              type="password"
+              autoComplete="off"
+              spellCheck={false}
+              value={passphrase}
+              placeholder={t('passphrasePlaceholder')}
+              onChange={(e) => setPassphrase(e.target.value)}
+              disabled={busy}
+            />
+            <span className="dsh-sync-hint">{t('passphraseHint')}</span>
+          </div>
+        ) : null}
+
+        {loading && !status ? (
+          <div className="dsh-sync-loading"><span className="dsh-sync-spinner" aria-hidden="true" />{t('loading')}</div>
+        ) : null}
+
+        {loadError ? (
+          <div className="dsh-sync-notice is-danger" role="alert">
+            <div>
+              <div className="dsh-sync-notice-title">{t('loadFailed')}</div>
+              <div>{errorText(t, loadError)}</div>
+            </div>
+            <button type="button" className="dsh-sync-btn" onClick={() => loadStatus(false)}>{t('retry')}</button>
+          </div>
+        ) : null}
+
+        {status ? (
+          <>
+            <div className="dsh-sync-summary">
+              <StatCard label={t('sumConflicts')} value={summary.conflicts || 0} tone="danger" />
+              <StatCard label={t('sumVersionConflicts')} value={summary.versionConflicts || 0} tone="danger" />
+              <StatCard label={t('sumUpdatable')} value={summary.updatable || 0} tone="info" />
+              <StatCard label={t('sumRemoteOnly')} value={summary.remoteOnly || 0} tone="info" />
+              <StatCard label={t('sumEnabledMismatch')} value={summary.enabledMismatch || 0} tone="warn" />
+              <StatCard label={t('sumConfigUpdates')} value={summary.configRemoteChanged || 0} tone="info" />
+              <StatCard label={t('sumDataUpdates')} value={summary.dataRemoteChanged || 0} tone="info" />
+              <StatCard label={t('sumLocalPathOnly')} value={summary.localPathOnly || 0} />
+            </div>
+
+            {!remoteLoaded ? (
+              <div className="dsh-sync-notice is-info">
+                <div>
+                  <div className="dsh-sync-notice-title">{t('notLoaded')}</div>
+                  <div className="dsh-sync-hint">{t('notLoadedHint')}</div>
+                </div>
+                <button type="button" className="dsh-sync-btn is-primary" onClick={doRefresh} disabled={busy}>
+                  {t('refresh')}
+                </button>
+              </div>
+            ) : null}
+
+            {rows.length === 0 ? (
+              <div className="dsh-sync-notice">{t('noPlugins')}</div>
+            ) : (
+              <div className="dsh-sync-table-wrap">
+                <table className="dsh-sync-table">
+                  <thead>
+                    <tr>
+                      <th>{t('colPlugin')}</th>
+                      <th>{t('colVersionState')}</th>
+                      <th>{t('colConfig')}</th>
+                      <th>{t('colData')}</th>
+                      <th>{t('colActions')}</th>
+                      <th>{t('colSyncConfig')}</th>
+                      <th>{t('colSyncData')}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {rows.map((row) => (
+                      <PluginRow
+                        key={row.name}
+                        row={row}
+                        sel={selections[row.name]}
+                        remoteLoaded={remoteLoaded}
+                        busy={busy}
+                        onToggle={toggleSelection}
+                        onAction={onActionClick}
+                        onOpenDiff={openDiff}
+                        onRemoveRequest={(name) => {
+                          setRemoveError('');
+                          setRemoveTarget(name);
+                        }}
+                      />
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+
+            {result ? (
+              <div className="dsh-sync-result">
+                <b>{t('operationResult')}</b>
+                {result.kind === 'error' ? (
+                  <span className="is-warn">{result.error?.message || t('errorGeneric')}</span>
+                ) : null}
+                {result.kind === 'action' ? (
+                  <>
+                    {result.action ? <span>{result.action}{result.plugin ? ` · ${result.plugin}` : ''}</span> : null}
+                    {result.application ? <span>application: {result.application}</span> : null}
+                    {result.stage ? <span>stage: {result.stage}</span> : null}
+                    {result.target ? <span>target: {result.target}</span> : null}
+                    {result.version ? <span>version: {result.version}</span> : null}
+                    {result.backupDir ? <span>{t('backupDirNote', { path: result.backupDir })}</span> : null}
+                    {result.restartRequired ? <span className="is-warn">{t('restartRequired')}</span> : null}
+                    {result.error ? <span className="is-warn">{result.error.code || ''} {result.error.message || ''}</span> : null}
+                    {Array.isArray(result.warnings) && result.warnings.length > 0
+                      ? <span className="is-warn">{t('warnings')}: {result.warnings.join('; ')}</span>
+                      : null}
+                  </>
+                ) : null}
+                {result.kind === 'apply' ? (
+                  <>
+                    {result.results.length === 0 ? <span>{t('nothingToApply')}</span> : null}
+                    {result.results.map((r, i) => {
+                      const cfg = r.config ? `配置:${r.config.status}${r.config.reason ? `(${r.config.reason})` : ''}${r.config.error ? `:${r.config.error.code || r.config.error.message || ''}` : ''}` : '';
+                      const dat = r.data ? `数据:${r.data.status}${r.data.reason ? `(${r.data.reason})` : ''}${r.data.error ? `:${r.data.error.code || r.data.error.message || ''}` : ''}` : '';
+                      const backup = r.data && r.data.backupDir ? ` · ${t('backupDirNote', { path: r.data.backupDir })}` : '';
+                      const err = r.error ? ` · ${r.error.code || ''} ${r.error.message || ''}` : '';
+                      return (
+                        <span key={`${r.plugin}-${i}`} className={r.error || r.config?.status === 'error' || r.data?.status === 'error' ? 'is-warn' : undefined}>
+                          <b>{r.plugin}</b> {[cfg, dat].filter(Boolean).join(' / ')}{backup}{err}
+                        </span>
+                      );
+                    })}
+                  </>
+                ) : null}
+              </div>
+            ) : null}
+
+            <div className="dsh-sync-bottom">
+              <div className="dsh-sync-bottom-info">
+                <span>{t('selectedSummary', { config: selectedCounts.config, data: selectedCounts.data })}</span>
+                {conflictRows.length > 0 ? (
+                  <span className="dsh-sync-bottom-hint">{t('conflictHint', { count: conflictRows.length })}</span>
+                ) : null}
+              </div>
+              <div className="dsh-sync-bottom-actions">
+                <button
+                  type="button"
+                  className="dsh-sync-btn"
+                  onClick={onApplyRemoteOnly}
+                  disabled={busy || conflictRows.length > 0 || remoteOnlyItems.length === 0}
+                >
+                  {t('onlyRemoteUpdated')}
+                </button>
+                <button
+                  type="button"
+                  className="dsh-sync-btn is-primary"
+                  onClick={onApplySelected}
+                  disabled={busy || conflictRows.length > 0 || (selectedCounts.config === 0 && selectedCounts.data === 0)}
+                >
+                  {busyLabel === 'apply' ? <span className="dsh-sync-spinner" aria-hidden="true" /> : null}
+                  {busyLabel === 'apply' ? t('applying') : t('applySelected')}
+                </button>
+              </div>
+            </div>
+          </>
+        ) : null}
+      </div>
+
+      {modal && modal.type === 'settings' ? (
+        <SettingsModal status={status} onClose={() => { if (!busy) setModal(null); }} onSaved={onSettingsSaved} />
+      ) : null}
+
+      {modal && modal.type === 'diff' ? (
+        <DiffModal
+          plugin={modal.plugin}
+          initialTab={modal.tab}
+          passphrase={passphrase}
+          onPassphraseChange={setPassphrase}
+          syncSecrets={secretSync}
+          busy={busy}
+          onClose={() => { if (!busy) setModal(null); }}
+          runAction={runAction}
+          onChanged={() => { void loadStatus(true); }}
+        />
+      ) : null}
+
+      {modal && modal.type === 'upload' ? (
+        <UploadPreviewModal
+          status={status}
+          selected={selections}
+          passphrase={passphrase}
+          onPassphraseChange={setPassphrase}
+          onClose={() => { if (!busy) setModal(null); }}
+          onDone={onUploadDone}
+        />
+      ) : null}
+
+      {removeTarget ? (
+        <ConfirmModal
+          title={t('confirmRemoveTitle')}
+          message={t('confirmRemoveMessage', { name: removeTarget })}
+          confirmLabel={t('remove')}
+          danger
+          busy={busy}
+          error={removeError}
+          onConfirm={onRemoveConfirm}
+          onCancel={() => { if (!busy) setRemoveTarget(null); }}
+        />
+      ) : null}
+
+      {approval ? (
+        <BuildApprovalModal
+          pendingBuilds={approval.pendingBuilds}
+          busy={!!approval.busy || busy}
+          onApprove={approveBuilds}
+          onReject={rejectBuilds}
+        />
+      ) : null}
+
+      <ToastStack toasts={toasts} onDismiss={dismissToast} />
+    </div>
+  );
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Config Sync",
+    "description": "Manually sync your third-party DSH plugins, their configuration overrides and private data directories across machines through an SSH Git repository. Nothing syncs automatically; you pull, compare and apply or upload explicitly."
+  }
+}

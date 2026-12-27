@@ -1,0 +1,111 @@
+# DSH 配置同步（`@liuwei8nn1/dsh-config-sync`）
+
+一个 DeepSeek Harness（DSH）插件：通过**你自己控制的 SSH Git 仓库**，在多台机器之间手动同步**第三方插件的安装清单、插件配置覆盖项与插件数据目录**。
+
+> 定位：只同步第三方插件的“可携带”部分。不读写 `cordis.patch.yml` 等 profile 其它文件，不自动同步会话/工作区，也不内置任何后台定时任务；所有变更都由你在界面里点击并确认。
+
+## 功能
+
+- **插件清单同步**：包名、已安装版本、原始安装 spec、来源类型（registry / git）与启用状态。
+- **配置同步**：读取 `configEditor` 的配置覆盖项并生成脱敏快照；支持字段级三方比较、差异查看、逐字段/整侧合并，以及版本不一致时的显式处理（升级并应用 / 使用远程配置 / 保留本机配置）。
+- **数据目录同步**：捕获插件在 `~/.dsh/<plugin-data-dir>` 下的私有数据（排除 `node_modules`、`.git`、日志、缓存、符号链接等），支持文本文件的逐行 diff 与合并编辑；写入前自动备份到本插件数据目录。
+- **密钥与加密**：密钥字段与密钥文件默认**绝不明文上传**（公开 JSON/文件里只写隐藏标记或直接不包含）。开启“加密同步密钥”并提供口令后，使用 `scrypt + AES-256-GCM` 信封加密上传，信封 AAD 绑定用途与插件名；口令只存在当前页面内存里，不落盘。
+- **可撤销的冲突处理**：冲突项不会在普通“应用所选”里静默覆盖，必须打开差异弹窗显式选择；有未解决冲突时应用按钮禁用并提示。
+- **构建批准**：底层插件管理器返回 `pendingBuilds` 时不自动重试，弹窗展示待批准的构建脚本，由你批准后重试或取消。
+- **双入口**：侧边栏底部入口（`sidebar.footer.action`）与内置插件页标签（`plugins.tab`，当插件管理器存在时显示）。
+
+## 设置
+
+在面板右上角“设置”中配置：
+
+| 字段 | 说明 |
+| --- | --- |
+| `gitUrl` | **必填，仅支持 SSH 形式**：`git@host:path` 或 `ssh://…`；拒绝 http(s)/file/本地路径、前导 `-` 与空白字符 |
+| `branch` | 同步分支（默认 `main`），做 Git 分支名合法性校验 |
+| `subdir` | 仓库内子目录（默认 `dsh-sync`），仅允许相对路径且禁止 `..`、`.git` |
+| `sshKeyPath` | 可选，SSH 私钥绝对路径（支持 `~` 展开）；命令中只读使用，`BatchMode=yes`，不会弹出交互提示 |
+| `cacheDir` | 可选，Git 缓存目录；不能指向 DSH home 本身或当前 profile 目录内 |
+| `syncSecrets` | 是否启用“加密同步密钥”（默认关闭） |
+
+保存设置前会经 `normalizeSettings` 校验并丢弃未知字段；`passphrase` 永远不会被保存。
+
+### 配置 Gitee SSH 仓库
+
+1. 准备一个空的私有仓库（如 `git@gitee.com:<user>/data-sync.git`）和可用的 SSH Key（例如 `~/.ssh/id_ed25519`）。
+2. 在设置里填入上面的 `gitUrl`、`branch`、`subdir` 与 `sshKeyPath`，保存。
+3. 点击“拉取远程”：首次会克隆到 `cacheDir`（或插件数据目录下的 `repo`），之后每次强制更新到远程分支的最新提交。
+
+> 插件本身不生成 SSH Key、不做交互式登录；`sshKeyPath` 留空时使用系统 ssh-agent / 默认身份。
+
+## 日常流程
+
+1. **拉取远程**：获取远程快照并对比本机。
+2. **查看状态**：顶部统计冲突、版本冲突、可升级、仅远程、启停不一致、配置/数据更新等我；表格逐插件列出配置/数据状态与可执行操作（安装、升级、启停、卸载、查看差异）。
+3. **查看差异**（配置 / 数据标签页）：字段级或逐行 diff；可整侧选择，也可逐字段/逐文件合并；密钥值只展示脱敏标记。
+4. **应用所选**：底部勾选要同步的方面，点击“应用所选”；或点击“仅应用远程有更新的项”自动缩小到 `remote-changed` / `diverged` 的项。冲突行不会在此被覆盖。
+5. **上传本机…**：先预览会新增/修改/删除哪些远程内容，再确认上传；预览与实际上传之间会校验 `expectedHead`，远程被别人更新时拒绝覆盖。
+6. **安装/升级/启停/卸载**：行上的操作按钮直接调用 DSH 插件管理器；卸载不会删除 `~/.dsh/<plugin>` 数据目录。
+
+## 本地安装与开发
+
+```bash
+npm install
+npm run build        # 生成 client.js（esbuild 打包 src/client，包装为 DSH __ModuleLoader__ 模块）
+npm run build:check  # 校验 client.js 与源码一致
+npm run check        # 校验 package.json、locale、cordis.patch.yml、语法、i18n key 对齐、client.js 包装
+npm test             # node --test，含本地 bare Git 仓库端到端测试（约 1 分钟）
+```
+
+在 DSH 插件管理器中从本地目录安装（或把仓库打包后安装）。插件入口：
+
+- 宿主：`index.js` → `lib/routes.js` → `lib/service.js`，通过 `ctx.webServer.register({ kind: 'prefix', path: '/dsh-config-sync/api' })` 注册 API；
+- 客户端：`client.js`（由 `src/client/index.jsx` 构建），注册 `sidebar.footer.action`、`main`、`plugins.tab` 三个槽位以及 `dshConfigSync` 语言包。
+
+### 目录结构
+
+```
+index.js                 宿主入口：读取 profileContext、创建 service、注册 API
+lib/
+  constants.js           常量与默认设置
+  util.js                错误、规范化 JSON、设置/路径校验、互斥锁
+  secrets.js             密钥识别、配置脱敏、AES-256-GCM 信封
+  diff.js                JSON Pointer、JSON 三方 diff、LCS 行 diff
+  compare.js             SemVer、配置/数据三方状态、插件行与汇总
+  snapshot.js            本机快照：插件清单、配置、数据目录采集
+  store.js               远程快照读写（仓库布局）、本地状态（baseline/device/last）
+  git.js                 Git CLI 安全封装（SSH 限制、路径防穿越、提交与推送）
+  actions.js             安装/卸载/升级/启停、配置应用/合并、数据应用与备份
+  service.js             状态、刷新、上传预览/上传、diff、批量应用、单插件操作、设置
+  routes.js              HTTP 路由：同源校验、16 MiB body 上限、错误映射
+src/client/              界面源码（React，构建为 client.js）
+  index.jsx              槽位与语言包注册
+  components/            SyncPanel、PluginRow、DiffModal、SettingsModal、上传预览、构建批准弹窗等
+locale/                  zh.json / en.json 插件元信息
+scripts/                 build-client.mjs、check.mjs
+test/                    node:test 测试（util、secrets、diff/compare、git、actions、service、routes、snapshot/store、client bundle）
+```
+
+## HTTP API
+
+全部为同源 `POST` JSON，位于 `/dsh-config-sync/api` 下：
+
+| 路由 | 作用 |
+| --- | --- |
+| `status` | 当前设置、本机/远程对比行与汇总 |
+| `refresh` | 拉取远程分支并返回最新状态 |
+| `settings` | 校验并保存设置（不接收 passphrase） |
+| `diff` | 单个插件的配置/数据差异（可带口令解密密钥哈希） |
+| `upload/preview` | 上传前预览变化与警告 |
+| `upload` | 以 `expectedHead` 做乐观并发校验，写入并推送 |
+| `action` | `install` / `remove` / `upgrade` / `set-enabled` / `resolve-config` / `resolve-version` 等 |
+| `apply` | 按勾选项批量应用配置/数据 |
+
+安全约束：仅接受 `Origin` 与 `Host` 一致的请求；请求体上限 16 MiB；错误响应不包含堆栈；`bad-passphrase` 不会在日志中输出口令；SSH Git 地址与路径穿越在设置层和 Git 层双重校验；仓库写入路径拒绝符号链接。
+
+## 已知限制
+
+- 不自动执行 `git push` 之外的任何远程操作，也不做定时同步。
+- 不处理 `!!js` 等不可序列化配置（标记为 `unsyncable`，不会上传/应用）。
+- 二进制与加密数据文件只能整侧选择（本机/远程），不支持行级合并。
+- 本机路径依赖插件（`link:`/`file:`/绝对路径）仅作为“本机专用”展示，不同步、不可卸载。
+- 未在真实 DSH 桌面端进行界面回归前，请先在测试 profile 中验证；仓库内的自动化测试覆盖了宿主逻辑、API 路由、Git 流程与客户端 bundle 的槽位注册。
