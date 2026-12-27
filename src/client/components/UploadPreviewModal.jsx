@@ -45,7 +45,7 @@ export function UploadPreviewModal({ passphrase, onClose, onDone }) {
       setError(err);
       setPhase('error');
     }
-  }, [selected]);
+  }, []);
 
   useEffect(() => {
     runPreview(passphrase);

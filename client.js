@@ -1810,7 +1810,7 @@ function UploadPreviewModal({ passphrase, onClose, onDone }) {
       setError(err);
       setPhase("error");
     }
-  }, [selected]);
+  }, []);
   (0, import_react6.useEffect)(() => {
     runPreview(passphrase);
   }, []);
