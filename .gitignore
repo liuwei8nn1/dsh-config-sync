@@ -1,3 +1,13 @@
 node_modules/
 *.tgz
 *.log
+
+# local dev / tooling artifacts
+.dsh-acl-recovery/
+.memsearch/
+.openidea/
+.tmp-*.ps1
+.tmp-*.js
+
+# build output is committed (client.js is the dist entry); ignore stale ones
+# nothing extra

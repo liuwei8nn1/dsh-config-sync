@@ -5,6 +5,7 @@ import { DICTS, NS, resolveLang, translate } from './i18n.js';
 import { STYLES } from './styles.js';
 
 export const PANEL_ID = 'dsh-config-sync';
+export const PLUGINS_PAGE = 'plugins';
 export const inject = ['slots', 'locale'];
 
 function report(what, error) {
@@ -92,7 +93,7 @@ function SyncIcon({ size = 18 }) {
   );
 }
 
-function makeSidebarAction(ctx, t, selectPanel) {
+function makeSidebarAction(ctx, t, openPluginsPanel) {
   return function SidebarAction(props) {
     useLocaleRevision(ctx);
     const wide = !!props?.wide;
@@ -104,7 +105,10 @@ function makeSidebarAction(ctx, t, selectPanel) {
         title={label}
         aria-label={label}
         onClick={() => {
-          try { selectPanel(PANEL_ID); } catch (error) { report('open panel', error); }
+          // On this DSH version, plugin-registered 'main' panel keys are not
+          // selectable by layout.selectPanel; the reliable entry is the
+          // plugins-page tab. Selecting the plugin page tab surfaces it.
+          try { openPluginsPanel(); } catch (error) { report('open panel', error); }
         }}
       >
         <span className="dsh-sync-footer-icon"><SyncIcon size={wide ? 18 : 20} /></span>
@@ -157,10 +161,18 @@ export function apply(ctx) {
     report('style injection', error);
   }
 
-  let selectPanel = () => {};
+  let openPluginsPanel = () => {};
   try {
     const scope = ctx.inject(['layout'], (scoped) => {
-      selectPanel = (panelId) => scoped.layout.selectPanel(panelId);
+      const layout = scoped.layout;
+      openPluginsPanel = () => {
+        // Open the plugins page first; the plugins.tab slot we register
+        // below shows the sync panel there. Fall back to selectPanel if
+        // the layout API differs in this host version.
+        if (typeof layout.selectPanel === 'function') {
+          layout.selectPanel(PLUGINS_PAGE);
+        }
+      };
     });
     ctx.effect(() => scope, 'dsh-config-sync: layout');
   } catch (error) {
@@ -169,7 +181,7 @@ export function apply(ctx) {
 
   const Panel = makePanel(ctx, t, false);
   const EmbeddedPanel = makePanel(ctx, t, true);
-  const SidebarAction = makeSidebarAction(ctx, t, selectPanel);
+  const SidebarAction = makeSidebarAction(ctx, t, openPluginsPanel);
 
   // Sidebar footer entry (expanded + collapsed rail).
   try {

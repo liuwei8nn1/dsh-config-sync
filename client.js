@@ -25,6 +25,7 @@ var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: tru
 var index_exports = {};
 __export(index_exports, {
   PANEL_ID: () => PANEL_ID,
+  PLUGINS_PAGE: () => PLUGINS_PAGE,
   apply: () => apply,
   inject: () => inject
 });
@@ -2563,6 +2564,7 @@ button.dsh-sync-badge:hover { filter: brightness(1.08); }
 // src/client/index.jsx
 var import_jsx_runtime11 = require("react/jsx-runtime");
 var PANEL_ID = "dsh-config-sync";
+var PLUGINS_PAGE = "plugins";
 var inject = ["slots", "locale"];
 function report(what, error) {
   try {
@@ -2649,7 +2651,7 @@ function SyncIcon({ size = 18 }) {
     }
   );
 }
-function makeSidebarAction(ctx, t, selectPanel) {
+function makeSidebarAction(ctx, t, openPluginsPanel) {
   return function SidebarAction(props) {
     useLocaleRevision(ctx);
     const wide = !!props?.wide;
@@ -2663,7 +2665,7 @@ function makeSidebarAction(ctx, t, selectPanel) {
         "aria-label": label,
         onClick: () => {
           try {
-            selectPanel(PANEL_ID);
+            openPluginsPanel();
           } catch (error) {
             report("open panel", error);
           }
@@ -2716,11 +2718,16 @@ function apply(ctx) {
   } catch (error) {
     report("style injection", error);
   }
-  let selectPanel = () => {
+  let openPluginsPanel = () => {
   };
   try {
     const scope = ctx.inject(["layout"], (scoped) => {
-      selectPanel = (panelId) => scoped.layout.selectPanel(panelId);
+      const layout = scoped.layout;
+      openPluginsPanel = () => {
+        if (typeof layout.selectPanel === "function") {
+          layout.selectPanel(PLUGINS_PAGE);
+        }
+      };
     });
     ctx.effect(() => scope, "dsh-config-sync: layout");
   } catch (error) {
@@ -2728,7 +2735,7 @@ function apply(ctx) {
   }
   const Panel = makePanel(ctx, t, false);
   const EmbeddedPanel = makePanel(ctx, t, true);
-  const SidebarAction = makeSidebarAction(ctx, t, selectPanel);
+  const SidebarAction = makeSidebarAction(ctx, t, openPluginsPanel);
   try {
     ctx.slots.inject("sidebar.footer.action", () => ctx.slots.register({
       name: "sidebar.footer.action",

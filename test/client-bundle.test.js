@@ -93,6 +93,7 @@ test('client.js loads through __ModuleLoader__ and apply registers dictionaries,
   assert.equal(typeof exports.apply, 'function');
   assert.equal(JSON.stringify(Array.from(exports.inject)), JSON.stringify(['slots', 'locale']));
   assert.equal(exports.PANEL_ID, 'dsh-config-sync');
+  assert.equal(exports.PLUGINS_PAGE, 'plugins');
 
   const fake = makeFakeCtx();
   const appended = [];
@@ -151,7 +152,9 @@ test('client.js loads through __ModuleLoader__ and apply registers dictionaries,
   assert.equal(tree.props.title, '配置同步');
   assert.equal(tree.props.children.length, 2);
   tree.props.onClick();
-  assert.deepEqual(fake.layoutCalls, ['dsh-config-sync']);
+  // The footer entry opens the plugins page (the host main registry has no
+  // plugin key yet); our plugins.tab then surfaces the sync panel there.
+  assert.deepEqual(fake.layoutCalls, [exports.PLUGINS_PAGE]);
   // collapsed rail variant renders without label text
   const rail = Sidebar({ wide: false });
   assert.equal(rail.props.children.filter(Boolean).length, 1);
