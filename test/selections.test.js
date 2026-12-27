@@ -1,8 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import path from 'node:path';
 import { mkTemp, rmDir, initProfileEnv, makePluginManager, makeConfigEditor, makeService } from './helpers.js';
-import { readSelections, writeSelections, cleanSelectionMap } from '../lib/store.js';
+import {
+  readSelections, writeSelections, cleanSelectionMap, readStoredPassphrase, writeStoredPassphrase,
+} from '../lib/store.js';
 
 test('cleanSelectionMap keeps only true config/data flags and never stores data for setting sources', () => {
   const out = cleanSelectionMap({
@@ -73,6 +76,50 @@ test('service saveSelections persists apply/upload picks and returns them in sta
 
     await assert.rejects(() => svc.saveSelections({ scope: 'nope', selections: {} }), (e) => e.code === 'invalid-request');
     await assert.rejects(() => svc.saveSelections({ scope: 'apply', selections: null }), (e) => e.code === 'invalid-request');
+  } finally {
+    rmDir(base);
+  }
+});
+
+test('stored passphrase is local-only, clears with empty string, and is not exposed in status', async () => {
+  const base = mkTemp('passphrase-store-');
+  try {
+    const env = initProfileEnv(path.join(base, 'env'));
+    const stateDir = path.join(env.dshHome, 'dsh-config-sync', 'state');
+    assert.equal(readStoredPassphrase(stateDir), '');
+
+    writeStoredPassphrase(stateDir, 's3cret-pass');
+    assert.equal(readStoredPassphrase(stateDir), 's3cret-pass');
+    const passFile = path.join(stateDir, 'passphrase.json');
+    assert.equal(fs.existsSync(passFile), true);
+
+    const rows = [];
+    const svc = makeService(env, {
+      pluginManager: () => makePluginManager([]),
+      configEditor: () => makeConfigEditor(rows),
+    });
+    assert.deepEqual(await svc.passphraseAction({ action: 'get' }), { passphrase: 's3cret-pass' });
+    const st = await svc.status();
+    assert.equal(JSON.stringify(st).includes('s3cret-pass'), false);
+    assert.equal(Object.prototype.hasOwnProperty.call(st.settings, 'passphrase'), false);
+
+    // A fresh service instance (plugin restart / DSH restart) restores the saved passphrase.
+    const svc2 = makeService(env, {
+      pluginManager: () => makePluginManager([]),
+      configEditor: () => makeConfigEditor(rows),
+    });
+    assert.deepEqual(await svc2.passphraseAction({ action: 'get' }), { passphrase: 's3cret-pass' });
+
+    assert.deepEqual(await svc2.passphraseAction({ action: 'set', passphrase: '' }), { passphraseSet: false });
+    assert.equal(fs.existsSync(passFile), false);
+    assert.deepEqual(await svc2.passphraseAction({ action: 'get' }), { passphrase: '' });
+    assert.deepEqual(await svc2.passphraseAction({ action: 'clear' }), { passphraseSet: false });
+    await assert.rejects(() => svc2.passphraseAction({ action: 'bogus' }), (e) => e.code === 'invalid-request');
+
+    // Corrupt local file is treated as unset instead of crashing startup.
+    fs.mkdirSync(stateDir, { recursive: true });
+    fs.writeFileSync(passFile, '{bad json');
+    assert.equal(readStoredPassphrase(stateDir), '');
   } finally {
     rmDir(base);
   }

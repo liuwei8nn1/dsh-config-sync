@@ -112,6 +112,13 @@ export function SyncPanel({ embedded = false }) {
   const uploadSavedJsonRef = useRef('{}');
   const applySaveChainRef = useRef(Promise.resolve());
   const uploadSaveChainRef = useRef(Promise.resolve());
+  const passphraseRef = useRef('');
+  const passphraseHydratedRef = useRef(false);
+  const passphraseDirtyRef = useRef(false);
+  const passphraseSavedRef = useRef('');
+  const passphraseTimerRef = useRef(null);
+  const passphraseSaveChainRef = useRef(Promise.resolve());
+  passphraseRef.current = passphrase;
   const [toasts, setToasts] = useState([]);
   const toastSeq = useRef(0);
   const [result, setResult] = useState(null);
@@ -125,6 +132,84 @@ export function SyncPanel({ embedded = false }) {
   useEffect(() => {
     aliveRef.current = true;
     return () => { aliveRef.current = false; };
+  }, []);
+
+  const commitPassphrase = useCallback(async () => {
+    if (passphraseTimerRef.current) {
+      clearTimeout(passphraseTimerRef.current);
+      passphraseTimerRef.current = null;
+    }
+    if (!passphraseHydratedRef.current) return;
+    const value = passphraseRef.current || '';
+    if (!passphraseDirtyRef.current || value === passphraseSavedRef.current) return;
+    passphraseDirtyRef.current = false;
+    passphraseSavedRef.current = value;
+    const run = passphraseSaveChainRef.current
+      .catch(() => {})
+      .then(() => api('passphrase', { action: 'set', passphrase: value }));
+    passphraseSaveChainRef.current = run.catch(() => {});
+    try {
+      await run;
+    } catch (err) {
+      passphraseSavedRef.current = null;
+      passphraseDirtyRef.current = true;
+      throw err;
+    }
+  }, []);
+
+  const schedulePassphraseCommit = useCallback(() => {
+    if (passphraseTimerRef.current) clearTimeout(passphraseTimerRef.current);
+    passphraseTimerRef.current = setTimeout(() => {
+      passphraseTimerRef.current = null;
+      void commitPassphrase().catch(() => {});
+    }, 350);
+  }, [commitPassphrase]);
+
+  const handlePassphraseChange = useCallback((value) => {
+    passphraseDirtyRef.current = true;
+    setPassphrase(value);
+    passphraseRef.current = value;
+    if (passphraseHydratedRef.current) schedulePassphraseCommit();
+  }, [schedulePassphraseCommit]);
+
+  // Restore the locally saved passphrase (state/passphrase.json) on mount.
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      try {
+        const data = await api('passphrase', { action: 'get' });
+        if (!active) return;
+        const saved = data && typeof data.passphrase === 'string' ? data.passphrase : '';
+        passphraseSavedRef.current = saved;
+        passphraseHydratedRef.current = true;
+        if (passphraseDirtyRef.current) {
+          schedulePassphraseCommit();
+        } else if (saved) {
+          passphraseRef.current = saved;
+          setPassphrase(saved);
+        }
+      } catch {
+        if (active) passphraseHydratedRef.current = true;
+      }
+    })();
+    return () => { active = false; };
+  }, [schedulePassphraseCommit]);
+
+  // Flush an unsaved passphrase edit when the panel unmounts (leaving the settings section).
+  useEffect(() => () => {
+    if (passphraseTimerRef.current) {
+      clearTimeout(passphraseTimerRef.current);
+      passphraseTimerRef.current = null;
+    }
+    if (!passphraseDirtyRef.current) return;
+    const value = passphraseRef.current || '';
+    if (value === passphraseSavedRef.current) return;
+    passphraseDirtyRef.current = false;
+    passphraseSavedRef.current = value;
+    void passphraseSaveChainRef.current
+      .catch(() => {})
+      .then(() => api('passphrase', { action: 'set', passphrase: value }))
+      .catch(() => {});
   }, []);
 
   const dismissToast = useCallback((id) => {
@@ -743,7 +828,8 @@ export function SyncPanel({ embedded = false }) {
         <SettingsModal
           status={status}
           passphrase={passphrase}
-          onPassphraseChange={setPassphrase}
+          onPassphraseChange={handlePassphraseChange}
+          onPassphraseCommit={commitPassphrase}
           onClose={() => { if (!busy) setModal(null); }}
           onSaved={onSettingsSaved}
         />

@@ -13,7 +13,7 @@
   - **存储域设置**：已适配 `@miorin/dsh-acp-agents` 的 `~/.dsh/storages/acp_settings.json`（仅同步 `tables.settings.overrides`，保留 `unit/version` 等骨架）。复用配置字段级比较/合并/脱敏/口令加密；写入前备份原文件并校验采集时哈希，写入后明确提示**需完全退出并重开 DSH 生效**。
   - 设置项独立勾选（默认不勾选）、独立上传选择，未勾选不参与冲突统计；`~/.dsh/.credentials.yaml` 暂不同步。
 - **数据目录同步**：捕获插件在 `~/.dsh/<plugin-data-dir>` 下的私有数据（排除 `node_modules`、`.git`、日志、缓存、符号链接等），支持文本文件的逐行 diff 与合并编辑；写入前自动备份到本插件数据目录。
-- **密钥与加密**：采用**字段级/文件级加密**——配置里只加密识别出的密钥字段（存入 `secrets` 信封），公开配置保持明文 JSON；数据目录里只加密密钥类文件，公开文件保持明文。默认绝不明文上传密钥；开启“加密同步密钥”并配置口令后使用 `scrypt + AES-256-GCM` 信封加密，AAD 绑定用途与插件名。口令只需在「设置」里配置一次，所有插件与差异/上传/应用共用；只保存在当前会话内存，不落盘。
+- **密钥与加密**：采用**字段级/文件级加密**——配置里只加密识别出的密钥字段（存入 `secrets` 信封），公开配置保持明文 JSON；数据目录里只加密密钥类文件，公开文件保持明文。默认绝不明文上传密钥；开启“加密同步密钥”并配置口令后使用 `scrypt + AES-256-GCM` 信封加密，AAD 绑定用途与插件名。口令只需在「设置」里配置一次，所有插件与差异/上传/应用共用；口令自动保存在本机插件状态文件 `~/.dsh/dsh-config-sync/state/passphrase.json`（不进入插件清单、配置快照或 Git），重启 DSH 后自动恢复，清空输入框即删除已保存口令。
 - **可撤销的冲突处理**：冲突项不会在普通“应用所选”里静默覆盖，必须打开差异弹窗显式选择；有未解决冲突时应用按钮禁用并提示。
 - **构建批准**：底层插件管理器返回 `pendingBuilds` 时不自动重试，弹窗展示待批准的构建脚本，由你批准后重试或取消。
 - **设置入口**：在 DSH「设置」中注册一个“配置同步”分区（`settings.section`），打开即可使用全部功能。
@@ -30,7 +30,7 @@
 | `sshKeyPath` | 可选，SSH 私钥绝对路径（支持 `~` 展开）；命令中只读使用，`BatchMode=yes`，不会弹出交互提示 |
 | `cacheDir` | 可选，Git 缓存目录；不能指向 DSH home 本身或当前 profile 目录内 |
 | `syncSecrets` | 是否启用“加密同步密钥”（默认关闭） |
-| 加密口令（仅会话内存） | 只需在此配置一次，所有插件的加密上传、解密对比与应用共用；不随设置保存、不落盘，重启 DSH 后需重新输入 |
+| 加密口令（自动保存本机） | 只需在此配置一次，所有插件的加密上传、解密对比与应用共用；自动保存到本机插件状态文件 `state/passphrase.json`（不随设置保存、不进插件清单/配置快照/Git、不写日志），重启 DSH 后自动恢复；清空输入框即删除 |
 
 保存设置前会经 `normalizeSettings` 校验并丢弃未知字段；`passphrase` 永远不会被保存。
 
@@ -80,7 +80,7 @@ lib/
   compare.js             SemVer、配置/数据三方状态、插件行与汇总
   snapshot.js            本机快照：插件清单、配置、数据目录、DSH 设置采集
   settings.js            独立设置源：DSH 内置设置与存储域设置（acp_settings）的采集、比较、应用/合并与重启提示
-  store.js               远程快照读写（仓库布局，含 settings/）、本地状态（baseline/device/last/selections）
+  store.js               远程快照读写（仓库布局，含 settings/）、本地状态（baseline/device/last/selections/passphrase）
   git.js                 Git CLI 安全封装（SSH 限制、路径防穿越、提交与推送）
   actions.js             安装/卸载/升级/启停、配置应用/合并、数据应用与备份
   service.js             状态、刷新、上传预览/上传、diff、批量应用、单插件操作、设置
@@ -103,6 +103,7 @@ test/                    node:test 测试（util、secrets、diff/compare、git�
 | `refresh` | 拉取远程分支并返回最新状态 |
 | `settings` | 校验并保存设置（不接收 passphrase） |
 | `selections` | 保存主界面（`scope: "apply"`）或上传弹窗（`scope: "upload"`）的勾选状态到 `state/selections.json` |
+| `passphrase` | 读取（`action: "get"`）、保存（`action: "set"`）或清除（`action: "clear"`）本机口令文件 `state/passphrase.json` |
 | `diff` | 单个插件（`plugin`）或单个 DSH 设置源（`source`）的配置/数据差异（可带口令解密密钥哈希） |
 | `upload/preview` | 上传前预览变化与警告（choices 含插件与 `source:` 设置源） |
 | `upload` | 以 `expectedHead` 做乐观并发校验，写入并推送 |
@@ -114,6 +115,7 @@ test/                    node:test 测试（util、secrets、diff/compare、git�
 ## 已知限制
 
 - 不自动执行 `git push` 之外的任何远程操作，也不做定时同步。
+- **本插件自身（`@liuwei8nn1/dsh-config-sync` / 数据目录 `dsh-config-sync`）不会被采集、列出、勾选或同步其配置与数据**；无论本机是本地目录安装还是发布后的 registry 安装，都不会出现在插件清单中，因此插件的配置与数据不会进入 Git。
 - 不处理 `!!js` 等不可序列化配置（标记为 `unsyncable`，不会上传/应用）。
 - 插件配置同步只覆盖 profile 的配置覆盖项；写入 DSH storage 域的插件设置只有已适配的“存储域设置源”才同步（当前为 `@miorin/dsh-acp-agents` 的 `~/.dsh/storages/acp_settings.json`，仅同步 `tables.settings.overrides`）。其他 storage 文件（如 `mcp_connector.json`、`cua_permissions_*.json`、`acp_agents_activity/`）、`~/.dsh` 根的零散状态文件和 `~/.dsh/.credentials.yaml` 暂不同步。
 - 写入 `acp_settings.json` 需要**完全退出并重开 DSH** 才能生效；重启前请不要在 ACP Agents 设置面板中保存，否则内存旧值可能覆盖外部写入。写入前会备份原文件到本插件数据目录的 `backups/`。

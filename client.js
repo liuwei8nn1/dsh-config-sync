@@ -230,11 +230,11 @@ var zh = {
   secretFileNote: "\u5BC6\u94A5\u6587\u4EF6\u5185\u5BB9\u5DF2\u9690\u85CF\uFF0C\u53EA\u80FD\u6574\u4FA7\u9009\u62E9\u672C\u673A\u6216\u8FDC\u7A0B\uFF1B\u9009\u62E9\u8FDC\u7A0B\u9700\u8981\u53E3\u4EE4\u3002",
   lockedNote: "\u8FDC\u7A0B\u6587\u4EF6\u5DF2\u52A0\u5BC6\uFF1B\u89E3\u5BC6\u540E\u53EF\u505A\u660E\u6587\u5BF9\u6BD4\u5E76\u5E94\u7528\uFF0C\u672A\u89E3\u5BC6\u65F6\u4ECD\u4F1A\u663E\u793A\u5BC6\u6587\u6307\u7EB9\u4E0E\u6587\u4EF6\u5143\u6570\u636E\u3002",
   passphrase: "\u53E3\u4EE4",
-  passphrasePlaceholder: "\u4EC5\u672C\u6B21\u4F1A\u8BDD\u5185\u5B58\uFF0C\u4E0D\u4FDD\u5B58",
-  passphraseHint: "\u53E3\u4EE4\u53EA\u4FDD\u5B58\u5728\u5F53\u524D\u4F1A\u8BDD\u5185\u5B58\u4E2D\uFF0C\u968F\u8BF7\u6C42\u53D1\u9001\uFF1B\u4E0D\u4F1A\u5199\u5165\u78C1\u76D8\u3001\u65E5\u5FD7\u6216 Git\u3002\u53EA\u9700\u5728\u201C\u8BBE\u7F6E\u201D\u91CC\u914D\u7F6E\u4E00\u6B21\uFF0C\u6240\u6709\u63D2\u4EF6\u4E0E\u5DEE\u5F02/\u4E0A\u4F20/\u5E94\u7528\u5171\u7528\u3002",
+  passphrasePlaceholder: "\u8F93\u5165\u540E\u81EA\u52A8\u4FDD\u5B58\u5728\u672C\u673A\uFF0C\u91CD\u542F\u81EA\u52A8\u6062\u590D",
+  passphraseHint: "\u53E3\u4EE4\u81EA\u52A8\u4FDD\u5B58\u5728\u672C\u673A\u63D2\u4EF6\u72B6\u6001\u76EE\u5F55\uFF08\u4EC5\u672C\u673A\u4F7F\u7528\uFF0C\u4E0D\u8FDB\u5165\u63D2\u4EF6\u6E05\u5355\u3001\u914D\u7F6E\u5FEB\u7167\u6216 Git\uFF09\uFF0C\u91CD\u542F DSH \u540E\u81EA\u52A8\u6062\u590D\uFF1B\u53EA\u9700\u5728\u201C\u8BBE\u7F6E\u201D\u91CC\u914D\u7F6E\u4E00\u6B21\uFF0C\u6240\u6709\u63D2\u4EF6\u4E0E\u5DEE\u5F02/\u4E0A\u4F20/\u5E94\u7528\u5171\u7528\u3002",
   passphraseSet: "\u5DF2\u8BBE\u7F6E",
   passphraseUnset: "\u672A\u8BBE\u7F6E",
-  passphraseInSettingsHint: "\u53EA\u9700\u5728\u8FD9\u91CC\u914D\u7F6E\u4E00\u6B21\uFF1A\u6240\u6709\u63D2\u4EF6\u7684\u52A0\u5BC6\u4E0A\u4F20\u3001\u89E3\u5BC6\u5BF9\u6BD4\u4E0E\u5E94\u7528\u5171\u7528\u8FD9\u540C\u4E00\u4E2A\u53E3\u4EE4\u3002\u53E3\u4EE4\u4EC5\u4FDD\u5B58\u5728\u5F53\u524D\u4F1A\u8BDD\u5185\u5B58\u4E2D\uFF0C\u91CD\u542F DSH \u540E\u9700\u91CD\u65B0\u8F93\u5165\uFF0C\u4E0D\u4F1A\u5199\u5165\u78C1\u76D8\u3001\u65E5\u5FD7\u6216 Git\u3002",
+  passphraseInSettingsHint: "\u53EA\u9700\u5728\u8FD9\u91CC\u914D\u7F6E\u4E00\u6B21\uFF1A\u6240\u6709\u63D2\u4EF6\u7684\u52A0\u5BC6\u4E0A\u4F20\u3001\u89E3\u5BC6\u5BF9\u6BD4\u4E0E\u5E94\u7528\u5171\u7528\u8FD9\u540C\u4E00\u4E2A\u53E3\u4EE4\u3002\u53E3\u4EE4\u81EA\u52A8\u4FDD\u5B58\u5728\u672C\u673A\u72B6\u6001\u6587\u4EF6\uFF08\u4E0D\u4F1A\u540C\u6B65\u5230 Git\u3001\u4E5F\u4E0D\u4F1A\u5199\u5165\u65E5\u5FD7\uFF09\uFF0C\u91CD\u542F DSH \u540E\u81EA\u52A8\u6062\u590D\uFF1B\u6E05\u7A7A\u8F93\u5165\u6846\u5373\u5220\u9664\u5DF2\u4FDD\u5B58\u53E3\u4EE4\u3002",
   passphraseNotSetHint: "\u5C1A\u672A\u8BBE\u7F6E\u53E3\u4EE4\uFF1A\u5982\u9700\u89E3\u5BC6\u8FDC\u7A0B\u52A0\u5BC6\u5BC6\u94A5\u6216\u4E0A\u4F20\u672C\u673A\u5BC6\u94A5\uFF0C\u8BF7\u5230\u300C\u8BBE\u7F6E \u2192 \u914D\u7F6E\u540C\u6B65 \u2192 \u8BBE\u7F6E\u300D\u586B\u5199\u53E3\u4EE4\uFF0C\u7136\u540E\u91CD\u65B0\u6253\u5F00\u5DEE\u5F02/\u4E0A\u4F20\u9884\u89C8\u3002",
   reloadDiff: "\u4F7F\u7528\u53E3\u4EE4\u91CD\u65B0\u5BF9\u6BD4",
   reloadDiffShort: "\u91CD\u65B0\u5BF9\u6BD4",
@@ -249,7 +249,7 @@ var zh = {
   cacheDir: "\u7F13\u5B58\u76EE\u5F55\uFF08\u53EF\u9009\uFF09",
   cacheDirHint: "\u7559\u7A7A\u4F7F\u7528\u672C\u63D2\u4EF6\u6570\u636E\u76EE\u5F55\u4E0B\u7684 repo\uFF1B\u8BE5\u76EE\u5F55\u7531\u63D2\u4EF6\u7BA1\u7406\uFF0C\u5237\u65B0\u4F1A checkout -f \u91CD\u7F6E\u5DF2\u8DDF\u8E2A\u6587\u4EF6\uFF0C\u4E0A\u4F20\u53EA\u5199\u5165 <subdir>/profiles/<profile>\u3002",
   syncSecrets: "\u542F\u7528\u52A0\u5BC6\u5BC6\u94A5\u540C\u6B65\uFF08\u5B9E\u9A8C\u6027\uFF09",
-  syncSecretsHint: "\u9ED8\u8BA4\u5173\u95ED\u3002\u5173\u95ED\u65F6\u8BC6\u522B\u5230\u7684\u5BC6\u94A5\u6587\u4EF6\u4E0D\u4F1A\u4E0A\u4F20\uFF0C\u914D\u7F6E\u4E2D\u7684\u5BC6\u94A5\u5B57\u6BB5\u53EA\u5199\u5165\u9690\u85CF\u6807\u8BB0\u3002\u5F00\u542F\u540E\u9700\u8981\u4F60\u8F93\u5165\u53E3\u4EE4\uFF0C\u4F7F\u7528 AES-256-GCM + scrypt \u52A0\u5BC6\uFF1B\u672C\u63D2\u4EF6\u6CA1\u6709\u5185\u7F6E\u5BC6\u94A5\uFF0C\u53E3\u4EE4\u4E0D\u4F1A\u4FDD\u5B58\u3002\u5BC6\u94A5\u68C0\u6D4B\u5E76\u975E\u5B8C\u7F8E\uFF0C\u8BF7\u81EA\u884C\u786E\u8BA4\u540C\u6B65\u5185\u5BB9\u3002",
+  syncSecretsHint: "\u9ED8\u8BA4\u5173\u95ED\u3002\u5173\u95ED\u65F6\u8BC6\u522B\u5230\u7684\u5BC6\u94A5\u6587\u4EF6\u4E0D\u4F1A\u4E0A\u4F20\uFF0C\u914D\u7F6E\u4E2D\u7684\u5BC6\u94A5\u5B57\u6BB5\u53EA\u5199\u5165\u9690\u85CF\u6807\u8BB0\u3002\u5F00\u542F\u540E\u9700\u8981\u4F60\u8F93\u5165\u53E3\u4EE4\uFF0C\u4F7F\u7528 AES-256-GCM + scrypt \u52A0\u5BC6\uFF1B\u672C\u63D2\u4EF6\u6CA1\u6709\u5185\u7F6E\u5BC6\u94A5\u3002\u53E3\u4EE4\u81EA\u52A8\u4FDD\u5B58\u5728\u672C\u673A\u72B6\u6001\u6587\u4EF6\uFF0C\u4E0D\u4F1A\u540C\u6B65\u5230 Git\u3002\u5BC6\u94A5\u68C0\u6D4B\u5E76\u975E\u5B8C\u7F8E\uFF0C\u8BF7\u81EA\u884C\u786E\u8BA4\u540C\u6B65\u5185\u5BB9\u3002",
   settingsNote: "\u4FDD\u5B58\u540E\u672C\u63D2\u4EF6\u4F1A\u91CD\u65B0\u52A0\u8F7D\uFF1B\u82E5\u754C\u9762\u77ED\u6682\u65AD\u5F00\u8FDE\u63A5\uFF0C\u8BF7\u7A0D\u5019\u91CD\u8BD5\u3002",
   save: "\u4FDD\u5B58",
   saving: "\u6B63\u5728\u4FDD\u5B58\u2026",
@@ -556,11 +556,11 @@ var en = {
   secretFileNote: "Secret file content is hidden; choose one whole side. Choosing remote requires a passphrase.",
   lockedNote: "Remote files are encrypted; decrypt them for plaintext comparison and apply. Without decryption, ciphertext fingerprints and file metadata are still compared.",
   passphrase: "Passphrase",
-  passphrasePlaceholder: "Session memory only, never saved",
-  passphraseHint: "The passphrase stays only in session memory and is sent with requests; it is never written to disk, logs or Git. Configure it once in Settings and all plugins plus diff/upload/apply share it.",
+  passphrasePlaceholder: "Saved locally after typing, restored on restart",
+  passphraseHint: "The passphrase is saved in this plugin local state directory (never part of the plugin list, profile snapshots or Git) and restored after restarting DSH. Configure it once in Settings and all plugins plus diff/upload/apply share it.",
   passphraseSet: "Set",
   passphraseUnset: "Not set",
-  passphraseInSettingsHint: "Configure once here: all plugins share this single passphrase for encrypted upload, decrypted diff and apply. It only lives in session memory (re-enter after restarting DSH) and is never written to disk, logs or Git.",
+  passphraseInSettingsHint: "Configure once here: all plugins share this single passphrase for encrypted upload, decrypted diff and apply. It is saved in a local state file (never synced to Git or written to logs) and restored after restarting DSH; clear the field to delete the saved passphrase.",
   passphraseNotSetHint: "No passphrase set: to decrypt remote secrets or upload local secrets, enter it in Settings \u2192 Config Sync \u2192 Settings, then reopen the diff/upload preview.",
   reloadDiff: "Reload diff with passphrase",
   reloadDiffShort: "Reload diff",
@@ -575,7 +575,7 @@ var en = {
   cacheDir: "Cache directory (optional)",
   cacheDirHint: "Empty uses repo/ under this plugin\u2019s data directory. The cache is plugin-managed: refresh resets tracked files with checkout -f, upload writes only <subdir>/profiles/<profile>.",
   syncSecrets: "Enable encrypted secret sync (experimental)",
-  syncSecretsHint: "Off by default. When off, detected secret files are not uploaded and secret config fields become hidden markers only. When on, you enter a passphrase and encryption uses AES-256-GCM + scrypt; there is no built-in key and the passphrase is never stored. Secret detection is not perfect\u2014review what you sync.",
+  syncSecretsHint: "Off by default. When off, detected secret files are not uploaded and secret config fields become hidden markers only. When on, you enter a passphrase and encryption uses AES-256-GCM + scrypt; there is no built-in key. The passphrase is saved in a local state file and never synced to Git. Secret detection is not perfect\u2014review what you sync.",
   settingsNote: "Saving reloads this plugin; if the UI briefly disconnects, wait a moment and retry.",
   save: "Save",
   saving: "Saving\u2026",
@@ -1850,7 +1850,7 @@ var import_jsx_runtime7 = require("react/jsx-runtime");
 function delay(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
-function SettingsModal({ status, passphrase, onPassphraseChange, onClose, onSaved }) {
+function SettingsModal({ status, passphrase, onPassphraseChange, onPassphraseCommit, onClose, onSaved }) {
   const t = useT();
   const s = status && status.settings || {};
   const [form, setForm] = (0, import_react5.useState)({
@@ -1868,6 +1868,15 @@ function SettingsModal({ status, passphrase, onPassphraseChange, onClose, onSave
     if (saving) return;
     setSaving(true);
     setError("");
+    if (typeof onPassphraseCommit === "function") {
+      try {
+        await onPassphraseCommit();
+      } catch (err) {
+        setSaving(false);
+        setError(errorText(t, err));
+        return;
+      }
+    }
     try {
       const data = await api("settings", { settings: form });
       setSaving(false);
@@ -2391,6 +2400,13 @@ function SyncPanel({ embedded = false }) {
   const uploadSavedJsonRef = (0, import_react7.useRef)("{}");
   const applySaveChainRef = (0, import_react7.useRef)(Promise.resolve());
   const uploadSaveChainRef = (0, import_react7.useRef)(Promise.resolve());
+  const passphraseRef = (0, import_react7.useRef)("");
+  const passphraseHydratedRef = (0, import_react7.useRef)(false);
+  const passphraseDirtyRef = (0, import_react7.useRef)(false);
+  const passphraseSavedRef = (0, import_react7.useRef)("");
+  const passphraseTimerRef = (0, import_react7.useRef)(null);
+  const passphraseSaveChainRef = (0, import_react7.useRef)(Promise.resolve());
+  passphraseRef.current = passphrase;
   const [toasts, setToasts] = (0, import_react7.useState)([]);
   const toastSeq = (0, import_react7.useRef)(0);
   const [result, setResult] = (0, import_react7.useState)(null);
@@ -2405,6 +2421,79 @@ function SyncPanel({ embedded = false }) {
     return () => {
       aliveRef.current = false;
     };
+  }, []);
+  const commitPassphrase = (0, import_react7.useCallback)(async () => {
+    if (passphraseTimerRef.current) {
+      clearTimeout(passphraseTimerRef.current);
+      passphraseTimerRef.current = null;
+    }
+    if (!passphraseHydratedRef.current) return;
+    const value = passphraseRef.current || "";
+    if (!passphraseDirtyRef.current || value === passphraseSavedRef.current) return;
+    passphraseDirtyRef.current = false;
+    passphraseSavedRef.current = value;
+    const run = passphraseSaveChainRef.current.catch(() => {
+    }).then(() => api("passphrase", { action: "set", passphrase: value }));
+    passphraseSaveChainRef.current = run.catch(() => {
+    });
+    try {
+      await run;
+    } catch (err) {
+      passphraseSavedRef.current = null;
+      passphraseDirtyRef.current = true;
+      throw err;
+    }
+  }, []);
+  const schedulePassphraseCommit = (0, import_react7.useCallback)(() => {
+    if (passphraseTimerRef.current) clearTimeout(passphraseTimerRef.current);
+    passphraseTimerRef.current = setTimeout(() => {
+      passphraseTimerRef.current = null;
+      void commitPassphrase().catch(() => {
+      });
+    }, 350);
+  }, [commitPassphrase]);
+  const handlePassphraseChange = (0, import_react7.useCallback)((value) => {
+    passphraseDirtyRef.current = true;
+    setPassphrase(value);
+    passphraseRef.current = value;
+    if (passphraseHydratedRef.current) schedulePassphraseCommit();
+  }, [schedulePassphraseCommit]);
+  (0, import_react7.useEffect)(() => {
+    let active = true;
+    (async () => {
+      try {
+        const data = await api("passphrase", { action: "get" });
+        if (!active) return;
+        const saved = data && typeof data.passphrase === "string" ? data.passphrase : "";
+        passphraseSavedRef.current = saved;
+        passphraseHydratedRef.current = true;
+        if (passphraseDirtyRef.current) {
+          schedulePassphraseCommit();
+        } else if (saved) {
+          passphraseRef.current = saved;
+          setPassphrase(saved);
+        }
+      } catch {
+        if (active) passphraseHydratedRef.current = true;
+      }
+    })();
+    return () => {
+      active = false;
+    };
+  }, [schedulePassphraseCommit]);
+  (0, import_react7.useEffect)(() => () => {
+    if (passphraseTimerRef.current) {
+      clearTimeout(passphraseTimerRef.current);
+      passphraseTimerRef.current = null;
+    }
+    if (!passphraseDirtyRef.current) return;
+    const value = passphraseRef.current || "";
+    if (value === passphraseSavedRef.current) return;
+    passphraseDirtyRef.current = false;
+    passphraseSavedRef.current = value;
+    void passphraseSaveChainRef.current.catch(() => {
+    }).then(() => api("passphrase", { action: "set", passphrase: value })).catch(() => {
+    });
   }, []);
   const dismissToast = (0, import_react7.useCallback)((id) => {
     setToasts((prev) => prev.filter((x) => x.id !== id));
@@ -2990,7 +3079,8 @@ function SyncPanel({ embedded = false }) {
       {
         status,
         passphrase,
-        onPassphraseChange: setPassphrase,
+        onPassphraseChange: handlePassphraseChange,
+        onPassphraseCommit: commitPassphrase,
         onClose: () => {
           if (!busy) setModal(null);
         },

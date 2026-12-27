@@ -8,7 +8,7 @@ function delay(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-export function SettingsModal({ status, passphrase, onPassphraseChange, onClose, onSaved }) {
+export function SettingsModal({ status, passphrase, onPassphraseChange, onPassphraseCommit, onClose, onSaved }) {
   const t = useT();
   const s = (status && status.settings) || {};
   const [form, setForm] = useState({
@@ -28,6 +28,15 @@ export function SettingsModal({ status, passphrase, onPassphraseChange, onClose,
     if (saving) return;
     setSaving(true);
     setError('');
+    if (typeof onPassphraseCommit === 'function') {
+      try {
+        await onPassphraseCommit();
+      } catch (err) {
+        setSaving(false);
+        setError(errorText(t, err));
+        return;
+      }
+    }
     try {
       const data = await api('settings', { settings: form });
       setSaving(false);
