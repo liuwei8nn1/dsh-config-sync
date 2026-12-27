@@ -304,3 +304,59 @@ test('diffConfigs builds per-entry diffs with unsyncable entries and secret path
   assert.equal(hashEntries({ a: 1 }) === hashEntries({ a: 1 }), true);
   assert.notEqual(hashEntries({ a: 1 }), hashEntries({ a: 2 }));
 });
+
+test('configStateFor treats a known baseline with null config as three-way baseline (not unknown)', () => {
+  // Baseline entry exists with config: null, remote has no config, local added one -> local-changed.
+  assert.equal(configStateFor({
+    localConfig: cfg({ r1: entry({ a: 1 }) }),
+    remoteConfig: null,
+    baseEntries: null,
+    baselineKnown: true,
+  }).state, 'local-changed');
+  // Mirror case: local has no config, remote added one -> remote-changed.
+  assert.equal(configStateFor({
+    localConfig: null,
+    remoteConfig: cfg({ r1: entry({ a: 1 }) }),
+    baseEntries: null,
+    baselineKnown: true,
+  }).state, 'remote-changed');
+  // Unknown baseline (no plugin entry) still flags both-sides-differ as conflict.
+  assert.equal(configStateFor({
+    localConfig: cfg({ r1: entry({ a: 1 }) }),
+    remoteConfig: cfg({ r1: entry({ a: 2 }) }),
+    baseEntries: null,
+    baselineKnown: false,
+  }).state, 'conflict');
+  // Known baseline with null config, both sides added different configs -> conflict.
+  assert.equal(configStateFor({
+    localConfig: cfg({ r1: entry({ a: 1 }) }),
+    remoteConfig: cfg({ r1: entry({ a: 2 }) }),
+    baseEntries: null,
+    baselineKnown: true,
+  }).state, 'conflict');
+
+  // End-to-end through comparePlugins: baseline plugin entry exists with config: null.
+  const local = {
+    plugins: [{ name: 'modsearch', version: '5.10.19', enabled: true, spec: '@liustack/modsearch@5.10.19', sourceKind: 'registry' }],
+    configs: { modsearch: cfg({ r1: entry({ a: 1 }) }) },
+    data: {},
+  };
+  const remote = {
+    plugins: [{ name: 'modsearch', version: '5.10.19', enabled: true, spec: '@liustack/modsearch@5.10.19', sourceKind: 'registry' }],
+    configs: {},
+    data: {},
+  };
+  const baselineProfile = {
+    plugins: {
+      modsearch: { version: '5.10.19', spec: '@liustack/modsearch@5.10.19', enabled: true, config: null, data: null },
+    },
+  };
+  const { rows, summary } = comparePlugins({ local, remote, baselineProfile });
+  assert.equal(rows[0].config.state, 'local-changed');
+  assert.equal(rows[0].config.conflict, false);
+  assert.equal(summary.conflicts, 0);
+  // Without the baseline plugin entry the same inputs are an unknown-baseline conflict.
+  const unknown = comparePlugins({ local, remote, baselineProfile: null });
+  assert.equal(unknown.rows[0].config.state, 'conflict');
+  assert.equal(unknown.summary.conflicts, 1);
+});

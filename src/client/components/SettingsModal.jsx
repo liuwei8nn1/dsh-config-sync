@@ -8,7 +8,7 @@ function delay(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-export function SettingsModal({ status, onClose, onSaved }) {
+export function SettingsModal({ status, passphrase, onPassphraseChange, onClose, onSaved }) {
   const t = useT();
   const s = (status && status.settings) || {};
   const [form, setForm] = useState({
@@ -95,6 +95,21 @@ export function SettingsModal({ status, onClose, onSaved }) {
         <span>{t('syncSecrets')}</span>
       </label>
       <p className="dsh-sync-hint">{t('syncSecretsHint')}</p>
+      <div className="dsh-sync-field">
+        <label htmlFor="dsh-sync-set-pass">{t('passphrase')}</label>
+        <input
+          id="dsh-sync-set-pass"
+          className="dsh-sync-input"
+          type="password"
+          autoComplete="off"
+          spellCheck={false}
+          value={passphrase || ''}
+          placeholder={t('passphrasePlaceholder')}
+          onChange={(e) => onPassphraseChange?.(e.target.value)}
+          disabled={saving}
+        />
+        <p className="dsh-sync-hint">{t('passphraseInSettingsHint')}</p>
+      </div>
       {error ? <div className="dsh-sync-notice is-danger" role="alert">{error}</div> : null}
       <p className="dsh-sync-hint">{t('settingsNote')}</p>
     </Modal>

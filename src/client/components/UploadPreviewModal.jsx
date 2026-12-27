@@ -18,7 +18,7 @@ function ChangeGroup({ label, items }) {
   );
 }
 
-export function UploadPreviewModal({ status, passphrase, onPassphraseChange, onClose, onDone }) {
+export function UploadPreviewModal({ passphrase, onClose, onDone }) {
   const t = useT();
   const [phase, setPhase] = useState('loading');
   const [preview, setPreview] = useState(null);
@@ -75,9 +75,7 @@ export function UploadPreviewModal({ status, passphrase, onPassphraseChange, onC
     }
   };
 
-  const secretSyncEnabled = !!(status && status.secretSync && status.secretSync.enabled);
   const needsPass = !!(preview && preview.needsPassphrase) || !!(ch && ch.needsPassphrase);
-  const showPass = secretSyncEnabled || needsPass;
   const dataItems = ch && Array.isArray(ch.dataDetails)
     ? ch.dataDetails.map((d) => `${d.plugin}: ${d.path} (${d.change})`)
     : [];
@@ -104,23 +102,9 @@ export function UploadPreviewModal({ status, passphrase, onPassphraseChange, onC
         <div className="dsh-sync-loading"><span className="dsh-sync-spinner" aria-hidden="true" />{t('uploadPreparing')}</div>
       ) : null}
       {error ? <div className="dsh-sync-notice is-danger" role="alert">{errorText(t, error)}</div> : null}
-      {showPass ? (
-        <div className="dsh-sync-passphrase">
-          <label htmlFor="dsh-sync-upload-pass" className="dsh-sync-hint" style={{ minWidth: 56 }}>{t('passphrase')}</label>
-          <input
-            id="dsh-sync-upload-pass"
-            className="dsh-sync-input"
-            type="password"
-            autoComplete="off"
-            value={passphrase || ''}
-            placeholder={t('passphrasePlaceholder')}
-            onChange={(e) => onPassphraseChange?.(e.target.value)}
-            disabled={uploading}
-          />
-        </div>
-      ) : null}
       {needsPass ? <p className="dsh-sync-hint">{t('passphraseNeededUpload')}</p> : null}
-      {showPass && !needsPass ? <p className="dsh-sync-hint">{t('passphraseHint')}</p> : null}
+      {needsPass && !passphrase ? <p className="dsh-sync-hint">{t('passphraseNotSetHint')}</p> : null}
+      {needsPass && passphrase ? <p className="dsh-sync-hint">{t('passphraseHint')}</p> : null}
       {!loading && ch ? (
         !ch.hasChanges ? (
           <div className="dsh-sync-notice">{t('uploadNoChanges')}</div>

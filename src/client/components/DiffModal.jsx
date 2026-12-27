@@ -219,7 +219,7 @@ function ConfigTab({ plugin, list, cfg, passphrase, busy, runAction, reload }) {
  * Field-level config diff and per-file data diff for one plugin. The passphrase is controlled
  * by SyncPanel (memory only) and passed through to /diff and /action.
  */
-export function DiffModal({ plugin, initialTab, passphrase, onPassphraseChange, syncSecrets, busy: externalBusy = false, onClose, runAction, onChanged }) {
+export function DiffModal({ plugin, initialTab, passphrase, syncSecrets, busy: externalBusy = false, onClose, runAction, onChanged }) {
   const t = useT();
   const [tab, setTab] = useState(initialTab === 'data' ? 'data' : 'config');
   const [state, setState] = useState({ phase: 'loading', diff: null, error: null });
@@ -292,22 +292,14 @@ export function DiffModal({ plugin, initialTab, passphrase, onPassphraseChange, 
           >{t('modalData')}</button>
         </div>
         <div className="dsh-sync-passphrase" style={{ padding: 0, border: 'none', background: 'transparent' }}>
-          <label htmlFor="dsh-sync-diff-pass" className="dsh-sync-hint">{t('passphrase')}</label>
-          <input
-            id="dsh-sync-diff-pass"
-            className="dsh-sync-input"
-            type="password"
-            autoComplete="off"
-            spellCheck={false}
-            value={passphrase || ''}
-            placeholder={t('passphrasePlaceholder')}
-            onChange={(e) => onPassphraseChange?.(e.target.value)}
-            style={{ minWidth: 180 }}
-          />
-          <button type="button" className="dsh-sync-btn is-small" onClick={() => loadDiff(passphrase)} disabled={loading}>{t('reloadDiff')}</button>
+          {passphrase ? (
+            <span className="dsh-sync-hint">{t('passphrase')}: <b>{t('passphraseSet')}</b></span>
+          ) : syncSecrets ? (
+            <span className="dsh-sync-hint">{t('passphraseNotSetHint')}</span>
+          ) : null}
+          <button type="button" className="dsh-sync-btn is-small" onClick={() => loadDiff(passphrase)} disabled={loading}>{t('reloadDiffShort')}</button>
         </div>
       </div>
-      <p className="dsh-sync-hint" style={{ margin: 0 }}>{t('passphraseHint')}</p>
 
       {loading ? (
         <div className="dsh-sync-loading"><span className="dsh-sync-spinner" aria-hidden="true" />{t('loadingDiff')}</div>

@@ -1418,7 +1418,7 @@ window.__ModuleLoader__.load({
 - 「设置」面板新增“配置同步”分区（`settings.section`，order 30），打开即为 `SyncPanel`（`embedded` 模式：不重复设置壳外壳，内边距紧凑）。原侧栏底部入口（`sidebar.footer.action`）、`main` 面板与 Plugins 标签页（`plugins.tab`）已移除。
 - 顶部标题“配置同步”+ 副标题；右侧动作：**刷新**（仅重采本机并重算对比，不联网/不 fetch git，用于本机改完配置/数据后立即看到新状态）、**拉取远程**（`/refresh`：git fetch + 重算）、**上传本机…**、**设置**（齿轮）。窗口重新获得焦点/页面可见时会自动静默调用 `/status` 重算本机状态（busy 时跳过），不用手动点刷新也能看到本机改动。标题下方 pill 展示仓库地址、profile、分支、subdir、最近刷新时间、当前 head 短 SHA（前 7–8 位）；远程未加载时显示提示“尚未拉取远程数据”+ 拉取远程按钮。
 - 摘要条（来自 `status.summary`）：**插件总数**、冲突、版本冲突、可升级、仅远程、启用状态不同、配置有更新、数据有更新、本机专用。冲突/版本冲突是**客观对比状态计数**，与行内是否勾选无关（勾选只决定“应用所选”是否处理该行；未勾选的冲突行不阻止应用其他行）。
-- 若 `settings.syncSecrets=true`，页头显示口令输入（`type=password`，占位“加密口令（仅本次会话内存）”），保存在 `SyncPanel` 组件 state 并随请求传递；不落任何存储；切换页面/刷新后丢失。
+- 口令（`passphrase`）**只在“设置”弹窗里输入一次**（`type=password`），保存在 `SyncPanel` 组件 state 并随 `/diff`、`/upload/preview`、`/upload`、`/apply`、动作请求传递；所有插件共用同一个口令。面板顶部仅显示 pill “口令：已设置/未设置”；DiffModal 与 UploadPreviewModal 不再重复出现口令输入框，未设置口令时提示去「设置 → 配置同步 → 设置」填写。口令不落任何存储；切换页面/刷新/重启 DSH 后丢失。
 - 主题：CSS 只用 `--dsw-alias-*` 令牌并设置回退值，自动适配明暗；不硬编码亮色背景；响应式：列表固定为紧凑 5 列表格（最小宽度 480px，容器更窄时横向滚动）；DiffModal 的差异表在窄宽度下改堆叠卡片；不使用 iframe；不读取其它插件 DOM。可访问性：按钮有可读文本/`aria-label`；模态框 `role="dialog"`、`aria-modal="true"`、标题 `aria-labelledby`；打开时焦点移到关闭按钮/标题，Escape 关闭，点击遮罩关闭（提交中禁用关闭）；关闭后焦点归还触发按钮。
 - i18n：注册命名空间 `dshConfigSync`，词典 `zh`/`en` 完整；`useLocale(ctx)` 基于 `ctx.locale.subscribe` + `useSyncExternalStore`，`t = ctx.locale.bind('dshConfigSync')`；语言切换即时重渲染；缺失 key 回退到英文或 key 本身，不显示空白。`locale/zh.json`、`locale/en.json` 提供插件管理器的 `meta.title/meta.description`。下表为主要文案（key 为示意命名）：
 
@@ -1503,7 +1503,7 @@ window.__ModuleLoader__.load({
 - 文件列表：路径、状态徽标（映射：`equal` 一致、`remote-only` 仅远程新增、`local-only` 仅本机新增、`remote-changed` 远程有更新、`local-changed` 本机已修改、`conflict` 冲突、`remote-encrypted-locked` 已加密（需口令）、`local-secret-omitted` 密钥（未同步））、大小。点击文件显示 diff：
   - 公开文本：unified/并排行级 diff（`lineDiff`；`+` 绿色、`-` 红色、行号 `a/b`；无 diff 时显示“无文本差异/仅一侧存在”）；`>256 KiB` 只显示元数据“文件较大，不显示内容”；每文件选择 [本机] [远程] [合并编辑]（仅 `canMerge` 时显示合并编辑）。
   - 二进制：只显示元数据与 [本机] [远程]；`canMerge=false`。
-  - 密钥/加密文件：遮罩，不显示内容/文本/diff；伴随口令输入“输入口令以解密并对比”（点击后以新口令重新请求 `/diff`）；`remote-encrypted-locked` 在选择远程前必须解锁；[本机] [远程]（远程需口令）。
+  - 密钥/加密文件：遮罩，不显示内容/文本/diff；`remote-encrypted-locked` 需先在「设置」里配置口令并重新打开差异以解锁，解锁前不可选远程；[本机] [远程]（远程需口令）。
   - `local-secret-omitted`：显示“已识别为密钥，未同步（默认不上传、不覆盖本机）”，该文件始终按本机保留，不因“使用远程全部”被删除/覆盖。
 - 合并编辑：点击 [合并编辑] 展开 `textarea`，初始内容为远程文本（若远程不存在则空），提供“从本机载入”“从远程载入”按钮；用户可自由编辑；提交时把编辑文本 UTF-8 编码为 Base64 放入 `fileChoices[path] = { choice:'merged', contentBase64 }`。大小上限 512 KiB，超限前端提示。合并文本可含本机/远程混合内容，应用后通常显示 `local-changed`。
 - 默认选择：`remote-only` / `remote-changed` 默认 **远程**；`local-only` / `local-changed` 默认 **本机**（不被应用）；`conflict` **不预选**（必须显式点击本机或远程；文本可合并编辑）；`remote-encrypted-locked` 未解锁时不可选远程；`local-secret-omitted` 固定本机。
@@ -1513,21 +1513,21 @@ window.__ModuleLoader__.load({
   - **使用远程全部**：所有文件选择远程（`local-secret-omitted` 除外；锁定文件需先输入口令，否则提示）→ 显式解决所有冲突并覆盖非冲突远程/本地变更；按钮在未解锁锁定文件时禁用并说明原因。
 - 成功后关闭、刷新状态、Toast；部分失败保留并显示 `written/deleted/skipped/conflictsLeft/backupDir/errors`，提示数据文件可能需重载/重启插件生效。
 
-**口径/密钥提示**：模态框内若 `syncSecrets=true` 或存在加密内容，显示口令输入（`type=password`，不持久化）；关闭模态框不强制清空面板级口令（仅组件内存），页面刷新即丢失。口令错误 `bad-passphrase` 显示“口令错误或密文损坏”；需要口令 `passphrase-required` 提示输入。
+**口径/密钥提示**：模态框内不再放口令输入框；已设置口令时头部显示“口令：已设置”，未设置且 `syncSecrets=true` 时提示到「设置 → 配置同步 → 设置」填写；口令由 SyncPanel 组件内存统一持有（刷新/重启即丢失）。口令错误 `bad-passphrase` 显示“口令错误或密文损坏”；需要口令 `passphrase-required` 提示去设置填写。
 
 ### 12.4 其他模态框与反馈
 
-**SettingsModal**：字段 `gitUrl`（文本）、`branch`（文本）、`subdir`（文本）、`sshKeyPath`（文本，提示可留空用 ssh-agent）、`cacheDir`（文本，提示留空使用 `<home>/dsh-config-sync/repo`，并警告“缓存目录由插件管理，会被 checkout -f 重置，不要指向手工 Git 工作区或 profile 目录”）、`syncSecrets` 复选框 + 说明：
+**SettingsModal**：字段 `gitUrl`（文本）、`branch`（文本）、`subdir`（文本）、`sshKeyPath`（文本，提示可留空用 ssh-agent）、`cacheDir`（文本，提示留空使用 `<home>/dsh-config-sync/repo`，并警告“缓存目录由插件管理，会被 checkout -f 重置，不要指向手工 Git 工作区或 profile 目录”）、`syncSecrets` 复选框 + 说明，以及**加密口令**输入框（`type=password`，只写 SyncPanel 内存 state，不随设置保存；所有插件共用，只需配一次）：
 - 默认关闭；关闭时识别为密钥的配置字段与文件被排除，不上传、不覆盖本机；
-- 开启后使用你每次输入的口令进行 AES-256-GCM 加密；**没有内置密钥，口令不保存**；上传/解密时会要求输入口令；
+- 开启后使用此处配置的口令进行 AES-256-GCM 加密；**没有内置密钥，口令不保存**；上传/解密时使用当前会话口令；
 - 口令丢失则加密内容不可恢复；识别为启发式，不保证 100%。
 
 保存前在 Client 做基本格式校验（并展示 Host 返回的字段级错误）；保存 → `POST /settings {settings}`（不发送口令），忽略短暂断连，随后轮询 `/status` 重试直到恢复；关闭模态框并刷新。取消不改设置。
 
 **UploadPreviewModal**：
-- 打开流程：可先要求输入口令（若 `syncSecrets=true`）；调用 `/upload/preview {passphrase?}`（面板不发送 `selected` → Host 视为全部本机可同步插件 `{config:true,data:true}`，与行内勾选项无关）；加载态/错误重试。
+- 打开流程：`/upload/preview {passphrase?}`（口令来自设置弹窗写入的会话内存；面板不发送 `selected` → Host 视为全部本机可同步插件 `{config:true,data:true}`，与行内勾选项无关）；加载态/错误重试。
 - 展示：仓库/分支/subdir、`expectedHead` 短 SHA；**插件列表变化**：新增（远程安装）、移除（会从远程清单删除并删除其远程配置/数据；醒目标注“本机未安装的远程插件将被移除”）、字段变化（版本/spec/来源/启用）；**配置变化**：写入/删除/保留（计数与插件列表）；**数据文件变化**：新增/更新/删除列表（加密条目标记“加密”）；**密钥提示**：若 `secretsPreserved` 或 `syncSecrets=false` 显示“本机检测到的密钥默认不会上传；远程已有的加密密钥将原样保留，未随本机更新（除非开启加密并输入口令）”；若版本不一致显示警告；若未勾选某些方面，显示“未勾选的方面在远程保持原样；本机已不存在的插件仍会从远程移除”。
-- 若开启 `syncSecrets=true` 且尚未输入口令：提供口令输入（`type=password`）与“重新预览”按钮（带口令重新请求预览，确认是否解锁加密上传）；允许留空，仍可仅上传公开内容（保留远程密文）。
+- 若开启 `syncSecrets=true` 且尚未设置口令：不显示输入框，仅提示到「设置 → 配置同步 → 设置」填写口令；仍可继续上传公开内容（保留远程密文）。
 - 按钮 **上传并推送**：`POST /upload { expectedHead, passphrase }`（不发送 `selected`，全量）；成功 Toast `已推送 <commit 短 SHA>` 或“没有变化”；关闭并刷新状态。失败：`remote-changed` 提示“远程已有新提交，请关闭后重新拉取/预览”；其它错误保留模态框显示诊断。提交中禁用关闭/按钮。
 - 文案明确说明：上传以本机快照覆盖远程当前 profile 的插件清单与配置/数据（不受行内“同步配置/同步数据”勾选影响）；不是合并，是覆盖（除未解锁保留的旧密文）。
 

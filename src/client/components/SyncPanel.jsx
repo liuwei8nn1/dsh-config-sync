@@ -424,25 +424,10 @@ export function SyncPanel({ embedded = false }) {
             <span className="dsh-sync-pill">{t('subdir')}: <b className="dsh-sync-mono">{settings.subdir || '—'}</b></span>
             <span className="dsh-sync-pill">{t('head')}: <b className="dsh-sync-mono">{shortHead(git.head || git.remoteHead)}</b></span>
             <span className="dsh-sync-pill">{t('lastRefresh')}: <b>{git.lastRefreshAt ? formatTime(git.lastRefreshAt) : t('never')}</b></span>
+            {secretSync ? (
+              <span className="dsh-sync-pill">{t('passphrase')}: <b>{passphrase ? t('passphraseSet') : t('passphraseUnset')}</b></span>
+            ) : null}
             {git.error ? <span className="dsh-sync-pill is-error">{git.error.code || t('error')}: {String(git.error.message || '').slice(0, 120)}</span> : null}
-          </div>
-        ) : null}
-
-        {secretSync ? (
-          <div className="dsh-sync-passphrase">
-            <label htmlFor="dsh-sync-panel-pass" className="dsh-sync-hint" style={{ minWidth: 44 }}>{t('passphrase')}</label>
-            <input
-              id="dsh-sync-panel-pass"
-              className="dsh-sync-input"
-              type="password"
-              autoComplete="off"
-              spellCheck={false}
-              value={passphrase}
-              placeholder={t('passphrasePlaceholder')}
-              onChange={(e) => setPassphrase(e.target.value)}
-              disabled={busy}
-            />
-            <span className="dsh-sync-hint">{t('passphraseHint')}</span>
           </div>
         ) : null}
 
@@ -594,7 +579,13 @@ export function SyncPanel({ embedded = false }) {
       </div>
 
       {modal && modal.type === 'settings' ? (
-        <SettingsModal status={status} onClose={() => { if (!busy) setModal(null); }} onSaved={onSettingsSaved} />
+        <SettingsModal
+          status={status}
+          passphrase={passphrase}
+          onPassphraseChange={setPassphrase}
+          onClose={() => { if (!busy) setModal(null); }}
+          onSaved={onSettingsSaved}
+        />
       ) : null}
 
       {modal && modal.type === 'diff' ? (
@@ -602,7 +593,6 @@ export function SyncPanel({ embedded = false }) {
           plugin={modal.plugin}
           initialTab={modal.tab}
           passphrase={passphrase}
-          onPassphraseChange={setPassphrase}
           syncSecrets={secretSync}
           busy={busy}
           onClose={() => { if (!busy) setModal(null); }}
@@ -613,9 +603,7 @@ export function SyncPanel({ embedded = false }) {
 
       {modal && modal.type === 'upload' ? (
         <UploadPreviewModal
-          status={status}
           passphrase={passphrase}
-          onPassphraseChange={setPassphrase}
           onClose={() => { if (!busy) setModal(null); }}
           onDone={onUploadDone}
         />

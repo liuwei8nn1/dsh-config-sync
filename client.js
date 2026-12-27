@@ -156,6 +156,7 @@ var zh = {
   stateDataNeedsPassphrase: "\u9700\u8981\u53E3\u4EE4",
   applySelected: "\u5E94\u7528\u6240\u9009",
   applying: "\u6B63\u5728\u5E94\u7528\u2026",
+  onlyRemoteUpdated: "\u4EC5\u5E94\u7528\u8FDC\u7A0B\u6709\u66F4\u65B0\u7684\u9879",
   selectedSummary: "\u5DF2\u9009 {config} \u4E2A\u63D2\u4EF6\u7684\u914D\u7F6E\u3001{data} \u4E2A\u63D2\u4EF6\u7684\u6570\u636E",
   conflictHint: "\u6240\u9009\u4E2D\u6709 {count} \u9879\u51B2\u7A81\uFF0C\u9700\u5148\u5728\u5DEE\u5F02\u7A97\u53E3\u4E2D\u89E3\u51B3\uFF08\u70B9\u51FB\u51B2\u7A81\u5FBD\u6807\u6216\u201C\u89E3\u51B3\u51B2\u7A81\u201D\uFF09\uFF0C\u6216\u53D6\u6D88\u52FE\u9009\u8BE5\u9879\u3002",
   nothingToApply: "\u6240\u9009\u9879\u76EE\u4E2D\u6CA1\u6709\u53EF\u81EA\u52A8\u5E94\u7528\u7684\u8FDC\u7A0B\u66F4\u65B0\u3002",
@@ -213,9 +214,14 @@ var zh = {
   secretFileNote: "\u5BC6\u94A5\u6587\u4EF6\u5185\u5BB9\u5DF2\u9690\u85CF\uFF0C\u53EA\u80FD\u6574\u4FA7\u9009\u62E9\u672C\u673A\u6216\u8FDC\u7A0B\uFF1B\u9009\u62E9\u8FDC\u7A0B\u9700\u8981\u53E3\u4EE4\u3002",
   lockedNote: "\u8FDC\u7A0B\u6587\u4EF6\u5DF2\u52A0\u5BC6\uFF0C\u9700\u8981\u53E3\u4EE4\u89E3\u5BC6\u540E\u624D\u80FD\u5BF9\u6BD4\u548C\u5E94\u7528\u3002",
   passphrase: "\u53E3\u4EE4",
-  passphrasePlaceholder: "\u53EA\u5728\u5F53\u524D\u9875\u9762\u5185\u5B58\u4E2D\u4F7F\u7528\uFF0C\u4E0D\u4F1A\u4FDD\u5B58",
-  passphraseHint: "\u53E3\u4EE4\u4EC5\u4FDD\u5B58\u5728\u5F53\u524D\u9875\u9762\u7EC4\u4EF6\u7684\u5185\u5B58\u4E2D\uFF0C\u968F\u8BF7\u6C42\u53D1\u9001\uFF1B\u4E0D\u4F1A\u5199\u5165\u78C1\u76D8\u3001\u65E5\u5FD7\u6216 Git\u3002",
+  passphrasePlaceholder: "\u4EC5\u672C\u6B21\u4F1A\u8BDD\u5185\u5B58\uFF0C\u4E0D\u4FDD\u5B58",
+  passphraseHint: "\u53E3\u4EE4\u53EA\u4FDD\u5B58\u5728\u5F53\u524D\u4F1A\u8BDD\u5185\u5B58\u4E2D\uFF0C\u968F\u8BF7\u6C42\u53D1\u9001\uFF1B\u4E0D\u4F1A\u5199\u5165\u78C1\u76D8\u3001\u65E5\u5FD7\u6216 Git\u3002\u53EA\u9700\u5728\u201C\u8BBE\u7F6E\u201D\u91CC\u914D\u7F6E\u4E00\u6B21\uFF0C\u6240\u6709\u63D2\u4EF6\u4E0E\u5DEE\u5F02/\u4E0A\u4F20/\u5E94\u7528\u5171\u7528\u3002",
+  passphraseSet: "\u5DF2\u8BBE\u7F6E",
+  passphraseUnset: "\u672A\u8BBE\u7F6E",
+  passphraseInSettingsHint: "\u53EA\u9700\u5728\u8FD9\u91CC\u914D\u7F6E\u4E00\u6B21\uFF1A\u6240\u6709\u63D2\u4EF6\u7684\u52A0\u5BC6\u4E0A\u4F20\u3001\u89E3\u5BC6\u5BF9\u6BD4\u4E0E\u5E94\u7528\u5171\u7528\u8FD9\u540C\u4E00\u4E2A\u53E3\u4EE4\u3002\u53E3\u4EE4\u4EC5\u4FDD\u5B58\u5728\u5F53\u524D\u4F1A\u8BDD\u5185\u5B58\u4E2D\uFF0C\u91CD\u542F DSH \u540E\u9700\u91CD\u65B0\u8F93\u5165\uFF0C\u4E0D\u4F1A\u5199\u5165\u78C1\u76D8\u3001\u65E5\u5FD7\u6216 Git\u3002",
+  passphraseNotSetHint: "\u5C1A\u672A\u8BBE\u7F6E\u53E3\u4EE4\uFF1A\u5982\u9700\u89E3\u5BC6\u8FDC\u7A0B\u52A0\u5BC6\u5BC6\u94A5\u6216\u4E0A\u4F20\u672C\u673A\u5BC6\u94A5\uFF0C\u8BF7\u5230\u300C\u8BBE\u7F6E \u2192 \u914D\u7F6E\u540C\u6B65 \u2192 \u8BBE\u7F6E\u300D\u586B\u5199\u53E3\u4EE4\uFF0C\u7136\u540E\u91CD\u65B0\u6253\u5F00\u5DEE\u5F02/\u4E0A\u4F20\u9884\u89C8\u3002",
   reloadDiff: "\u4F7F\u7528\u53E3\u4EE4\u91CD\u65B0\u5BF9\u6BD4",
+  reloadDiffShort: "\u91CD\u65B0\u5BF9\u6BD4",
   dataSecretsOmitted: "\u672C\u673A\u8BC6\u522B\u5230 {count} \u4E2A\u5BC6\u94A5\u6587\u4EF6\uFF0C\u672A\u7EB3\u5165\u516C\u5F00\u540C\u6B65\u3002",
   dataApplyDone: "\u6570\u636E\u6587\u4EF6\u5DF2\u5E94\u7528",
   settingsTitle: "\u914D\u7F6E\u540C\u6B65\u8BBE\u7F6E",
@@ -419,6 +425,7 @@ var en = {
   stateDataNeedsPassphrase: "Passphrase needed",
   applySelected: "Apply selected",
   applying: "Applying\u2026",
+  onlyRemoteUpdated: "Apply remote-updated only",
   selectedSummary: "{config} plugin config(s), {data} plugin data set(s) selected",
   conflictHint: "{count} selected item(s) have conflicts; resolve them in the diff dialog first (click a conflict badge or \u201CResolve conflict\u201D), or untick them.",
   nothingToApply: "Nothing among the selected items can be applied automatically.",
@@ -476,9 +483,14 @@ var en = {
   secretFileNote: "Secret file content is hidden; choose one whole side. Choosing remote requires a passphrase.",
   lockedNote: "Remote file is encrypted; a passphrase is required to compare and apply it.",
   passphrase: "Passphrase",
-  passphrasePlaceholder: "Kept only in page memory, never saved",
-  passphraseHint: "The passphrase stays only in this component\u2019s memory and is sent with requests; it is never written to disk, logs or Git.",
+  passphrasePlaceholder: "Session memory only, never saved",
+  passphraseHint: "The passphrase stays only in session memory and is sent with requests; it is never written to disk, logs or Git. Configure it once in Settings and all plugins plus diff/upload/apply share it.",
+  passphraseSet: "Set",
+  passphraseUnset: "Not set",
+  passphraseInSettingsHint: "Configure once here: all plugins share this single passphrase for encrypted upload, decrypted diff and apply. It only lives in session memory (re-enter after restarting DSH) and is never written to disk, logs or Git.",
+  passphraseNotSetHint: "No passphrase set: to decrypt remote secrets or upload local secrets, enter it in Settings \u2192 Config Sync \u2192 Settings, then reopen the diff/upload preview.",
   reloadDiff: "Reload diff with passphrase",
+  reloadDiffShort: "Reload diff",
   dataSecretsOmitted: "{count} secret file(s) detected locally and excluded from public sync.",
   dataApplyDone: "Data files applied",
   settingsTitle: "Config Sync settings",
@@ -1338,7 +1350,7 @@ function ConfigTab({ plugin, list, cfg, passphrase, busy, runAction, reload }) {
     ] })
   ] });
 }
-function DiffModal({ plugin, initialTab, passphrase, onPassphraseChange, syncSecrets, busy: externalBusy = false, onClose, runAction, onChanged }) {
+function DiffModal({ plugin, initialTab, passphrase, syncSecrets, busy: externalBusy = false, onClose, runAction, onChanged }) {
   const t = useT();
   const [tab, setTab] = (0, import_react4.useState)(initialTab === "data" ? "data" : "config");
   const [state, setState] = (0, import_react4.useState)({ phase: "loading", diff: null, error: null });
@@ -1410,25 +1422,14 @@ function DiffModal({ plugin, initialTab, passphrase, onPassphraseChange, syncSec
             )
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-sync-passphrase", style: { padding: 0, border: "none", background: "transparent" }, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("label", { htmlFor: "dsh-sync-diff-pass", className: "dsh-sync-hint", children: t("passphrase") }),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
-              "input",
-              {
-                id: "dsh-sync-diff-pass",
-                className: "dsh-sync-input",
-                type: "password",
-                autoComplete: "off",
-                spellCheck: false,
-                value: passphrase || "",
-                placeholder: t("passphrasePlaceholder"),
-                onChange: (e) => onPassphraseChange?.(e.target.value),
-                style: { minWidth: 180 }
-              }
-            ),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", className: "dsh-sync-btn is-small", onClick: () => loadDiff(passphrase), disabled: loading, children: t("reloadDiff") })
+            passphrase ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: "dsh-sync-hint", children: [
+              t("passphrase"),
+              ": ",
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("b", { children: t("passphraseSet") })
+            ] }) : syncSecrets ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-sync-hint", children: t("passphraseNotSetHint") }) : null,
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", className: "dsh-sync-btn is-small", onClick: () => loadDiff(passphrase), disabled: loading, children: t("reloadDiffShort") })
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "dsh-sync-hint", style: { margin: 0 }, children: t("passphraseHint") }),
         loading ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-sync-loading", children: [
           /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-sync-spinner", "aria-hidden": "true" }),
           t("loadingDiff")
@@ -1478,7 +1479,7 @@ var import_jsx_runtime5 = require("react/jsx-runtime");
 function delay(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
-function SettingsModal({ status, onClose, onSaved }) {
+function SettingsModal({ status, passphrase, onPassphraseChange, onClose, onSaved }) {
   const t = useT();
   const s = status && status.settings || {};
   const [form, setForm] = (0, import_react5.useState)({
@@ -1560,6 +1561,24 @@ function SettingsModal({ status, onClose, onSaved }) {
           /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: t("syncSecrets") })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "dsh-sync-hint", children: t("syncSecretsHint") }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-sync-field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("label", { htmlFor: "dsh-sync-set-pass", children: t("passphrase") }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+            "input",
+            {
+              id: "dsh-sync-set-pass",
+              className: "dsh-sync-input",
+              type: "password",
+              autoComplete: "off",
+              spellCheck: false,
+              value: passphrase || "",
+              placeholder: t("passphrasePlaceholder"),
+              onChange: (e) => onPassphraseChange?.(e.target.value),
+              disabled: saving
+            }
+          ),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "dsh-sync-hint", children: t("passphraseInSettingsHint") })
+        ] }),
         error ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "dsh-sync-notice is-danger", role: "alert", children: error }) : null,
         /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "dsh-sync-hint", children: t("settingsNote") })
       ]
@@ -1587,7 +1606,7 @@ function ChangeGroup({ label, items }) {
     ] }) : null
   ] });
 }
-function UploadPreviewModal({ status, passphrase, onPassphraseChange, onClose, onDone }) {
+function UploadPreviewModal({ passphrase, onClose, onDone }) {
   const t = useT();
   const [phase, setPhase] = (0, import_react6.useState)("loading");
   const [preview, setPreview] = (0, import_react6.useState)(null);
@@ -1638,9 +1657,7 @@ function UploadPreviewModal({ status, passphrase, onPassphraseChange, onClose, o
       setPhase("ready");
     }
   };
-  const secretSyncEnabled = !!(status && status.secretSync && status.secretSync.enabled);
   const needsPass = !!(preview && preview.needsPassphrase) || !!(ch && ch.needsPassphrase);
-  const showPass = secretSyncEnabled || needsPass;
   const dataItems = ch && Array.isArray(ch.dataDetails) ? ch.dataDetails.map((d) => `${d.plugin}: ${d.path} (${d.change})`) : [];
   const numericData = ch ? [`${t("dataFilesAdded")}: ${ch.dataFilesAdded || 0}`, `${t("dataFilesChanged")}: ${ch.dataFilesChanged || 0}`, `${t("dataFilesRemoved")}: ${ch.dataFilesRemoved || 0}`] : [];
   const canUpload = !!ch && !!ch.hasChanges && !loading && !uploading;
@@ -1659,24 +1676,9 @@ function UploadPreviewModal({ status, passphrase, onPassphraseChange, onClose, o
       t("uploadPreparing")
     ] }) : null,
     error ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "dsh-sync-notice is-danger", role: "alert", children: errorText(t, error) }) : null,
-    showPass ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dsh-sync-passphrase", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("label", { htmlFor: "dsh-sync-upload-pass", className: "dsh-sync-hint", style: { minWidth: 56 }, children: t("passphrase") }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
-        "input",
-        {
-          id: "dsh-sync-upload-pass",
-          className: "dsh-sync-input",
-          type: "password",
-          autoComplete: "off",
-          value: passphrase || "",
-          placeholder: t("passphrasePlaceholder"),
-          onChange: (e) => onPassphraseChange?.(e.target.value),
-          disabled: uploading
-        }
-      )
-    ] }) : null,
     needsPass ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "dsh-sync-hint", children: t("passphraseNeededUpload") }) : null,
-    showPass && !needsPass ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "dsh-sync-hint", children: t("passphraseHint") }) : null,
+    needsPass && !passphrase ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "dsh-sync-hint", children: t("passphraseNotSetHint") }) : null,
+    needsPass && passphrase ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "dsh-sync-hint", children: t("passphraseHint") }) : null,
     !loading && ch ? !ch.hasChanges ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "dsh-sync-notice", children: t("uploadNoChanges") }) : /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dsh-sync-upload-list", children: [
       /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dsh-sync-upload-group-title", style: { margin: 0 }, children: [
         t("uploadChanges"),
@@ -2153,29 +2155,16 @@ function SyncPanel({ embedded = false }) {
           ": ",
           /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("b", { children: git.lastRefreshAt ? formatTime(git.lastRefreshAt) : t("never") })
         ] }),
+        secretSync ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { className: "dsh-sync-pill", children: [
+          t("passphrase"),
+          ": ",
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("b", { children: passphrase ? t("passphraseSet") : t("passphraseUnset") })
+        ] }) : null,
         git.error ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("span", { className: "dsh-sync-pill is-error", children: [
           git.error.code || t("error"),
           ": ",
           String(git.error.message || "").slice(0, 120)
         ] }) : null
-      ] }) : null,
-      secretSync ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dsh-sync-passphrase", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("label", { htmlFor: "dsh-sync-panel-pass", className: "dsh-sync-hint", style: { minWidth: 44 }, children: t("passphrase") }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
-          "input",
-          {
-            id: "dsh-sync-panel-pass",
-            className: "dsh-sync-input",
-            type: "password",
-            autoComplete: "off",
-            spellCheck: false,
-            value: passphrase,
-            placeholder: t("passphrasePlaceholder"),
-            onChange: (e) => setPassphrase(e.target.value),
-            disabled: busy
-          }
-        ),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "dsh-sync-hint", children: t("passphraseHint") })
       ] }) : null,
       loading && !status ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dsh-sync-loading", children: [
         /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "dsh-sync-spinner", "aria-hidden": "true" }),
@@ -2320,16 +2309,24 @@ function SyncPanel({ embedded = false }) {
         ] })
       ] }) : null
     ] }),
-    modal && modal.type === "settings" ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(SettingsModal, { status, onClose: () => {
-      if (!busy) setModal(null);
-    }, onSaved: onSettingsSaved }) : null,
+    modal && modal.type === "settings" ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
+      SettingsModal,
+      {
+        status,
+        passphrase,
+        onPassphraseChange: setPassphrase,
+        onClose: () => {
+          if (!busy) setModal(null);
+        },
+        onSaved: onSettingsSaved
+      }
+    ) : null,
     modal && modal.type === "diff" ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
       DiffModal,
       {
         plugin: modal.plugin,
         initialTab: modal.tab,
         passphrase,
-        onPassphraseChange: setPassphrase,
         syncSecrets: secretSync,
         busy,
         onClose: () => {
@@ -2344,9 +2341,7 @@ function SyncPanel({ embedded = false }) {
     modal && modal.type === "upload" ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
       UploadPreviewModal,
       {
-        status,
         passphrase,
-        onPassphraseChange: setPassphrase,
         onClose: () => {
           if (!busy) setModal(null);
         },

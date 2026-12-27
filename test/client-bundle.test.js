@@ -158,3 +158,27 @@ test('client.js dictionaries have identical zh/en key sets and every key is non-
     assert.ok(mod.DICTS.en[key].length > 0, `empty en value for ${key}`);
   }
 });
+
+test('every t(\'key\') literal used by the client exists in both dictionaries', async () => {
+  const mod = await import('../src/client/i18n.js');
+  const dirs = [path.join(root, 'src', 'client')];
+  const files = [];
+  while (dirs.length > 0) {
+    const dir = dirs.pop();
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, e.name);
+      if (e.isDirectory()) dirs.push(p);
+      else if (/\.(js|jsx)$/.test(e.name)) files.push(p);
+    }
+  }
+  const used = new Set();
+  const re = /\bt\(\s*'([^']+)'/g;
+  for (const f of files) {
+    const src = fs.readFileSync(f, 'utf8');
+    let m;
+    while ((m = re.exec(src))) used.add(m[1]);
+  }
+  assert.ok(used.size > 50, 'expected to find translation key usages');
+  const missing = [...used].filter((k) => !(k in mod.DICTS.zh) || !(k in mod.DICTS.en)).sort();
+  assert.deepEqual(missing, []);
+});
