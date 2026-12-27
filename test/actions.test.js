@@ -134,6 +134,64 @@ test('applyConfig writes remote values and updates baseline only on success', as
   assert.equal(editor.calls.length, 1);
 });
 
+test('applyConfig clears local override when remote config is missing; merge-root-local and keepLocalConfig work', async () => {
+  const makeLocal = () => ({
+    plugins: [{ name: 'p', version: '1.0.0', enabled: true, spec: 'p@1.0.0', sourceKind: 'registry' }],
+    configs: {
+      p: {
+        entries: {
+          r1: {
+            rowId: 'r1', moduleName: 'mod',
+            effective: sanitizeConfig({ a: 1 }).effective,
+            secretPaths: sanitizeConfig({ a: 1 }).secretPaths,
+            rawEffective: { a: 1 },
+          },
+        },
+      },
+    },
+    data: {},
+  });
+  const remote = {
+    plugins: [{ name: 'p', version: '1.0.0', enabled: true, spec: 'p@1.0.0', sourceKind: 'registry' }],
+    configs: {},
+    data: {},
+  };
+  // remote deleted config: "use remote" removes local override (restores inherited default)
+  const rows = [];
+  addConfigRow(rows, { id: 'r1', moduleName: 'mod', override: { a: 1 }, inherited: { def: true } });
+  const editor = makeConfigEditor(rows);
+  const baseProfile = { plugins: { p: { config: null } } };
+  const res = await applyConfig({
+    configEditor: editor, local: makeLocal(), remote, baseProfile, plugin: 'p', mode: 'remote', allowLocalOverwrite: true,
+  });
+  assert.equal(res.ok, true);
+  assert.deepEqual(res.clearedEntries, ['r1']);
+  assert.deepEqual(rows[0].override, { def: true });
+  assert.equal(baseProfile.plugins.p.config, null);
+  assert.equal(editor.calls.length, 1);
+
+  // merge with root choice "local" keeps the local row and only aligns baseline
+  const rows2 = [];
+  addConfigRow(rows2, { id: 'r1', moduleName: 'mod', override: { a: 1 }, inherited: { def: true } });
+  const editor2 = makeConfigEditor(rows2);
+  const baseProfile2 = { plugins: { p: { config: null } } };
+  const res2 = await applyConfig({
+    configEditor: editor2, local: makeLocal(), remote, baseProfile: baseProfile2, plugin: 'p', mode: 'merge',
+    fieldChoices: { r1: { '': 'local' } }, allowLocalOverwrite: true,
+  });
+  assert.equal(res2.ok, true);
+  assert.deepEqual(res2.keptEntries, ['r1']);
+  assert.deepEqual(rows2[0].override, { a: 1 });
+  assert.equal(editor2.calls.length, 0);
+  assert.equal(baseProfile2.plugins.p.config, null);
+
+  // keepLocalConfig works when remote has no config
+  const baseProfile3 = { plugins: { p: { config: null } } };
+  const kept = keepLocalConfig({ local: makeLocal(), remote, baselineProfile: baseProfile3, plugin: 'p' });
+  assert.equal(kept.ok, true);
+  assert.equal(baseProfile3.plugins.p.config, null);
+});
+
 test('applyConfig merge honors fieldChoices local/remote per pointer', async () => {
   const rows = [];
   addConfigRow(rows, { id: 'r1', moduleName: 'mod', override: { a: 1, b: 2 } });

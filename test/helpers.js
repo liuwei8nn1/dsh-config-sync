@@ -106,7 +106,7 @@ export function makeConfigEditor(rows = [], handlers = {}) {
       const row = rows.find((r) => r.entry === entry);
       if (!row) throw new Error('row not found');
       const base = row.override && Object.keys(row.override).length > 0 ? row.override : row.inherited;
-      const next = compute(base);
+      const next = compute(base, row.inherited || {});
       row.override = next;
       return next;
     },

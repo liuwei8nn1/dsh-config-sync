@@ -79,6 +79,7 @@ function ConfigTab({ plugin, list, cfg, passphrase, busy, runAction, reload }) {
   }
   const unsyncable = Array.isArray(cfg.unsyncable) ? cfg.unsyncable : [];
   const canMerge = !cfg.unsyncable;
+  const remoteMissing = cfg.presentRemote === false;
   const sc = cfg.secretsCompare || {};
   const fpText = (fp) => {
     if (!fp) return '';
@@ -137,12 +138,15 @@ function ConfigTab({ plugin, list, cfg, passphrase, busy, runAction, reload }) {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
           {!versionMismatch && cfg.conflict ? (
             <div className="dsh-sync-notice is-danger">
-              <div>{t('stateConfigConflict')}</div>
+              <div>{remoteMissing ? t('remoteDeletedBanner') : t('stateConfigConflict')}</div>
               <div className="dsh-sync-bottom-actions">
                 <button type="button" className="dsh-sync-btn" disabled={busy} onClick={() => runWhole('local')}>{t('useLocalAll')}</button>
-                <button type="button" className="dsh-sync-btn is-primary" disabled={busy} onClick={() => runWhole('remote')}>{t('useRemoteAll')}</button>
+                <button type="button" className="dsh-sync-btn is-primary" disabled={busy} onClick={() => runWhole('remote')}>{remoteMissing ? t('removeLocalConfig') : t('useRemoteAll')}</button>
               </div>
             </div>
+          ) : null}
+          {remoteMissing ? (
+            <div className="dsh-sync-notice is-info">{t('remoteMissingHint')}</div>
           ) : null}
 
           {entries.map((entry) => {
@@ -200,6 +204,7 @@ function ConfigTab({ plugin, list, cfg, passphrase, busy, runAction, reload }) {
                     ) : (
                       <div className="dsh-sync-sub" style={{ padding: '8px 10px' }}>{t('configSecretsOnlyDiff')}</div>
                     )}
+                    {!remoteMissing ? (
                     <div className="dsh-sync-config-fields">
                       <div className="dsh-sync-config-fields-title">{t('configFieldChoices')}</div>
                       {diffs.map((d) => {
@@ -233,21 +238,26 @@ function ConfigTab({ plugin, list, cfg, passphrase, busy, runAction, reload }) {
                         );
                       })}
                     </div>
+                    ) : null}
                   </>
                 )}
               </div>
             );
           })}
 
-          <p className="dsh-sync-hint">{t('mergeHint')}</p>
-          <div className="dsh-sync-bottom-actions" style={{ justifyContent: 'flex-end' }}>
-            <button type="button" className="dsh-sync-btn is-small" onClick={setAllLocal} disabled={busy || !canMerge}>{t('fieldLocal')} × {t('useLocalAll')}</button>
-            <button type="button" className="dsh-sync-btn is-small" onClick={setAllRemote} disabled={busy || !canMerge}>{t('fieldRemote')} × {t('useRemoteAll')}</button>
-            <button type="button" className="dsh-sync-btn is-primary" onClick={runMerge} disabled={busy || !canMerge}>{t('applySelectedFields')}</button>
-          </div>
+          {!remoteMissing ? (
+            <>
+              <p className="dsh-sync-hint">{t('mergeHint')}</p>
+              <div className="dsh-sync-bottom-actions" style={{ justifyContent: 'flex-end' }}>
+                <button type="button" className="dsh-sync-btn is-small" onClick={setAllLocal} disabled={busy || !canMerge}>{t('fieldLocal')} × {t('useLocalAll')}</button>
+                <button type="button" className="dsh-sync-btn is-small" onClick={setAllRemote} disabled={busy || !canMerge}>{t('fieldRemote')} × {t('useRemoteAll')}</button>
+                <button type="button" className="dsh-sync-btn is-primary" onClick={runMerge} disabled={busy || !canMerge}>{t('applySelectedFields')}</button>
+              </div>
+            </>
+          ) : null}
           <div className="dsh-sync-bottom-actions" style={{ justifyContent: 'flex-end' }}>
             <button type="button" className="dsh-sync-btn is-small" disabled={busy} onClick={() => runWhole('local')}>{t('useLocalAll')}</button>
-            <button type="button" className="dsh-sync-btn is-small" disabled={busy} onClick={() => runWhole('remote')}>{t('useRemoteAll')}</button>
+            <button type="button" className="dsh-sync-btn is-small" disabled={busy} onClick={() => runWhole('remote')}>{remoteMissing ? t('removeLocalConfig') : t('useRemoteAll')}</button>
           </div>
         </div>
       )}

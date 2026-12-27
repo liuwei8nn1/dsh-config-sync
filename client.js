@@ -146,6 +146,9 @@ var zh = {
   stateConfigRemoteChanged: "\u8FDC\u7A0B\u6709\u66F4\u65B0",
   stateConfigLocalChanged: "\u672C\u673A\u5DF2\u4FEE\u6539",
   stateConfigConflict: "\u51B2\u7A81",
+  remoteDeletedBanner: "\u8FDC\u7A0B\u6CA1\u6709\u8BE5\u63D2\u4EF6\u7684\u914D\u7F6E\uFF0C\u672C\u673A\u4ECD\u6709\u914D\u7F6E\uFF1A\u53EF\u4FDD\u7559\u672C\u673A\u914D\u7F6E\uFF0C\u6216\u79FB\u9664\u672C\u673A\u914D\u7F6E\u8986\u76D6\uFF08\u6062\u590D\u63D2\u4EF6\u9ED8\u8BA4\u914D\u7F6E\uFF09\u3002",
+  removeLocalConfig: "\u79FB\u9664\u672C\u673A\u914D\u7F6E",
+  remoteMissingHint: "\u8FDC\u7A0B\u6CA1\u6709\u8BE5\u63D2\u4EF6\u7684\u914D\u7F6E\uFF1B\u4E0B\u65B9\u4EC5\u5C55\u793A\u672C\u673A\u914D\u7F6E\u5185\u5BB9\u3002\u201C\u4FDD\u7559\u672C\u673A\u5168\u90E8\u201D\u4FDD\u7559\u672C\u673A\u914D\u7F6E\u5E76\u4EE5\u5F53\u524D\u8FDC\u7A0B\u72B6\u6001\u4E3A\u57FA\u7EBF\uFF0C\u201C\u79FB\u9664\u672C\u673A\u914D\u7F6E\u201D\u6062\u590D\u63D2\u4EF6\u9ED8\u8BA4\u914D\u7F6E\u3002",
   stateConfigVersionConflict: "\u7248\u672C\u4E0D\u4E00\u81F4",
   stateConfigUnsyncable: "\u4E0D\u53EF\u540C\u6B65",
   stateConfigMissingLocal: "\u7F3A\u5C11\u672C\u673A\u63D2\u4EF6",
@@ -428,6 +431,9 @@ var en = {
   stateConfigRemoteChanged: "Remote changed",
   stateConfigLocalChanged: "Local changed",
   stateConfigConflict: "Conflict",
+  remoteDeletedBanner: "Remote has no config for this plugin while local still has one: keep local config, or remove the local override (restore plugin default config).",
+  removeLocalConfig: "Remove local config",
+  remoteMissingHint: "Remote has no config for this plugin; only local config is shown below. \u201CKeep local\u201D keeps it and records the current remote state as baseline; \u201CRemove local config\u201D restores the plugin default config.",
   stateConfigVersionConflict: "Version mismatch",
   stateConfigUnsyncable: "Unsyncable",
   stateConfigMissingLocal: "Plugin missing locally",
@@ -1391,6 +1397,7 @@ function ConfigTab({ plugin, list, cfg, passphrase, busy, runAction, reload }) {
   }
   const unsyncable = Array.isArray(cfg.unsyncable) ? cfg.unsyncable : [];
   const canMerge = !cfg.unsyncable;
+  const remoteMissing = cfg.presentRemote === false;
   const sc = cfg.secretsCompare || {};
   const fpText = (fp) => {
     if (!fp) return "";
@@ -1419,12 +1426,13 @@ function ConfigTab({ plugin, list, cfg, passphrase, busy, runAction, reload }) {
     ] }) : null,
     entries.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-sync-notice", children: t("configEmpty") }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { style: { display: "flex", flexDirection: "column", gap: 10 }, children: [
       !versionMismatch && cfg.conflict ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-sync-notice is-danger", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { children: t("stateConfigConflict") }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { children: remoteMissing ? t("remoteDeletedBanner") : t("stateConfigConflict") }),
         /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-sync-bottom-actions", children: [
           /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", className: "dsh-sync-btn", disabled: busy, onClick: () => runWhole("local"), children: t("useLocalAll") }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", className: "dsh-sync-btn is-primary", disabled: busy, onClick: () => runWhole("remote"), children: t("useRemoteAll") })
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", className: "dsh-sync-btn is-primary", disabled: busy, onClick: () => runWhole("remote"), children: remoteMissing ? t("removeLocalConfig") : t("useRemoteAll") })
         ] })
       ] }) : null,
+      remoteMissing ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-sync-notice is-info", children: t("remoteMissingHint") }) : null,
       entries.map((entry) => {
         const rowId = entry.rowId;
         const diffs = Array.isArray(entry.diffs) ? entry.diffs : [];
@@ -1464,7 +1472,7 @@ function ConfigTab({ plugin, list, cfg, passphrase, busy, runAction, reload }) {
                 ] }) : null })
               ] }, i)) })
             ] }) }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-sync-sub", style: { padding: "8px 10px" }, children: t("configSecretsOnlyDiff") }),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-sync-config-fields", children: [
+            !remoteMissing ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-sync-config-fields", children: [
               /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-sync-config-fields-title", children: t("configFieldChoices") }),
               diffs.map((d) => {
                 const local = choices[mergeKey(rowId, d.path)] === "local";
@@ -1502,27 +1510,29 @@ function ConfigTab({ plugin, list, cfg, passphrase, busy, runAction, reload }) {
                   ] }) : null
                 ] }, d.path);
               })
-            ] })
+            ] }) : null
           ] })
         ] }, rowId);
       }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "dsh-sync-hint", children: t("mergeHint") }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-sync-bottom-actions", style: { justifyContent: "flex-end" }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("button", { type: "button", className: "dsh-sync-btn is-small", onClick: setAllLocal, disabled: busy || !canMerge, children: [
-          t("fieldLocal"),
-          " \xD7 ",
-          t("useLocalAll")
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("button", { type: "button", className: "dsh-sync-btn is-small", onClick: setAllRemote, disabled: busy || !canMerge, children: [
-          t("fieldRemote"),
-          " \xD7 ",
-          t("useRemoteAll")
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", className: "dsh-sync-btn is-primary", onClick: runMerge, disabled: busy || !canMerge, children: t("applySelectedFields") })
-      ] }),
+      !remoteMissing ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "dsh-sync-hint", children: t("mergeHint") }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-sync-bottom-actions", style: { justifyContent: "flex-end" }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("button", { type: "button", className: "dsh-sync-btn is-small", onClick: setAllLocal, disabled: busy || !canMerge, children: [
+            t("fieldLocal"),
+            " \xD7 ",
+            t("useLocalAll")
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("button", { type: "button", className: "dsh-sync-btn is-small", onClick: setAllRemote, disabled: busy || !canMerge, children: [
+            t("fieldRemote"),
+            " \xD7 ",
+            t("useRemoteAll")
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", className: "dsh-sync-btn is-primary", onClick: runMerge, disabled: busy || !canMerge, children: t("applySelectedFields") })
+        ] })
+      ] }) : null,
       /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-sync-bottom-actions", style: { justifyContent: "flex-end" }, children: [
         /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", className: "dsh-sync-btn is-small", disabled: busy, onClick: () => runWhole("local"), children: t("useLocalAll") }),
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", className: "dsh-sync-btn is-small", disabled: busy, onClick: () => runWhole("remote"), children: t("useRemoteAll") })
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { type: "button", className: "dsh-sync-btn is-small", disabled: busy, onClick: () => runWhole("remote"), children: remoteMissing ? t("removeLocalConfig") : t("useRemoteAll") })
       ] })
     ] })
   ] });
