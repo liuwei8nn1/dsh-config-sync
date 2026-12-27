@@ -87,11 +87,11 @@ test('captureLocalConfigs uses overrides, sanitizes secrets, marks unsyncable an
   });
   assert.deepEqual(Object.keys(out).sort(), ['p', 'q']);
   const p = out.p.entries;
-  assert.deepEqual(Object.keys(p), ['r1', 'r2', 'r3']);
+  // r2 only has an inherited default (no profile override), so it must not be captured as local config.
+  assert.deepEqual(Object.keys(p), ['r1', 'r3']);
   assert.equal(p.r1.effective.apiKey.$dshSyncSecret, true);
   assert.deepEqual(p.r1.secretPaths, ['/apiKey']);
   assert.deepEqual(p.r1.rawEffective.apiKey, 'secret-key');
-  assert.deepEqual(p.r2.effective, { b: 2 });
   assert.equal(typeof p.r3.unsyncableReason, 'string');
   assert.equal(p.r3.effective, null);
   assert.deepEqual(Object.keys(out.q.entries), ['r5']);
