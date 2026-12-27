@@ -12,7 +12,7 @@ function mergeKey(rowId, path) {
   return `${rowId}\u0000${path}`;
 }
 
-function ConfigTab({ plugin, source, list, cfg, passphrase, busy, runAction, reload }) {
+function ConfigTab({ plugin, source, list, cfg, stamp, passphrase, busy, runAction, reload }) {
   const t = useT();
   const isSettingSource = !!source;
   const entries = Array.isArray(cfg.entries) ? cfg.entries : [];
@@ -54,7 +54,10 @@ function ConfigTab({ plugin, source, list, cfg, passphrase, busy, runAction, rel
   const run = (payload) => {
     if (busy) return;
     const target = source ? { source } : { plugin };
-    runAction({ ...payload, ...target, passphrase: passphrase || '' }, { onSuccess: () => reload() });
+    runAction(
+      { ...payload, ...target, passphrase: passphrase || '', ...(stamp ? { expectedStamp: stamp } : {}) },
+      { onSuccess: () => reload() },
+    );
   };
 
   const runMerge = () => {
@@ -396,6 +399,7 @@ export function DiffModal({ plugin, source, initialTab, passphrase, syncSecrets,
           source={source}
           list={list}
           cfg={cfg}
+          stamp={diff.stamp}
           passphrase={passphrase}
           busy={busy}
           runAction={runAction}
@@ -411,7 +415,13 @@ export function DiffModal({ plugin, source, initialTab, passphrase, syncSecrets,
           busy={busy}
           onSubmit={(action, fileChoices) => {
             runAction(
-              { action, plugin, fileChoices, passphrase: passphrase || '' },
+              {
+                action,
+                plugin,
+                fileChoices,
+                passphrase: passphrase || '',
+                ...(diff.stamp ? { expectedStamp: diff.stamp } : {}),
+              },
               { onSuccess: () => reload() },
             );
           }}

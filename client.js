@@ -1508,7 +1508,7 @@ var import_jsx_runtime6 = require("react/jsx-runtime");
 function mergeKey(rowId, path) {
   return `${rowId}\0${path}`;
 }
-function ConfigTab({ plugin, source, list, cfg, passphrase, busy, runAction, reload }) {
+function ConfigTab({ plugin, source, list, cfg, stamp, passphrase, busy, runAction, reload }) {
   const t = useT();
   const isSettingSource = !!source;
   const entries = Array.isArray(cfg.entries) ? cfg.entries : [];
@@ -1544,7 +1544,10 @@ function ConfigTab({ plugin, source, list, cfg, passphrase, busy, runAction, rel
   const run = (payload) => {
     if (busy) return;
     const target = source ? { source } : { plugin };
-    runAction({ ...payload, ...target, passphrase: passphrase || "" }, { onSuccess: () => reload() });
+    runAction(
+      { ...payload, ...target, passphrase: passphrase || "", ...stamp ? { expectedStamp: stamp } : {} },
+      { onSuccess: () => reload() }
+    );
   };
   const runMerge = () => {
     if (versionMismatch) run({ action: "resolve-version", decision: "merge", fieldChoices });
@@ -1818,6 +1821,7 @@ function DiffModal({ plugin, source, initialTab, passphrase, syncSecrets, busy: 
             source,
             list,
             cfg,
+            stamp: diff.stamp,
             passphrase,
             busy,
             runAction,
@@ -1833,7 +1837,13 @@ function DiffModal({ plugin, source, initialTab, passphrase, syncSecrets, busy: 
             busy,
             onSubmit: (action, fileChoices) => {
               runAction(
-                { action, plugin, fileChoices, passphrase: passphrase || "" },
+                {
+                  action,
+                  plugin,
+                  fileChoices,
+                  passphrase: passphrase || "",
+                  ...diff.stamp ? { expectedStamp: diff.stamp } : {}
+                },
                 { onSuccess: () => reload() }
               );
             }
