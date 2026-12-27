@@ -98,6 +98,8 @@ export function UploadPreviewModal({ passphrase, onClose, onDone, initialSelecti
     } catch (err) {
       if (!aliveRef.current || mine !== seqRef.current) return;
       setError(err);
+      // Never keep an older successful preview around: it may no longer match the current selections.
+      setPreview(null);
       if (opts.initial) setPhase('error');
       else setPhase('ready');
     } finally {
@@ -166,7 +168,7 @@ export function UploadPreviewModal({ passphrase, onClose, onDone, initialSelecti
   const clearSelection = () => applySelection({});
 
   const doUpload = async () => {
-    if (uploading || loading || refreshing || !preview || !ch || !ch.hasChanges) return;
+    if (uploading || loading || refreshing || error || !preview || !ch || !ch.hasChanges) return;
     setPhase('uploading');
     setError(null);
     try {
@@ -200,7 +202,7 @@ export function UploadPreviewModal({ passphrase, onClose, onDone, initialSelecti
   const numericData = ch
     ? [`${t('dataFilesAdded')}: ${ch.dataFilesAdded || 0}`, `${t('dataFilesChanged')}: ${ch.dataFilesChanged || 0}`, `${t('dataFilesRemoved')}: ${ch.dataFilesRemoved || 0}`]
     : [];
-  const canUpload = !!ch && !!ch.hasChanges && !loading && !refreshing && !uploading;
+  const canUpload = !!ch && !!ch.hasChanges && !loading && !refreshing && !uploading && !error;
   const hasChoices = choices.length > 0;
 
   const footer = (

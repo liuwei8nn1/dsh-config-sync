@@ -224,6 +224,47 @@ test('upload with explicit selection: choices list, cached preview, unselected a
   }
 });
 
+test('uploading only a selected aspect keeps the previous baseline for unselected aspects', async (t) => {
+  const base = mkTemp('svc-baseline-aspect-');
+  try {
+    const { remoteDir } = initBareRemote(base);
+    const fakeUrl = enableGitRewrite(t, base, remoteDir);
+    const A = setupEnv(path.join(base, 'A'), { config: { model: 'v1' }, dataText: 'd1\n' });
+    const B = setupEnv(path.join(base, 'B'), { config: { model: 'v1' }, dataText: 'd1\n' });
+    const A_svc = makeService(A.env, { gitUrl: fakeUrl, pluginManager: () => A.pm, configEditor: () => A.editor });
+    const B_svc = makeService(B.env, { gitUrl: fakeUrl, pluginManager: () => B.pm, configEditor: () => B.editor });
+
+    const p0 = await A_svc.previewUpload({ selected: { alpha: { config: true, data: true } } });
+    await A_svc.upload({ expectedHead: p0.expectedHead, selected: { alpha: { config: true, data: true } } });
+    await B_svc.refresh();
+    // Establish B's baseline with a no-op upload of the matching snapshot.
+    const pB0 = await B_svc.previewUpload({ selected: { alpha: { config: true, data: true } } });
+    await B_svc.upload({ expectedHead: pB0.expectedHead, selected: { alpha: { config: true, data: true } } });
+
+    // A changes config only and uploads config only.
+    A.rows[0].override = { model: 'v2' };
+    const pA = await A_svc.previewUpload({ selected: { alpha: { config: true } } });
+    assert.equal(pA.changes.configsChanged, 1);
+    await A_svc.upload({ expectedHead: pA.expectedHead, selected: { alpha: { config: true } } });
+
+    // B sees the remote config update, then uploads data only (config not selected).
+    await B_svc.refresh();
+    let rowB = (await B_svc.status()).rows.find((r) => r.name === 'alpha');
+    assert.equal(rowB.config.state, 'remote-changed');
+
+    fs.writeFileSync(path.join(B.env.dshHome, 'alpha', 'notes.txt'), 'd2\n');
+    const pB = await B_svc.previewUpload({ selected: { alpha: { data: true } } });
+    assert.equal(pB.changes.dataFilesChanged, 1);
+    const upB = await B_svc.upload({ expectedHead: pB.expectedHead, selected: { alpha: { data: true } } });
+    rowB = upB.status.rows.find((r) => r.name === 'alpha');
+    assert.equal(rowB.data.state, 'equal');
+    // The unselected config aspect must keep its old baseline, so it is still a remote update (not local-changed).
+    assert.equal(rowB.config.state, 'remote-changed');
+  } finally {
+    rmDir(base);
+  }
+});
+
 test('service diff and secret upload/passphrase handling with encrypted configs and data', async (t) => {
   const base = mkTemp('svc-secret-');
   try {

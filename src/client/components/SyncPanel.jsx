@@ -297,10 +297,18 @@ export function SyncPanel({ embedded = false }) {
     const json = JSON.stringify(cleaned);
     if (json === applySavedJsonRef.current) return;
     applySavedJsonRef.current = json;
+    const persist = () => api('selections', { scope: 'apply', selections: cleaned });
     applySaveChainRef.current = applySaveChainRef.current
       .catch(() => {})
-      .then(() => api('selections', { scope: 'apply', selections: cleaned }))
-      .catch(() => { applySavedJsonRef.current = ''; });
+      .then(persist)
+      .catch(async () => {
+        await new Promise((resolve) => setTimeout(resolve, 500));
+        try {
+          await persist();
+        } catch {
+          if (applySavedJsonRef.current === json) applySavedJsonRef.current = '';
+        }
+      });
   }, [hydrated, selections]);
 
   useEffect(() => {
@@ -309,10 +317,18 @@ export function SyncPanel({ embedded = false }) {
     const json = JSON.stringify(cleaned);
     if (json === uploadSavedJsonRef.current) return;
     uploadSavedJsonRef.current = json;
+    const persist = () => api('selections', { scope: 'upload', selections: cleaned });
     uploadSaveChainRef.current = uploadSaveChainRef.current
       .catch(() => {})
-      .then(() => api('selections', { scope: 'upload', selections: cleaned }))
-      .catch(() => { uploadSavedJsonRef.current = ''; });
+      .then(persist)
+      .catch(async () => {
+        await new Promise((resolve) => setTimeout(resolve, 500));
+        try {
+          await persist();
+        } catch {
+          if (uploadSavedJsonRef.current === json) uploadSavedJsonRef.current = '';
+        }
+      });
   }, [hydrated, uploadSelections]);
 
   const runExclusive = useCallback(async (label, fn) => {
@@ -495,7 +511,10 @@ export function SyncPanel({ embedded = false }) {
     return { config, data };
   }, [rows, sources, selections, remoteLoaded]);
 
-  const remoteOnlyItems = useMemo(() => buildApplyItems(rows, sources, selections, true), [rows, sources, selections]);
+  const remoteOnlyItems = useMemo(
+    () => (remoteLoaded ? buildApplyItems(rows, sources, selections, true) : []),
+    [rows, sources, selections, remoteLoaded],
+  );
 
   const applyItems = useCallback(async (items) => {
     if (!items || items.length === 0) {
@@ -531,16 +550,16 @@ export function SyncPanel({ embedded = false }) {
   }, [addToast, loadStatus, mounted, passphrase, runExclusive, t]);
 
   const onApplySelected = useCallback(() => {
-    if (conflictRows.length > 0) return;
+    if (!remoteLoaded || conflictRows.length > 0) return;
     const items = buildApplyItems(rows, sources, selections, false);
     void applyItems(items);
-  }, [applyItems, conflictRows.length, rows, sources, selections]);
+  }, [applyItems, conflictRows.length, remoteLoaded, rows, sources, selections]);
 
   const onApplyRemoteOnly = useCallback(() => {
-    if (conflictRows.length > 0) return;
+    if (!remoteLoaded || conflictRows.length > 0) return;
     const items = buildApplyItems(rows, sources, selections, true);
     void applyItems(items);
-  }, [applyItems, conflictRows.length, rows, sources, selections]);
+  }, [applyItems, conflictRows.length, remoteLoaded, rows, sources, selections]);
 
   const openDiff = useCallback((plugin, tab) => {
     if (busyRef.current) return;
@@ -805,7 +824,7 @@ export function SyncPanel({ embedded = false }) {
                   type="button"
                   className="dsh-sync-btn"
                   onClick={onApplyRemoteOnly}
-                  disabled={busy || conflictRows.length > 0 || remoteOnlyItems.length === 0}
+                  disabled={busy || !remoteLoaded || conflictRows.length > 0 || remoteOnlyItems.length === 0}
                 >
                   {t('onlyRemoteUpdated')}
                 </button>
@@ -813,7 +832,7 @@ export function SyncPanel({ embedded = false }) {
                   type="button"
                   className="dsh-sync-btn is-primary"
                   onClick={onApplySelected}
-                  disabled={busy || conflictRows.length > 0 || (selectedCounts.config === 0 && selectedCounts.data === 0)}
+                  disabled={busy || !remoteLoaded || conflictRows.length > 0 || (selectedCounts.config === 0 && selectedCounts.data === 0)}
                 >
                   {busyLabel === 'apply' ? <span className="dsh-sync-spinner" aria-hidden="true" /> : null}
                   {busyLabel === 'apply' ? t('applying') : t('applySelected')}

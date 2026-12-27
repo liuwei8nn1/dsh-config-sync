@@ -81,7 +81,7 @@ function ConfigTab({ plugin, source, list, cfg, passphrase, busy, runAction, rel
     }
   }
   const unsyncable = Array.isArray(cfg.unsyncable) ? cfg.unsyncable : [];
-  const canMerge = !cfg.unsyncable;
+  const canMerge = unsyncable.length === 0;
   const remoteMissing = cfg.presentRemote === false;
   const sc = cfg.secretsCompare || {};
   const fpText = (fp) => {

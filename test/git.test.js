@@ -58,6 +58,16 @@ test('syncFromRemote clones, fetches, force-checks out branch and updates origin
     const other = initBareRemote(path.join(base, 'other'));
     const moved = await syncFromRemote({ workdir: path.join(base, 'work2'), remoteUrl: other.url, branch: 'main' });
     assert.equal(moved.cloned, true);
+
+    // changing remote URL for an existing cache re-clones instead of carrying old commits/files over
+    fs.writeFileSync(path.join(other.seedDir, 'README.md'), 'other repo\n');
+    git(['add', 'README.md'], other.seedDir);
+    git(['commit', '-m', 'other'], other.seedDir);
+    git(['push', 'origin', 'main'], other.seedDir);
+    const switched = await syncFromRemote({ workdir, remoteUrl: other.url, branch: 'main' });
+    assert.equal(switched.cloned, true);
+    assert.equal(await getOriginUrl(workdir), other.url);
+    assert.equal(fs.readFileSync(path.join(workdir, 'README.md'), 'utf8').trim(), 'other repo');
   } finally {
     rmDir(base);
   }

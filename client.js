@@ -1568,7 +1568,7 @@ function ConfigTab({ plugin, source, list, cfg, passphrase, busy, runAction, rel
     }
   }
   const unsyncable = Array.isArray(cfg.unsyncable) ? cfg.unsyncable : [];
-  const canMerge = !cfg.unsyncable;
+  const canMerge = unsyncable.length === 0;
   const remoteMissing = cfg.presentRemote === false;
   const sc = cfg.secretsCompare || {};
   const fpText = (fp) => {
@@ -2061,6 +2061,7 @@ function UploadPreviewModal({ passphrase, onClose, onDone, initialSelection, onS
     } catch (err) {
       if (!aliveRef.current || mine !== seqRef.current) return;
       setError(err);
+      setPreview(null);
       if (opts.initial) setPhase("error");
       else setPhase("ready");
     } finally {
@@ -2117,7 +2118,7 @@ function UploadPreviewModal({ passphrase, onClose, onDone, initialSelection, onS
   };
   const clearSelection = () => applySelection({});
   const doUpload = async () => {
-    if (uploading || loading || refreshing || !preview || !ch || !ch.hasChanges) return;
+    if (uploading || loading || refreshing || error || !preview || !ch || !ch.hasChanges) return;
     setPhase("uploading");
     setError(null);
     try {
@@ -2142,7 +2143,7 @@ function UploadPreviewModal({ passphrase, onClose, onDone, initialSelection, onS
   const configItems = ch && Array.isArray(ch.configDetails) ? ch.configDetails.map((d) => `${d.plugin} (${d.change})`) : [];
   const settingItems = ch && Array.isArray(ch.settingDetails) ? ch.settingDetails.map((d) => `${d.labelKey ? t(d.labelKey) : d.source} (${d.change})`) : [];
   const numericData = ch ? [`${t("dataFilesAdded")}: ${ch.dataFilesAdded || 0}`, `${t("dataFilesChanged")}: ${ch.dataFilesChanged || 0}`, `${t("dataFilesRemoved")}: ${ch.dataFilesRemoved || 0}`] : [];
-  const canUpload = !!ch && !!ch.hasChanges && !loading && !refreshing && !uploading;
+  const canUpload = !!ch && !!ch.hasChanges && !loading && !refreshing && !uploading && !error;
   const hasChoices = choices.length > 0;
   const footer = /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(import_jsx_runtime8.Fragment, { children: [
     /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { type: "button", className: "dsh-sync-btn", onClick: () => fetchPreview(selectionRef.current, { cached: false }), disabled: loading || refreshing || uploading, children: t("previewAgain") }),
@@ -2567,9 +2568,15 @@ function SyncPanel({ embedded = false }) {
     const json = JSON.stringify(cleaned);
     if (json === applySavedJsonRef.current) return;
     applySavedJsonRef.current = json;
+    const persist = () => api("selections", { scope: "apply", selections: cleaned });
     applySaveChainRef.current = applySaveChainRef.current.catch(() => {
-    }).then(() => api("selections", { scope: "apply", selections: cleaned })).catch(() => {
-      applySavedJsonRef.current = "";
+    }).then(persist).catch(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 500));
+      try {
+        await persist();
+      } catch {
+        if (applySavedJsonRef.current === json) applySavedJsonRef.current = "";
+      }
     });
   }, [hydrated, selections]);
   (0, import_react7.useEffect)(() => {
@@ -2578,9 +2585,15 @@ function SyncPanel({ embedded = false }) {
     const json = JSON.stringify(cleaned);
     if (json === uploadSavedJsonRef.current) return;
     uploadSavedJsonRef.current = json;
+    const persist = () => api("selections", { scope: "upload", selections: cleaned });
     uploadSaveChainRef.current = uploadSaveChainRef.current.catch(() => {
-    }).then(() => api("selections", { scope: "upload", selections: cleaned })).catch(() => {
-      uploadSavedJsonRef.current = "";
+    }).then(persist).catch(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 500));
+      try {
+        await persist();
+      } catch {
+        if (uploadSavedJsonRef.current === json) uploadSavedJsonRef.current = "";
+      }
     });
   }, [hydrated, uploadSelections]);
   const runExclusive = (0, import_react7.useCallback)(async (label, fn) => {
@@ -2747,7 +2760,10 @@ function SyncPanel({ embedded = false }) {
     }
     return { config, data };
   }, [rows, sources, selections, remoteLoaded]);
-  const remoteOnlyItems = (0, import_react7.useMemo)(() => buildApplyItems(rows, sources, selections, true), [rows, sources, selections]);
+  const remoteOnlyItems = (0, import_react7.useMemo)(
+    () => remoteLoaded ? buildApplyItems(rows, sources, selections, true) : [],
+    [rows, sources, selections, remoteLoaded]
+  );
   const applyItems = (0, import_react7.useCallback)(async (items) => {
     if (!items || items.length === 0) {
       addToast(t("nothingToApply"), "info");
@@ -2781,15 +2797,15 @@ function SyncPanel({ embedded = false }) {
     });
   }, [addToast, loadStatus, mounted, passphrase, runExclusive, t]);
   const onApplySelected = (0, import_react7.useCallback)(() => {
-    if (conflictRows.length > 0) return;
+    if (!remoteLoaded || conflictRows.length > 0) return;
     const items = buildApplyItems(rows, sources, selections, false);
     void applyItems(items);
-  }, [applyItems, conflictRows.length, rows, sources, selections]);
+  }, [applyItems, conflictRows.length, remoteLoaded, rows, sources, selections]);
   const onApplyRemoteOnly = (0, import_react7.useCallback)(() => {
-    if (conflictRows.length > 0) return;
+    if (!remoteLoaded || conflictRows.length > 0) return;
     const items = buildApplyItems(rows, sources, selections, true);
     void applyItems(items);
-  }, [applyItems, conflictRows.length, rows, sources, selections]);
+  }, [applyItems, conflictRows.length, remoteLoaded, rows, sources, selections]);
   const openDiff = (0, import_react7.useCallback)((plugin, tab) => {
     if (busyRef.current) return;
     setModal({ type: "diff", plugin, tab: tab === "data" ? "data" : "config" });
@@ -3053,7 +3069,7 @@ function SyncPanel({ embedded = false }) {
                 type: "button",
                 className: "dsh-sync-btn",
                 onClick: onApplyRemoteOnly,
-                disabled: busy || conflictRows.length > 0 || remoteOnlyItems.length === 0,
+                disabled: busy || !remoteLoaded || conflictRows.length > 0 || remoteOnlyItems.length === 0,
                 children: t("onlyRemoteUpdated")
               }
             ),
@@ -3063,7 +3079,7 @@ function SyncPanel({ embedded = false }) {
                 type: "button",
                 className: "dsh-sync-btn is-primary",
                 onClick: onApplySelected,
-                disabled: busy || conflictRows.length > 0 || selectedCounts.config === 0 && selectedCounts.data === 0,
+                disabled: busy || !remoteLoaded || conflictRows.length > 0 || selectedCounts.config === 0 && selectedCounts.data === 0,
                 children: [
                   busyLabel === "apply" ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "dsh-sync-spinner", "aria-hidden": "true" }) : null,
                   busyLabel === "apply" ? t("applying") : t("applySelected")
