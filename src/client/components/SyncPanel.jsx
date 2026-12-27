@@ -240,6 +240,37 @@ export function SyncPanel({ embedded = false }) {
     });
   }, [addToast, loadStatus, mounted, runExclusive, t]);
 
+  // Local-only refresh: re-captures the local profile and re-compares against the cached remote snapshot
+  // (no git fetch). Use it after editing a plugin config/data locally.
+  const doReload = useCallback(() => {
+    return runExclusive('reload', async () => {
+      try {
+        const data = await api('status');
+        if (!mounted()) return;
+        if (data) setStatus(data);
+        addToast(t('reloadDone'), 'success');
+      } catch (err) {
+        if (!mounted()) return;
+        addToast(errorText(t, err), 'error');
+      }
+    });
+  }, [addToast, mounted, runExclusive, t]);
+
+  // Auto re-check local changes when the window regains focus (silent, local-only, skipped while busy).
+  useEffect(() => {
+    const onWake = () => {
+      if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
+      if (busyRef.current) return;
+      void loadStatus(true);
+    };
+    window.addEventListener('focus', onWake);
+    document.addEventListener('visibilitychange', onWake);
+    return () => {
+      window.removeEventListener('focus', onWake);
+      document.removeEventListener('visibilitychange', onWake);
+    };
+  }, [loadStatus]);
+
   const toggleSelection = useCallback((name, aspect, checked) => {
     setSelections((prev) => ({
       ...prev,
@@ -368,6 +399,10 @@ export function SyncPanel({ embedded = false }) {
             <p className="dsh-sync-subtitle">{t('subtitle')}</p>
           </div>
           <div className="dsh-sync-header-actions">
+            <button type="button" className="dsh-sync-btn" onClick={doReload} disabled={busy || loading || !status}>
+              {busyLabel === 'reload' ? <span className="dsh-sync-spinner" aria-hidden="true" /> : null}
+              {busyLabel === 'reload' ? t('reloading') : t('reload')}
+            </button>
             <button type="button" className="dsh-sync-btn is-primary" onClick={doRefresh} disabled={busy || loading}>
               {busyLabel === 'refresh' ? <span className="dsh-sync-spinner" aria-hidden="true" /> : null}
               {busyLabel === 'refresh' ? t('refreshing') : t('refresh')}
@@ -428,6 +463,7 @@ export function SyncPanel({ embedded = false }) {
         {status ? (
           <>
             <div className="dsh-sync-summary">
+              <StatCard label={t('sumTotal')} value={summary.total || 0} />
               <StatCard label={t('sumConflicts')} value={summary.conflicts || 0} tone="danger" />
               <StatCard label={t('sumVersionConflicts')} value={summary.versionConflicts || 0} tone="danger" />
               <StatCard label={t('sumUpdatable')} value={summary.updatable || 0} tone="info" />
@@ -458,12 +494,10 @@ export function SyncPanel({ embedded = false }) {
                   <thead>
                     <tr>
                       <th>{t('colPlugin')}</th>
-                      <th>{t('colVersionState')}</th>
                       <th>{t('colConfig')}</th>
                       <th>{t('colData')}</th>
                       <th>{t('colActions')}</th>
-                      <th>{t('colSyncConfig')}</th>
-                      <th>{t('colSyncData')}</th>
+                      <th title={t('colSyncHint')}>{t('colSync')}</th>
                     </tr>
                   </thead>
                   <tbody>

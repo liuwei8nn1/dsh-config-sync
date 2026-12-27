@@ -93,6 +93,9 @@ var zh = {
   notLoaded: "\u5C1A\u672A\u62C9\u53D6\u8FDC\u7A0B\u6570\u636E",
   notLoadedHint: "\u70B9\u51FB\u201C\u62C9\u53D6\u8FDC\u7A0B\u201D\u83B7\u53D6\u8FDC\u7A0B\u5FEB\u7167\u540E\u5373\u53EF\u5BF9\u6BD4\u3001\u5B89\u88C5\u3001\u5E94\u7528\u6216\u4E0A\u4F20\u3002",
   refreshDone: "\u5DF2\u62C9\u53D6\u8FDC\u7A0B\u6570\u636E",
+  reload: "\u5237\u65B0",
+  reloading: "\u6B63\u5728\u5237\u65B0\u2026",
+  reloadDone: "\u5DF2\u5237\u65B0\u672C\u673A\u72B6\u6001",
   device: "\u8BBE\u5907",
   branch: "\u5206\u652F",
   subdir: "\u5B50\u76EE\u5F55",
@@ -100,6 +103,7 @@ var zh = {
   lastRefresh: "\u4E0A\u6B21\u62C9\u53D6",
   never: "\u4ECE\u672A",
   remoteNotLoaded: "\u8FDC\u7A0B\u672A\u52A0\u8F7D",
+  sumTotal: "\u63D2\u4EF6\u603B\u6570",
   sumConflicts: "\u51B2\u7A81",
   sumConfigConflicts: "\u914D\u7F6E\u51B2\u7A81",
   sumDataConflicts: "\u6570\u636E\u51B2\u7A81",
@@ -115,6 +119,8 @@ var zh = {
   retry: "\u91CD\u8BD5",
   colSyncConfig: "\u540C\u6B65\u914D\u7F6E",
   colSyncData: "\u540C\u6B65\u6570\u636E",
+  colSync: "\u540C\u6B65",
+  colSyncHint: "\u52FE\u9009\u8981\u201C\u5E94\u7528\u6240\u9009/\u4EC5\u5E94\u7528\u8FDC\u7A0B\u6709\u66F4\u65B0\u7684\u9879\u201D\u4ECE\u8FDC\u7A0B\u5E94\u7528\u5230\u672C\u673A\u7684\u65B9\u9762\uFF1B\u9ED8\u8BA4\u4E0D\u52FE\u9009\uFF0C\u4E0D\u5F71\u54CD\u201C\u4E0A\u4F20\u672C\u673A\u201D\u3002",
   badgeLocalOnly: "\u4EC5\u672C\u673A\u4E13\u7528\u63D2\u4EF6",
   badgeRemoteOnly: "\u4EC5\u8FDC\u7A0B\uFF08\u672A\u5B89\u88C5\uFF09",
   badgeLocalOnlyNoRemote: "\u4EC5\u672C\u673A\uFF08\u8FDC\u7A0B\u65E0\uFF09",
@@ -151,7 +157,7 @@ var zh = {
   applySelected: "\u5E94\u7528\u6240\u9009",
   applying: "\u6B63\u5728\u5E94\u7528\u2026",
   selectedSummary: "\u5DF2\u9009 {config} \u4E2A\u63D2\u4EF6\u7684\u914D\u7F6E\u3001{data} \u4E2A\u63D2\u4EF6\u7684\u6570\u636E",
-  conflictHint: "\u6709 {count} \u9879\u51B2\u7A81\u9700\u5148\u5728\u5DEE\u5F02\u7A97\u53E3\u4E2D\u89E3\u51B3\uFF08\u70B9\u51FB\u51B2\u7A81\u5FBD\u6807\u6216\u201C\u89E3\u51B3\u51B2\u7A81\u201D\uFF09\u3002",
+  conflictHint: "\u6240\u9009\u4E2D\u6709 {count} \u9879\u51B2\u7A81\uFF0C\u9700\u5148\u5728\u5DEE\u5F02\u7A97\u53E3\u4E2D\u89E3\u51B3\uFF08\u70B9\u51FB\u51B2\u7A81\u5FBD\u6807\u6216\u201C\u89E3\u51B3\u51B2\u7A81\u201D\uFF09\uFF0C\u6216\u53D6\u6D88\u52FE\u9009\u8BE5\u9879\u3002",
   nothingToApply: "\u6240\u9009\u9879\u76EE\u4E2D\u6CA1\u6709\u53EF\u81EA\u52A8\u5E94\u7528\u7684\u8FDC\u7A0B\u66F4\u65B0\u3002",
   applyDone: "\u5E94\u7528\u5B8C\u6210",
   applyPartial: "\u90E8\u5206\u9879\u76EE\u5DF2\u5904\u7406\uFF0C\u8BF7\u67E5\u770B\u7ED3\u679C\u4E0E\u63D0\u793A\u3002",
@@ -350,6 +356,9 @@ var en = {
   notLoaded: "Remote data has not been pulled yet",
   notLoadedHint: "Click \u201CPull remote\u201D to fetch the remote snapshot; then you can compare, install, apply or upload.",
   refreshDone: "Remote data pulled",
+  reload: "Refresh",
+  reloading: "Refreshing\u2026",
+  reloadDone: "Local status refreshed",
   device: "Device",
   branch: "Branch",
   subdir: "Subdir",
@@ -357,6 +366,7 @@ var en = {
   lastRefresh: "Last pull",
   never: "Never",
   remoteNotLoaded: "Remote not loaded",
+  sumTotal: "Plugins",
   sumConflicts: "Conflicts",
   sumConfigConflicts: "Config conflicts",
   sumDataConflicts: "Data conflicts",
@@ -372,6 +382,8 @@ var en = {
   retry: "Retry",
   colSyncConfig: "Sync config",
   colSyncData: "Sync data",
+  colSync: "Sync",
+  colSyncHint: "Aspects to apply from remote to local via \u201CApply selected / Apply remote-updated only\u201D. Unchecked by default; does not affect \u201CUpload local\u201D.",
   badgeLocalOnly: "Local-path plugin only",
   badgeRemoteOnly: "Remote only (not installed)",
   badgeLocalOnlyNoRemote: "Local only (not on remote)",
@@ -408,7 +420,7 @@ var en = {
   applySelected: "Apply selected",
   applying: "Applying\u2026",
   selectedSummary: "{config} plugin config(s), {data} plugin data set(s) selected",
-  conflictHint: "{count} conflict(s) must be resolved in the diff dialog first (click a conflict badge or \u201CResolve conflict\u201D).",
+  conflictHint: "{count} selected item(s) have conflicts; resolve them in the diff dialog first (click a conflict badge or \u201CResolve conflict\u201D), or untick them.",
   nothingToApply: "Nothing among the selected items can be applied automatically.",
   applyDone: "Apply finished",
   applyPartial: "Some items were processed; check the results and messages.",
@@ -754,6 +766,23 @@ var DATA_LABEL = {
 function versionText(v, t) {
   return typeof v === "string" && v !== "" ? v : t("versionUnknown");
 }
+function stateBadge({ state, labelKey, tone, canOpen, onOpen, busy, title, sub }) {
+  const badgeClass = `dsh-sync-badge is-${tone}`;
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "dsh-sync-cell dsh-sync-state-cell", children: [
+    canOpen ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+      "button",
+      {
+        type: "button",
+        className: `${badgeClass} dsh-sync-badge-btn`,
+        onClick: onOpen,
+        disabled: busy,
+        title,
+        children: labelKey
+      }
+    ) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: badgeClass, children: labelKey }),
+    sub ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "dsh-sync-sub", children: sub }) : null
+  ] });
+}
 function PluginRow({ row, sel, onToggle, busy, onAction, onOpenDiff, onRemoveRequest, remoteLoaded = true }) {
   const t = useT();
   const isLocalPath = !!row.localPathOnly;
@@ -761,88 +790,76 @@ function PluginRow({ row, sel, onToggle, busy, onAction, onOpenDiff, onRemoveReq
   const remote = row.remote || null;
   const cfg = row.config || { state: "none" };
   const data = row.data || { state: "none" };
-  const cfgKey = CONFIG_LABEL[cfg.state] || "stateConfigNone";
-  const dataKey = DATA_LABEL[data.state] || "stateDataNone";
+  const cfgKey = t(CONFIG_LABEL[cfg.state] || "stateConfigNone");
+  const dataKey = t(DATA_LABEL[data.state] || "stateDataNone");
   const both = !!local && !!remote && !isLocalPath;
   const checkboxEnabled = remoteLoaded && !isLocalPath && (!!local || !!remote);
   const canOpenCfg = !isLocalPath && !!remote && cfg.state !== "none";
   const canOpenData = !isLocalPath && !!remote && data.state !== "none";
   const checkedConfig = !!(sel && sel.config);
   const checkedData = !!(sel && sel.data);
+  const versionBadges = [];
+  if (isLocalPath) versionBadges.push(/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "dsh-sync-badge is-neutral", children: t("badgeLocalOnly") }, "lp"));
+  if (!isLocalPath && !local && remote) versionBadges.push(/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "dsh-sync-badge is-info", children: t("badgeRemoteOnly") }, "ro"));
+  if (!isLocalPath && local && !remote) versionBadges.push(/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "dsh-sync-badge is-neutral", children: t("badgeLocalOnlyNoRemote") }, "lo"));
+  if (both) versionBadges.push(/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "dsh-sync-badge is-ok", children: t("badgeInstalled") }, "in"));
+  if (row.versionCompare === "remote-newer") versionBadges.push(/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "dsh-sync-badge is-info", children: t("upgrade") }, "up"));
+  if (row.versionCompare === "local-newer") versionBadges.push(/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "dsh-sync-badge is-warn", children: "local > remote" }, "ln"));
+  if (row.versionCompare === "incomparable") versionBadges.push(/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "dsh-sync-badge is-muted", children: "\u2260 semver" }, "ic"));
+  if (row.enabledMismatch) versionBadges.push(/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "dsh-sync-badge is-warn", children: t("sumEnabledMismatch") }, "em"));
   return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", { className: isLocalPath ? "is-local-path" : void 0, children: [
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { "data-label": t("colPlugin"), children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "dsh-sync-cell", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "dsh-sync-plugin-name", children: row.name }),
-      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "dsh-sync-meta-line", children: [
-        isLocalPath ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "dsh-sync-badge is-neutral", children: t("badgeLocalOnly") }) : null,
-        !isLocalPath && !local && remote ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "dsh-sync-badge is-info", children: t("badgeRemoteOnly") }) : null,
-        !isLocalPath && local && !remote ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "dsh-sync-badge is-neutral", children: t("badgeLocalOnlyNoRemote") }) : null,
-        both ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "dsh-sync-badge is-ok", children: t("badgeInstalled") }) : null
-      ] }),
-      local && local.spec ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "dsh-sync-sub dsh-sync-mono", style: { marginTop: 2, wordBreak: "break-all" }, children: local.spec }) : null
-    ] }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { "data-label": t("colVersionState"), children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "dsh-sync-cell", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "dsh-sync-meta-line", style: { marginTop: 0 }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { className: "dsh-sync-version", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "dsh-sync-plugin-name", title: row.name, children: row.name }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "dsh-sync-meta-line dsh-sync-version-line", children: [
+        local ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { className: "dsh-sync-version", children: [
           t("localVersion"),
           " ",
-          versionText(local && local.version, t)
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "dsh-sync-arrow", children: "\u2192" }),
-        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { className: "dsh-sync-version", children: [
+          versionText(local.version, t)
+        ] }) : null,
+        local && remote ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "dsh-sync-arrow", children: "\u2192" }) : null,
+        remote ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { className: "dsh-sync-version", children: [
           t("remoteVersion"),
           " ",
-          versionText(remote && remote.version, t)
-        ] }),
-        row.versionCompare === "remote-newer" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "dsh-sync-badge is-info", children: t("upgrade") }) : null,
-        row.versionCompare === "local-newer" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "dsh-sync-badge is-warn", children: "local > remote" }) : null,
-        row.versionCompare === "incomparable" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "dsh-sync-badge is-muted", children: "\u2260 semver" }) : null
+          versionText(remote.version, t)
+        ] }) : null,
+        local && !isLocalPath && !local.enabled ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "dsh-sync-badge is-muted", children: t("disabled") }) : null
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "dsh-sync-meta-line", children: [
-        local ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
-          t("localVersion"),
-          " ",
-          local.enabled ? t("enabled") : t("disabled")
-        ] }) : null,
-        remote ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
-          t("remoteVersion"),
-          " ",
-          remote.enabled ? t("enabled") : t("disabled")
-        ] }) : null,
-        row.enabledMismatch ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "dsh-sync-badge is-warn", children: t("sumEnabledMismatch") }) : null
-      ] })
+      versionBadges.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "dsh-sync-meta-line", children: versionBadges }) : null
     ] }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { "data-label": t("colConfig"), children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "dsh-sync-cell", children: [
-      canOpenCfg ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
-        "button",
-        {
-          type: "button",
-          className: `dsh-sync-badge is-${toneForConfigState(cfg.state)}`,
-          onClick: () => onOpenDiff(row.name, "config"),
-          disabled: busy,
-          title: t("viewConfigDiff"),
-          children: t(cfgKey)
-        }
-      ) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: `dsh-sync-badge is-${isLocalPath ? "muted" : toneForConfigState(cfg.state)}`, children: t(cfgKey) }),
-      cfg.unsyncable ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "dsh-sync-sub", style: { marginTop: 4 }, children: t("stateConfigUnsyncable") }) : null
-    ] }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { "data-label": t("colData"), children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "dsh-sync-cell", children: [
-      canOpenData ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
-        "button",
-        {
-          type: "button",
-          className: `dsh-sync-badge is-${toneForDataState(data.state)}`,
-          onClick: () => onOpenDiff(row.name, "data"),
-          disabled: busy,
-          title: t("viewDataDiff"),
-          children: t(dataKey)
-        }
-      ) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: `dsh-sync-badge is-${isLocalPath ? "muted" : toneForDataState(data.state)}`, children: t(dataKey) }),
-      data.secretsOmitted > 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "dsh-sync-sub", style: { marginTop: 4 }, children: t("dataSecretsOmitted", { count: data.secretsOmitted }) }) : null
-    ] }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { "data-label": t("colConfig"), children: stateBadge({
+      state: cfg.state,
+      labelKey: cfgKey,
+      tone: isLocalPath ? "muted" : toneForConfigState(cfg.state),
+      canOpen: canOpenCfg,
+      onOpen: () => onOpenDiff(row.name, "config"),
+      busy,
+      title: t("viewConfigDiff"),
+      sub: cfg.unsyncable ? t("stateConfigUnsyncable") : null
+    }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { "data-label": t("colData"), children: stateBadge({
+      state: data.state,
+      labelKey: dataKey,
+      tone: isLocalPath ? "muted" : toneForDataState(data.state),
+      canOpen: canOpenData,
+      onOpen: () => onOpenDiff(row.name, "data"),
+      busy,
+      title: t("viewDataDiff"),
+      sub: data.secretsOmitted > 0 ? t("dataSecretsOmitted", { count: data.secretsOmitted }) : null
+    }) }),
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { "data-label": t("colActions"), children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "dsh-sync-cell dsh-sync-row-actions", children: [
       row.actions && row.actions.install ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", className: "dsh-sync-btn is-primary is-small", onClick: () => onAction("install", row.name), disabled: busy, children: t("install") }) : null,
       row.actions && row.actions.upgrade ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", className: "dsh-sync-btn is-primary is-small", onClick: () => onAction("upgrade", row.name), disabled: busy, children: t("upgrade") }) : null,
-      row.actions && row.actions.setEnabled ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", className: "dsh-sync-btn is-small", onClick: () => onAction("set-enabled", row.name), disabled: busy, children: remote && remote.enabled ? t("alignEnable") : t("alignDisable") }) : null,
+      row.actions && row.actions.setEnabled ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+        "button",
+        {
+          type: "button",
+          className: "dsh-sync-btn is-small",
+          onClick: () => onAction("set-enabled", row.name),
+          disabled: busy,
+          title: remote && remote.enabled ? t("alignEnable") : t("alignDisable"),
+          children: remote && remote.enabled ? t("enabled") : t("disabled")
+        }
+      ) : null,
       row.actions && row.actions.remove ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", className: "dsh-sync-btn is-danger is-small", onClick: () => onRemoveRequest(row.name), disabled: busy, children: t("remove") }) : null,
       cfg.conflict || data.conflict ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
         "button",
@@ -853,35 +870,35 @@ function PluginRow({ row, sel, onToggle, busy, onAction, onOpenDiff, onRemoveReq
           disabled: busy,
           children: cfg.state === "version-conflict" && cfg.conflict ? t("resolveVersion") : t("resolveConflict")
         }
-      ) : null,
-      canOpenCfg && !cfg.conflict ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", className: "dsh-sync-btn is-ghost is-small", onClick: () => onOpenDiff(row.name, "config"), disabled: busy, children: t("viewConfigDiff") }) : null,
-      canOpenData && !data.conflict ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", className: `dsh-sync-btn is-small${data.state === "needs-passphrase" ? "" : " is-ghost"}`, onClick: () => onOpenDiff(row.name, "data"), disabled: busy, children: t("viewDataDiff") }) : null
+      ) : null
     ] }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { "data-label": t("colSyncConfig"), children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", { className: `dsh-sync-check${checkboxEnabled ? "" : " is-disabled"}`, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
-        "input",
-        {
-          type: "checkbox",
-          checked: checkboxEnabled && checkedConfig,
-          disabled: !checkboxEnabled || busy,
-          onChange: (e) => onToggle(row.name, "config", e.target.checked),
-          "aria-label": `${t("colSyncConfig")} ${row.name}`
-        }
-      ),
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t("colSyncConfig") })
-    ] }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { "data-label": t("colSyncData"), children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", { className: `dsh-sync-check${checkboxEnabled ? "" : " is-disabled"}`, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
-        "input",
-        {
-          type: "checkbox",
-          checked: checkboxEnabled && checkedData,
-          disabled: !checkboxEnabled || busy,
-          onChange: (e) => onToggle(row.name, "data", e.target.checked),
-          "aria-label": `${t("colSyncData")} ${row.name}`
-        }
-      ),
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t("colSyncData") })
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { "data-label": t("colSync"), children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "dsh-sync-cell dsh-sync-checks", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", { className: `dsh-sync-check${checkboxEnabled ? "" : " is-disabled"}`, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+          "input",
+          {
+            type: "checkbox",
+            checked: checkboxEnabled && checkedConfig,
+            disabled: !checkboxEnabled || busy,
+            onChange: (e) => onToggle(row.name, "config", e.target.checked),
+            "aria-label": `${t("colSyncConfig")} ${row.name}`
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t("colConfig") })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", { className: `dsh-sync-check${checkboxEnabled ? "" : " is-disabled"}`, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+          "input",
+          {
+            type: "checkbox",
+            checked: checkboxEnabled && checkedData,
+            disabled: !checkboxEnabled || busy,
+            onChange: (e) => onToggle(row.name, "data", e.target.checked),
+            "aria-label": `${t("colSyncData")} ${row.name}`
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t("colData") })
+      ] })
     ] }) })
   ] });
 }
@@ -1955,6 +1972,32 @@ function SyncPanel({ embedded = false }) {
       }
     });
   }, [addToast, loadStatus, mounted, runExclusive, t]);
+  const doReload = (0, import_react7.useCallback)(() => {
+    return runExclusive("reload", async () => {
+      try {
+        const data = await api("status");
+        if (!mounted()) return;
+        if (data) setStatus(data);
+        addToast(t("reloadDone"), "success");
+      } catch (err) {
+        if (!mounted()) return;
+        addToast(errorText(t, err), "error");
+      }
+    });
+  }, [addToast, mounted, runExclusive, t]);
+  (0, import_react7.useEffect)(() => {
+    const onWake = () => {
+      if (typeof document !== "undefined" && document.visibilityState === "hidden") return;
+      if (busyRef.current) return;
+      void loadStatus(true);
+    };
+    window.addEventListener("focus", onWake);
+    document.addEventListener("visibilitychange", onWake);
+    return () => {
+      window.removeEventListener("focus", onWake);
+      document.removeEventListener("visibilitychange", onWake);
+    };
+  }, [loadStatus]);
   const toggleSelection = (0, import_react7.useCallback)((name, aspect, checked) => {
     setSelections((prev) => ({
       ...prev,
@@ -2068,6 +2111,10 @@ function SyncPanel({ embedded = false }) {
           /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "dsh-sync-subtitle", children: t("subtitle") })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dsh-sync-header-actions", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("button", { type: "button", className: "dsh-sync-btn", onClick: doReload, disabled: busy || loading || !status, children: [
+            busyLabel === "reload" ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "dsh-sync-spinner", "aria-hidden": "true" }) : null,
+            busyLabel === "reload" ? t("reloading") : t("reload")
+          ] }),
           /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("button", { type: "button", className: "dsh-sync-btn is-primary", onClick: doRefresh, disabled: busy || loading, children: [
             busyLabel === "refresh" ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "dsh-sync-spinner", "aria-hidden": "true" }) : null,
             busyLabel === "refresh" ? t("refreshing") : t("refresh")
@@ -2143,6 +2190,7 @@ function SyncPanel({ embedded = false }) {
       ] }) : null,
       status ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(import_jsx_runtime10.Fragment, { children: [
         /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dsh-sync-summary", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(StatCard, { label: t("sumTotal"), value: summary.total || 0 }),
           /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(StatCard, { label: t("sumConflicts"), value: summary.conflicts || 0, tone: "danger" }),
           /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(StatCard, { label: t("sumVersionConflicts"), value: summary.versionConflicts || 0, tone: "danger" }),
           /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(StatCard, { label: t("sumUpdatable"), value: summary.updatable || 0, tone: "info" }),
@@ -2162,12 +2210,10 @@ function SyncPanel({ embedded = false }) {
         rows.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "dsh-sync-notice", children: t("noPlugins") }) : /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "dsh-sync-table-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("table", { className: "dsh-sync-table", children: [
           /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("tr", { children: [
             /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("th", { children: t("colPlugin") }),
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("th", { children: t("colVersionState") }),
             /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("th", { children: t("colConfig") }),
             /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("th", { children: t("colData") }),
             /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("th", { children: t("colActions") }),
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("th", { children: t("colSyncConfig") }),
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("th", { children: t("colSyncData") })
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("th", { title: t("colSyncHint"), children: t("colSync") })
           ] }) }),
           /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("tbody", { children: rows.map((row) => /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
             PluginRow,
@@ -2404,32 +2450,40 @@ var STYLES = `
 .dsh-sync-stat.is-info .dsh-sync-stat-value { color: var(--dsh-sync-info); }
 .dsh-sync-stat.is-zero .dsh-sync-stat-value { color: var(--dsh-sync-text-3); }
 
-.dsh-sync-table-wrap { border: var(--dsh-sync-border); border-radius: var(--dsh-sync-radius); background: var(--dsh-sync-card); overflow: hidden; }
-.dsh-sync-table { width: 100%; border-collapse: collapse; }
-.dsh-sync-table th { text-align: left; font-weight: 500; font-size: 11.5px; color: var(--dsh-sync-text-2); padding: 9px 10px; border-bottom: var(--dsh-sync-border); background: var(--dsh-sync-card-2); white-space: nowrap; }
-.dsh-sync-table td { padding: 10px; border-bottom: var(--dsh-sync-border); vertical-align: top; }
+.dsh-sync-table-wrap { border: var(--dsh-sync-border); border-radius: var(--dsh-sync-radius); background: var(--dsh-sync-card); overflow-x: auto; overflow-y: hidden; }
+.dsh-sync-table { width: 100%; min-width: 500px; border-collapse: collapse; table-layout: fixed; }
+.dsh-sync-table th { text-align: left; font-weight: 500; font-size: 11.5px; color: var(--dsh-sync-text-2); padding: 7px 8px; border-bottom: var(--dsh-sync-border); background: var(--dsh-sync-card-2); white-space: nowrap; }
+.dsh-sync-table th:nth-child(2), .dsh-sync-table th:nth-child(3) { width: 86px; }
+.dsh-sync-table th:nth-child(4) { width: 112px; }
+.dsh-sync-table th:nth-child(5) { width: 64px; }
+.dsh-sync-table td { padding: 7px 8px; border-bottom: var(--dsh-sync-border); vertical-align: top; }
 .dsh-sync-table tr:last-child td { border-bottom: none; }
 .dsh-sync-table tr.is-local-path td { opacity: 0.78; }
-.dsh-sync-plugin-name { font-family: var(--dsh-sync-mono); font-size: 12px; font-weight: 600; word-break: break-all; color: var(--dsh-sync-text); }
-.dsh-sync-meta-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 4px; color: var(--dsh-sync-text-2); font-size: 11.5px; }
-.dsh-sync-version { font-family: var(--dsh-sync-mono); font-size: 11.5px; }
+.dsh-sync-plugin-name { font-family: var(--dsh-sync-mono); font-size: 12px; font-weight: 600; line-height: 1.35; word-break: break-all; color: var(--dsh-sync-text); }
+.dsh-sync-meta-line { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 5px; margin-top: 3px; color: var(--dsh-sync-text-2); font-size: 11px; line-height: 1.3; }
+.dsh-sync-version { font-family: var(--dsh-sync-mono); font-size: 11px; white-space: nowrap; }
 .dsh-sync-arrow { color: var(--dsh-sync-text-3); }
-.dsh-sync-sub { color: var(--dsh-sync-text-2); font-size: 11.5px; }
+.dsh-sync-sub { color: var(--dsh-sync-text-2); font-size: 11px; }
 .dsh-sync-mono { font-family: var(--dsh-sync-mono); }
 
-.dsh-sync-badge { display: inline-flex; align-items: center; gap: 4px; padding: 1px 7px; border-radius: 999px; font-size: 11.5px; line-height: 18px; border: 1px solid transparent; white-space: nowrap; }
+.dsh-sync-badge { display: inline-flex; align-items: center; gap: 4px; padding: 1px 7px; border-radius: 999px; font-size: 11px; line-height: 17px; border: 1px solid transparent; white-space: nowrap; }
 .dsh-sync-badge.is-neutral { background: var(--dsh-sync-card-2); color: var(--dsh-sync-text-2); border-color: var(--dsh-sync-border); }
 .dsh-sync-badge.is-ok { background: color-mix(in srgb, var(--dsh-sync-ok) 12%, transparent); color: var(--dsh-sync-ok); border-color: color-mix(in srgb, var(--dsh-sync-ok) 35%, transparent); }
 .dsh-sync-badge.is-warn { background: color-mix(in srgb, var(--dsh-sync-warn) 14%, transparent); color: var(--dsh-sync-warn); border-color: color-mix(in srgb, var(--dsh-sync-warn) 40%, transparent); }
 .dsh-sync-badge.is-danger { background: color-mix(in srgb, var(--dsh-sync-danger) 12%, transparent); color: var(--dsh-sync-danger); border-color: color-mix(in srgb, var(--dsh-sync-danger) 40%, transparent); }
 .dsh-sync-badge.is-info { background: color-mix(in srgb, var(--dsh-sync-info) 12%, transparent); color: var(--dsh-sync-info); border-color: color-mix(in srgb, var(--dsh-sync-info) 38%, transparent); }
 .dsh-sync-badge.is-muted { background: transparent; color: var(--dsh-sync-text-3); border-color: var(--dsh-sync-border); }
-button.dsh-sync-badge { cursor: pointer; font: inherit; font-size: 11.5px; line-height: 18px; }
-button.dsh-sync-badge:hover { filter: brightness(1.08); }
+button.dsh-sync-badge { cursor: pointer; font: inherit; font-size: 11px; line-height: 17px; }
+button.dsh-sync-badge:hover:not(:disabled) { filter: brightness(1.08); }
+button.dsh-sync-badge:disabled { opacity: 0.55; cursor: not-allowed; }
+button.dsh-sync-badge:focus-visible { outline: 2px solid var(--dsw-focus-ring-color, var(--dsh-sync-accent)); outline-offset: 1px; }
+.dsh-sync-state-cell { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; }
+.dsh-sync-state-cell .dsh-sync-badge { white-space: normal; text-align: left; line-height: 1.35; padding: 1px 6px; border-radius: 7px; max-width: 100%; }
 
-.dsh-sync-row-actions { display: flex; flex-wrap: wrap; gap: 6px; }
-.dsh-sync-checks { display: flex; flex-direction: column; gap: 6px; }
-.dsh-sync-check { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--dsh-sync-text); white-space: nowrap; cursor: pointer; }
+.dsh-sync-row-actions { display: flex; flex-wrap: wrap; gap: 4px; }
+.dsh-sync-row-actions .dsh-sync-btn.is-small { min-height: 22px; padding: 1px 6px; font-size: 11px; }
+.dsh-sync-checks { display: flex; flex-direction: column; gap: 4px; }
+.dsh-sync-check { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; color: var(--dsh-sync-text); white-space: nowrap; cursor: pointer; }
 .dsh-sync-check input { margin: 0; accent-color: var(--dsh-sync-accent); }
 .dsh-sync-check.is-disabled { color: var(--dsh-sync-text-3); cursor: not-allowed; }
 
@@ -2523,16 +2577,19 @@ button.dsh-sync-badge:hover { filter: brightness(1.08); }
 .dsh-sync-toast-text { flex: 1; }
 .dsh-sync-toast-close { appearance: none; border: none; background: transparent; color: var(--dsh-sync-text-2); cursor: pointer; padding: 0 2px; font-size: 14px; line-height: 1; }
 
-/* The plugin lives in the Settings section column (~560px wide), so the tables
-   always use the stacked card layout there instead of a 7-column grid. */
-.dsh-sync-embedded .dsh-sync-table thead { display: none; }
-.dsh-sync-embedded .dsh-sync-table, .dsh-sync-embedded .dsh-sync-table tbody, .dsh-sync-embedded .dsh-sync-table tr, .dsh-sync-embedded .dsh-sync-table td { display: block; width: 100%; }
-.dsh-sync-embedded .dsh-sync-table tr { border-bottom: var(--dsh-sync-border); padding: 6px 0; }
-.dsh-sync-embedded .dsh-sync-table tr:last-child { border-bottom: none; }
-.dsh-sync-embedded .dsh-sync-table td { border-bottom: none; padding: 5px 12px; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: flex-start; justify-content: space-between; }
-.dsh-sync-embedded .dsh-sync-table td::before { content: attr(data-label); flex: none; width: 84px; color: var(--dsh-sync-text-2); font-size: 11.5px; padding-top: 2px; }
-.dsh-sync-embedded .dsh-sync-table td > .dsh-sync-cell { flex: 1 1 180px; min-width: 0; }
-.dsh-sync-embedded .dsh-sync-table td > .dsh-sync-checks { flex: 1 1 120px; min-width: 0; flex-direction: row; flex-wrap: wrap; gap: 6px 14px; }
+/* The plugin lives in the Settings section column (~560px wide): the plugin list is a
+   compact 5-column table (\u63D2\u4EF6 / \u914D\u7F6E / \u6570\u636E / \u64CD\u4F5C / \u540C\u6B65); diff tables still stack. */
+.dsh-sync-embedded .dsh-sync-inner { gap: 10px; }
+.dsh-sync-embedded .dsh-sync-summary { grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 6px; }
+.dsh-sync-embedded .dsh-sync-stat { padding: 6px 8px; }
+.dsh-sync-embedded .dsh-sync-stat-label { font-size: 11px; }
+.dsh-sync-embedded .dsh-sync-stat-value { font-size: 16px; line-height: 20px; }
+.dsh-sync-embedded .dsh-sync-table { min-width: 480px; }
+.dsh-sync-embedded .dsh-sync-table th { padding: 6px 6px; }
+.dsh-sync-embedded .dsh-sync-table td { padding: 6px 6px; }
+.dsh-sync-embedded .dsh-sync-table th:nth-child(2), .dsh-sync-embedded .dsh-sync-table th:nth-child(3) { width: 84px; }
+.dsh-sync-embedded .dsh-sync-table th:nth-child(4) { width: 108px; }
+.dsh-sync-embedded .dsh-sync-table th:nth-child(5) { width: 60px; }
 .dsh-sync-embedded .dsh-sync-diff-table, .dsh-sync-embedded .dsh-sync-diff-table tbody, .dsh-sync-embedded .dsh-sync-diff-table tr, .dsh-sync-embedded .dsh-sync-diff-table td { display: block; width: 100%; }
 .dsh-sync-embedded .dsh-sync-diff-table thead { display: none; }
 .dsh-sync-embedded .dsh-sync-diff-table tr { border-bottom: var(--dsh-sync-border); padding: 4px 0; }
@@ -2541,13 +2598,6 @@ button.dsh-sync-badge:hover { filter: brightness(1.08); }
 .dsh-sync-embedded .dsh-sync-diff-table .col-path, .dsh-sync-embedded .dsh-sync-diff-table .col-val, .dsh-sync-embedded .dsh-sync-diff-table .col-choice { width: auto; }
 
 @media (max-width: 820px) {
-  .dsh-sync-table thead { display: none; }
-  .dsh-sync-table, .dsh-sync-table tbody, .dsh-sync-table tr, .dsh-sync-table td { display: block; width: 100%; }
-  .dsh-sync-table tr { border-bottom: var(--dsh-sync-border); padding: 6px 0; }
-  .dsh-sync-table tr:last-child { border-bottom: none; }
-  .dsh-sync-table td { border-bottom: none; padding: 5px 12px; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: flex-start; justify-content: space-between; }
-  .dsh-sync-table td::before { content: attr(data-label); flex: none; width: 84px; color: var(--dsh-sync-text-2); font-size: 11.5px; padding-top: 2px; }
-  .dsh-sync-table td > .dsh-sync-cell { flex: 1 1 180px; min-width: 0; }
   .dsh-sync-diff-table, .dsh-sync-diff-table tbody, .dsh-sync-diff-table tr, .dsh-sync-diff-table td { display: block; width: 100%; }
   .dsh-sync-diff-table thead { display: none; }
   .dsh-sync-diff-table tr { border-bottom: var(--dsh-sync-border); padding: 4px 0; }
