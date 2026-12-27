@@ -63,6 +63,13 @@ export function PluginRow({ row, sel, onToggle, busy, onAction, onOpenDiff, onRe
   const canOpenData = !isLocalPath && !!remote && data.state !== 'none';
   const checkedConfig = !!(sel && sel.config);
   const checkedData = !!(sel && sel.data);
+  // Conflicts only count/show once the aspect is checked for sync; unchecked conflicts stay neutral.
+  const cfgConflictShown = !!cfg.conflict && checkedConfig;
+  const dataConflictShown = !!data.conflict && checkedData;
+  const cfgLabel = cfg.conflict && !checkedConfig ? t('stateUncheckedDiff') : cfgKey;
+  const dataLabel = data.conflict && !checkedData ? t('stateUncheckedDiff') : dataKey;
+  const cfgTone = isLocalPath ? 'muted' : (cfg.conflict && !checkedConfig ? 'muted' : toneForConfigState(cfg.state));
+  const dataTone = isLocalPath ? 'muted' : (data.conflict && !checkedData ? 'muted' : toneForDataState(data.state));
 
   const versionBadges = [];
   if (isLocalPath) versionBadges.push(<span key="lp" className="dsh-sync-badge is-neutral">{t('badgeLocalOnly')}</span>);
@@ -95,8 +102,8 @@ export function PluginRow({ row, sel, onToggle, busy, onAction, onOpenDiff, onRe
       <td data-label={t('colConfig')}>
         {stateBadge({
           state: cfg.state,
-          labelKey: cfgKey,
-          tone: isLocalPath ? 'muted' : toneForConfigState(cfg.state),
+          labelKey: cfgLabel,
+          tone: cfgTone,
           canOpen: canOpenCfg,
           onOpen: () => onOpenDiff(row.name, 'config'),
           busy,
@@ -107,8 +114,8 @@ export function PluginRow({ row, sel, onToggle, busy, onAction, onOpenDiff, onRe
       <td data-label={t('colData')}>
         {stateBadge({
           state: data.state,
-          labelKey: dataKey,
-          tone: isLocalPath ? 'muted' : toneForDataState(data.state),
+          labelKey: dataLabel,
+          tone: dataTone,
           canOpen: canOpenData,
           onOpen: () => onOpenDiff(row.name, 'data'),
           busy,
@@ -138,14 +145,14 @@ export function PluginRow({ row, sel, onToggle, busy, onAction, onOpenDiff, onRe
           {row.actions && row.actions.remove ? (
             <button type="button" className="dsh-sync-btn is-danger is-small" onClick={() => onRemoveRequest(row.name)} disabled={busy}>{t('remove')}</button>
           ) : null}
-          {cfg.conflict || data.conflict ? (
+          {cfgConflictShown || dataConflictShown ? (
             <button
               type="button"
               className="dsh-sync-btn is-danger is-small"
-              onClick={() => onOpenDiff(row.name, cfg.conflict ? 'config' : 'data')}
+              onClick={() => onOpenDiff(row.name, cfgConflictShown ? 'config' : 'data')}
               disabled={busy}
             >
-              {cfg.state === 'version-conflict' && cfg.conflict ? t('resolveVersion') : t('resolveConflict')}
+              {cfgConflictShown && cfg.state === 'version-conflict' ? t('resolveVersion') : t('resolveConflict')}
             </button>
           ) : null}
         </div>

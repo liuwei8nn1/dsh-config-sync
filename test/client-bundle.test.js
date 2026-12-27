@@ -159,6 +159,20 @@ test('client.js dictionaries have identical zh/en key sets and every key is non-
   }
 });
 
+test('sideBySideRows aligns local deletions with remote additions for config code diff', async () => {
+  const { sideBySideRows } = await import('../src/client/helpers.js');
+  const rows = sideBySideRows('{\n  "a": 1,\n  "same": true\n}', '{\n  "a": 2,\n  "same": true\n}');
+  assert.equal(rows.length, 4);
+  assert.equal(rows[1].left.kind, 'del');
+  assert.equal(rows[1].left.text, '  "a": 1,');
+  assert.equal(rows[1].right.kind, 'add');
+  assert.equal(rows[1].right.text, '  "a": 2,');
+  assert.equal(rows[2].left.kind, 'ctx');
+  assert.equal(rows[2].right.kind, 'ctx');
+  const onlyRemote = sideBySideRows('', '{\n  "x": 1\n}');
+  assert.ok(onlyRemote.every((r) => r.left === null && r.right.kind === 'add'));
+});
+
 test('every t(\'key\') literal used by the client exists in both dictionaries', async () => {
   const mod = await import('../src/client/i18n.js');
   const dirs = [path.join(root, 'src', 'client')];

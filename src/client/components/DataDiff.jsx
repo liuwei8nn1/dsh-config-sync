@@ -73,10 +73,13 @@ export function DataDiff({ data, passphrase, syncSecrets, busy, onSubmit }) {
   const loadText = (path, text) => setTexts((prev) => ({ ...prev, [path]: text ?? '' }));
 
   const anyLocked = files.some((f) => f.locked);
-  const missingChoice = files.filter((f) => !choices[f.path]);
-  const lockedNeedPass = files.filter((f) => f.locked && choices[f.path] === 'remote' && syncSecrets && !passphrase);
+  const lockUnresolved = files.filter((f) => f.locked && choices[f.path] === 'remote' && syncSecrets && !passphrase);
   const lockedBlocked = files.filter((f) => f.locked && choices[f.path] === 'remote' && !syncSecrets);
-  const unresolved = missingChoice.length + lockedNeedPass.length + lockedBlocked.length;
+  const missingChoice = files.filter((f) => !choices[f.path]);
+  const unresolved = missingChoice.length + lockUnresolved.length + lockedBlocked.length;
+  const fpMatch = data?.secretsFingerprintMatchesBase === true
+    ? t('cipherSameAsBase')
+    : (data?.secretsFingerprintMatchesBase === false ? t('cipherDiffersFromBase') : t('cipherNoBase'));
 
   const setAll = (choice) => {
     const next = {};
@@ -110,11 +113,25 @@ export function DataDiff({ data, passphrase, syncSecrets, busy, onSubmit }) {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-      {anyLocked ? (
+      {data?.passphraseError === 'bad-passphrase' ? (
+        <div className="dsh-sync-notice is-warn">
+          <div>{t('badPassphraseDataNote')}</div>
+        </div>
+      ) : anyLocked ? (
         <div className="dsh-sync-notice is-warn">
           <div>
             <div>{t('lockedNote')}</div>
             {!syncSecrets ? <div style={{ marginTop: 4 }}>{t('secretSyncDisabledNote')}</div> : null}
+          </div>
+        </div>
+      ) : null}
+      {data?.remoteSecretsEncrypted && data?.remoteSecretsFingerprint ? (
+        <div className="dsh-sync-notice">
+          <div>
+            {t('cipherFingerprintNote', { fp: data.remoteSecretsFingerprint })} · {fpMatch}
+            {data?.baseSecretsFingerprint ? (
+              <span className="dsh-sync-sub"> ({t('baseValue')}: {data.baseSecretsFingerprint})</span>
+            ) : null}
           </div>
         </div>
       ) : null}

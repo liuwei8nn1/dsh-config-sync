@@ -3,12 +3,9 @@ import { Modal } from './Modal.jsx';
 import { DataDiff } from './DataDiff.jsx';
 import { useT } from '../t-context.js';
 import { api } from '../api.js';
-import { errorText, formatValue, isMissing } from '../helpers.js';
-
-function valueClass(v) {
-  if (isMissing(v)) return ' is-missing';
-  return '';
-}
+import {
+  errorText, formatValue, prettyJson, sideBySideRows,
+} from '../helpers.js';
 
 function mergeKey(rowId, path) {
   return `${rowId}\u0000${path}`;
@@ -82,11 +79,31 @@ function ConfigTab({ plugin, list, cfg, passphrase, busy, runAction, reload }) {
   }
   const unsyncable = Array.isArray(cfg.unsyncable) ? cfg.unsyncable : [];
   const canMerge = !cfg.unsyncable;
+  const sc = cfg.secretsCompare || {};
+  const fpText = (fp) => {
+    if (!fp) return '';
+    if (sc.fingerprintMatchesBase === true) return `${t('cipherSameAsBase')}`;
+    if (sc.fingerprintMatchesBase === false) return `${t('cipherDiffersFromBase')}`;
+    return `${t('cipherNoBase')}`;
+  };
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
       {cfg.remoteSecretsEncrypted ? (
-        <div className="dsh-sync-notice is-warn">{t('remoteSecretsNote')}</div>
+        <div className={`dsh-sync-notice ${sc.state === 'equal' ? 'is-info' : (sc.state === 'different' || sc.state === 'bad-passphrase' ? 'is-warn' : 'is-info')}`}>
+          <div>
+            {sc.state === 'bad-passphrase' ? <div>{t('badPassphraseConfigNote')}</div>
+              : sc.state === 'different' ? (
+                <div>{t('configSecretsDifferent', { paths: (sc.paths || []).slice(0, 20).join(', ') || '—' })}</div>
+              ) : sc.state === 'equal' ? <div>{t('configSecretsEqualNote')}</div>
+                : <div>{t('remoteSecretsNote')}</div>}
+            {sc.remoteFingerprint ? (
+              <div className="dsh-sync-sub" style={{ marginTop: 3 }}>
+                {t('cipherFingerprintNote', { fp: sc.remoteFingerprint })} · {fpText(sc.remoteFingerprint)}
+              </div>
+            ) : null}
+          </div>
+        </div>
       ) : null}
       {unsyncable.length > 0 ? (
         <div className="dsh-sync-notice is-warn">
@@ -131,6 +148,9 @@ function ConfigTab({ plugin, list, cfg, passphrase, busy, runAction, reload }) {
           {entries.map((entry) => {
             const rowId = entry.rowId;
             const diffs = Array.isArray(entry.diffs) ? entry.diffs : [];
+            const localText = entry.localPresent ? prettyJson(entry.localEffective ?? {}) : '';
+            const remoteText = entry.remotePresent ? prettyJson(entry.remoteEffective ?? {}) : '';
+            const codeRows = localText !== remoteText ? sideBySideRows(localText, remoteText) : [];
             return (
               <div key={rowId} className="dsh-sync-entry">
                 <div className="dsh-sync-entry-head">
@@ -138,62 +158,82 @@ function ConfigTab({ plugin, list, cfg, passphrase, busy, runAction, reload }) {
                   <span>{t('moduleName')}: <b>{entry.moduleName ?? '?'}</b></span>
                   {!entry.localPresent ? <span className="dsh-sync-badge is-info">{t('badgeRemoteOnly')}</span> : null}
                   {!entry.remotePresent ? <span className="dsh-sync-badge is-neutral">{t('badgeLocalOnlyNoRemote')}</span> : null}
+                  {entry.hasSecretDiff ? <span className="dsh-sync-badge is-warn">{t('secretValueChanged')}</span> : null}
                 </div>
                 {diffs.length === 0 ? (
                   <div className="dsh-sync-sub" style={{ padding: '8px 10px' }}>{t('configEmpty')}</div>
                 ) : (
-                  <div style={{ overflowX: 'auto' }}>
-                    <table className="dsh-sync-diff-table">
-                      <thead>
-                        <tr>
-                          <th className="col-path">{t('fieldPath')}</th>
-                          <th className="col-val">{t('baseValue')}</th>
-                          <th className="col-val">{t('localValue')}</th>
-                          <th className="col-val">{t('remoteValue')}</th>
-                          <th className="col-choice">{t('mergeConfig')}</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {diffs.map((d) => {
-                          const local = choices[mergeKey(rowId, d.path)] === 'local';
-                          return (
-                            <tr key={d.path}>
-                              <td className="col-path" data-label={t('fieldPath')}>
-                                <span className="dsh-sync-path">{d.path === '' ? '(root)' : d.path}</span>
-                              </td>
-                              <td className="col-val" data-label={t('baseValue')}>
-                                <pre className={`dsh-sync-val${valueClass(d.base)}`}>{formatValue(d.base, t)}</pre>
-                              </td>
-                              <td className="col-val" data-label={t('localValue')}>
-                                <pre className={`dsh-sync-val is-local${valueClass(d.local)}`}>{formatValue(d.local, t)}</pre>
-                              </td>
-                              <td className="col-val" data-label={t('remoteValue')}>
-                                <pre className={`dsh-sync-val is-remote${valueClass(d.remote)}`}>{formatValue(d.remote, t)}</pre>
-                              </td>
-                              <td className="col-choice" data-label={t('mergeConfig')}>
-                                <div className="dsh-sync-seg" role="group" aria-label={`${d.path} merge choice`}>
-                                  <button
-                                    type="button"
-                                    className={local ? 'is-active' : ''}
-                                    aria-pressed={local}
-                                    disabled={busy}
-                                    onClick={() => setChoice(rowId, d.path, 'local')}
-                                  >{t('fieldLocal')}</button>
-                                  <button
-                                    type="button"
-                                    className={!local ? 'is-active' : ''}
-                                    aria-pressed={!local}
-                                    disabled={busy}
-                                    onClick={() => setChoice(rowId, d.path, 'remote')}
-                                  >{t('fieldRemote')}</button>
-                                </div>
-                              </td>
+                  <>
+                    {codeRows.length > 0 ? (
+                      <div className="dsh-sync-code-diff">
+                        <table className="dsh-sync-code-table">
+                          <thead>
+                            <tr>
+                              <th>{t('localValue')}</th>
+                              <th>{t('remoteValue')}</th>
                             </tr>
-                          );
-                        })}
-                      </tbody>
-                    </table>
-                  </div>
+                          </thead>
+                          <tbody>
+                            {codeRows.map((r, i) => (
+                              <tr key={i}>
+                                <td className={`dsh-sync-code-cell${r.left ? ` is-${r.left.kind}` : ' is-empty'}`}>
+                                  {r.left ? (
+                                    <div className="dsh-sync-code-line">
+                                      <span className="ln">{r.left.no ?? ''}</span>
+                                      <span className="code">{r.left.text === '' ? ' ' : r.left.text}</span>
+                                    </div>
+                                  ) : null}
+                                </td>
+                                <td className={`dsh-sync-code-cell${r.right ? ` is-${r.right.kind}` : ' is-empty'}`}>
+                                  {r.right ? (
+                                    <div className="dsh-sync-code-line">
+                                      <span className="ln">{r.right.no ?? ''}</span>
+                                      <span className="code">{r.right.text === '' ? ' ' : r.right.text}</span>
+                                    </div>
+                                  ) : null}
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    ) : (
+                      <div className="dsh-sync-sub" style={{ padding: '8px 10px' }}>{t('configSecretsOnlyDiff')}</div>
+                    )}
+                    <div className="dsh-sync-config-fields">
+                      <div className="dsh-sync-config-fields-title">{t('configFieldChoices')}</div>
+                      {diffs.map((d) => {
+                        const local = choices[mergeKey(rowId, d.path)] === 'local';
+                        return (
+                          <div key={d.path} className="dsh-sync-config-field">
+                            <span className="dsh-sync-path">{d.path === '' ? '(root)' : d.path}</span>
+                            {d.secret ? <span className="dsh-sync-badge is-warn">{t('secretValueChanged')}</span> : null}
+                            <div className="dsh-sync-seg" role="group" aria-label={`${d.path} merge choice`}>
+                              <button
+                                type="button"
+                                className={local ? 'is-active' : ''}
+                                aria-pressed={local}
+                                disabled={busy}
+                                onClick={() => setChoice(rowId, d.path, 'local')}
+                              >{t('fieldLocal')}</button>
+                              <button
+                                type="button"
+                                className={!local ? 'is-active' : ''}
+                                aria-pressed={!local}
+                                disabled={busy}
+                                onClick={() => setChoice(rowId, d.path, 'remote')}
+                              >{t('fieldRemote')}</button>
+                            </div>
+                            {!d.secret ? (
+                              <span className="dsh-sync-sub dsh-sync-config-field-values">
+                                {formatValue(d.local, t)} → {formatValue(d.remote, t)}
+                              </span>
+                            ) : null}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </>
                 )}
               </div>
             );

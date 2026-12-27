@@ -55,10 +55,10 @@ function actionSummary(res) {
   return out;
 }
 
-function StatCard({ label, value, tone }) {
+function StatCard({ label, value, tone, title }) {
   const zero = !value;
   return (
-    <div className={`dsh-sync-stat${zero ? ' is-zero' : (tone ? ` is-${tone}` : '')}`}>
+    <div className={`dsh-sync-stat${zero ? ' is-zero' : (tone ? ` is-${tone}` : '')}`} title={title}>
       <span className="dsh-sync-stat-label">{label}</span>
       <span className="dsh-sync-stat-value">{value || 0}</span>
     </div>
@@ -286,6 +286,19 @@ export function SyncPanel({ embedded = false }) {
     });
   }, [rows, selections]);
 
+  const selectedConflictStats = useMemo(() => {
+    let conflicts = 0;
+    let versionConflicts = 0;
+    for (const row of rows) {
+      const sel = selections[row.name] || {};
+      const cfgConflict = !!(row.config && row.config.conflict && sel.config);
+      const dataConflict = !!(row.data && row.data.conflict && sel.data);
+      if (cfgConflict || dataConflict) conflicts += 1;
+      if (row.config && row.config.state === 'version-conflict' && sel.config) versionConflicts += 1;
+    }
+    return { conflicts, versionConflicts };
+  }, [rows, selections]);
+
   const selectedCounts = useMemo(() => {
     let config = 0;
     let data = 0;
@@ -449,8 +462,8 @@ export function SyncPanel({ embedded = false }) {
           <>
             <div className="dsh-sync-summary">
               <StatCard label={t('sumTotal')} value={summary.total || 0} />
-              <StatCard label={t('sumConflicts')} value={summary.conflicts || 0} tone="danger" />
-              <StatCard label={t('sumVersionConflicts')} value={summary.versionConflicts || 0} tone="danger" />
+              <StatCard label={t('sumConflicts')} value={selectedConflictStats.conflicts} tone="danger" title={t('sumConflictsHint')} />
+              <StatCard label={t('sumVersionConflicts')} value={selectedConflictStats.versionConflicts} tone="danger" title={t('sumConflictsHint')} />
               <StatCard label={t('sumUpdatable')} value={summary.updatable || 0} tone="info" />
               <StatCard label={t('sumRemoteOnly')} value={summary.remoteOnly || 0} tone="info" />
               <StatCard label={t('sumEnabledMismatch')} value={summary.enabledMismatch || 0} tone="warn" />

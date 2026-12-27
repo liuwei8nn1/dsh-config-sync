@@ -105,6 +105,8 @@ var zh = {
   remoteNotLoaded: "\u8FDC\u7A0B\u672A\u52A0\u8F7D",
   sumTotal: "\u63D2\u4EF6\u603B\u6570",
   sumConflicts: "\u51B2\u7A81",
+  sumConflictsHint: "\u4EC5\u7EDF\u8BA1\u5DF2\u52FE\u9009\u7684\u914D\u7F6E/\u6570\u636E\uFF1B\u672A\u52FE\u9009\u7684\u51B2\u7A81\u4E0D\u663E\u793A\u3001\u4E0D\u963B\u585E\u5E94\u7528\u3002",
+  stateUncheckedDiff: "\u6709\u5DEE\u5F02",
   sumConfigConflicts: "\u914D\u7F6E\u51B2\u7A81",
   sumDataConflicts: "\u6570\u636E\u51B2\u7A81",
   sumVersionConflicts: "\u7248\u672C\u51B2\u7A81",
@@ -192,6 +194,17 @@ var zh = {
   fieldLocal: "\u672C\u673A",
   fieldRemote: "\u8FDC\u7A0B",
   mergeHint: "\u6BCF\u4E2A\u5DEE\u5F02\u5B57\u6BB5\u9ED8\u8BA4\u4F7F\u7528\u8FDC\u7A0B\u503C\uFF1B\u9009\u62E9\u201C\u672C\u673A\u201D\u7684\u5B57\u6BB5\u53D6\u672C\u673A\u503C\u3002",
+  configFieldChoices: "\u5DEE\u5F02\u5B57\u6BB5\uFF08\u5408\u5E76\u65F6\u751F\u6548\uFF09",
+  secretValueChanged: "\u5BC6\u94A5\u503C\u6709\u5DEE\u5F02",
+  configSecretsOnlyDiff: "\u516C\u5F00\u914D\u7F6E\u4E00\u81F4\uFF0C\u4EC5\u5BC6\u94A5\u503C\u5B58\u5728\u5DEE\u5F02\uFF08\u5185\u5BB9\u5DF2\u9690\u85CF\uFF09\u3002",
+  configSecretsDifferent: "\u5BC6\u94A5\u503C\u5B58\u5728\u5DEE\u5F02\uFF08\u5DF2\u89E3\u5BC6\u5E76\u4EE5\u660E\u6587\u5BF9\u6BD4\uFF0C\u4E0D\u663E\u793A\u5177\u4F53\u503C\uFF09\uFF1A{paths}",
+  configSecretsEqualNote: "\u914D\u7F6E\u5BC6\u94A5\u503C\u4E00\u81F4\uFF08\u5DF2\u89E3\u5BC6\u5E76\u4EE5\u660E\u6587\u5BF9\u6BD4\uFF0C\u4E0D\u663E\u793A\u5177\u4F53\u503C\uFF09\u3002",
+  badPassphraseConfigNote: "\u53E3\u4EE4\u9519\u8BEF\u6216\u5BC6\u6587\u635F\u574F\uFF0C\u65E0\u6CD5\u89E3\u5BC6\u8FDC\u7A0B\u914D\u7F6E\u5BC6\u94A5\uFF1B\u5DF2\u56DE\u9000\u4E3A\u5BC6\u6587\u6307\u7EB9\u4E0E\u516C\u5F00\u914D\u7F6E\u5BF9\u6BD4\u3002",
+  badPassphraseDataNote: "\u53E3\u4EE4\u9519\u8BEF\u6216\u5BC6\u6587\u635F\u574F\uFF0C\u65E0\u6CD5\u89E3\u5BC6\u8FDC\u7A0B\u52A0\u5BC6\u6587\u4EF6\uFF1B\u5DF2\u56DE\u9000\u4E3A\u5BC6\u6587\u6307\u7EB9\u4E0E\u6587\u4EF6\u5143\u6570\u636E\u5BF9\u6BD4\u3002",
+  cipherFingerprintNote: "\u8FDC\u7A0B\u5BC6\u6587\u6307\u7EB9\uFF1A{fp}",
+  cipherSameAsBase: "\u4E0E\u57FA\u7EBF\u4E00\u81F4\uFF08\u5BC6\u6587\u672A\u53D8\u5316\uFF09",
+  cipherDiffersFromBase: "\u4E0E\u57FA\u7EBF\u4E0D\u540C\uFF08\u5BC6\u6587\u5DF2\u53D8\u5316\uFF09",
+  cipherNoBase: "\u65E0\u57FA\u7EBF\u6307\u7EB9\uFF08\u4E0B\u6B21\u4E0A\u4F20/\u5E94\u7528\u540E\u8BB0\u5F55\uFF09",
   dataFileEqual: "\u4E00\u81F4",
   dataFileRemoteOnly: "\u4EC5\u8FDC\u7A0B\u65B0\u589E",
   dataFileLocalOnly: "\u4EC5\u672C\u673A\u65B0\u589E",
@@ -212,7 +225,7 @@ var zh = {
   mergedContent: "\u5408\u5E76\u540E\u7684\u6587\u672C",
   binaryNoMerge: "\u4E8C\u8FDB\u5236\u6587\u4EF6\u53EA\u80FD\u6574\u4FA7\u9009\u62E9\u672C\u673A\u6216\u8FDC\u7A0B\u3002",
   secretFileNote: "\u5BC6\u94A5\u6587\u4EF6\u5185\u5BB9\u5DF2\u9690\u85CF\uFF0C\u53EA\u80FD\u6574\u4FA7\u9009\u62E9\u672C\u673A\u6216\u8FDC\u7A0B\uFF1B\u9009\u62E9\u8FDC\u7A0B\u9700\u8981\u53E3\u4EE4\u3002",
-  lockedNote: "\u8FDC\u7A0B\u6587\u4EF6\u5DF2\u52A0\u5BC6\uFF0C\u9700\u8981\u53E3\u4EE4\u89E3\u5BC6\u540E\u624D\u80FD\u5BF9\u6BD4\u548C\u5E94\u7528\u3002",
+  lockedNote: "\u8FDC\u7A0B\u6587\u4EF6\u5DF2\u52A0\u5BC6\uFF1B\u89E3\u5BC6\u540E\u53EF\u505A\u660E\u6587\u5BF9\u6BD4\u5E76\u5E94\u7528\uFF0C\u672A\u89E3\u5BC6\u65F6\u4ECD\u4F1A\u663E\u793A\u5BC6\u6587\u6307\u7EB9\u4E0E\u6587\u4EF6\u5143\u6570\u636E\u3002",
   passphrase: "\u53E3\u4EE4",
   passphrasePlaceholder: "\u4EC5\u672C\u6B21\u4F1A\u8BDD\u5185\u5B58\uFF0C\u4E0D\u4FDD\u5B58",
   passphraseHint: "\u53E3\u4EE4\u53EA\u4FDD\u5B58\u5728\u5F53\u524D\u4F1A\u8BDD\u5185\u5B58\u4E2D\uFF0C\u968F\u8BF7\u6C42\u53D1\u9001\uFF1B\u4E0D\u4F1A\u5199\u5165\u78C1\u76D8\u3001\u65E5\u5FD7\u6216 Git\u3002\u53EA\u9700\u5728\u201C\u8BBE\u7F6E\u201D\u91CC\u914D\u7F6E\u4E00\u6B21\uFF0C\u6240\u6709\u63D2\u4EF6\u4E0E\u5DEE\u5F02/\u4E0A\u4F20/\u5E94\u7528\u5171\u7528\u3002",
@@ -374,6 +387,8 @@ var en = {
   remoteNotLoaded: "Remote not loaded",
   sumTotal: "Plugins",
   sumConflicts: "Conflicts",
+  sumConflictsHint: "Counts only checked config/data aspects; unchecked conflicts are neither shown nor blocking.",
+  stateUncheckedDiff: "Diff",
   sumConfigConflicts: "Config conflicts",
   sumDataConflicts: "Data conflicts",
   sumVersionConflicts: "Version conflicts",
@@ -461,6 +476,17 @@ var en = {
   fieldLocal: "Local",
   fieldRemote: "Remote",
   mergeHint: "Each differing field uses the remote value by default; fields marked \u201CLocal\u201D take the local value.",
+  configFieldChoices: "Diff fields (used by merge)",
+  secretValueChanged: "Secret value differs",
+  configSecretsOnlyDiff: "Public config matches; only secret values differ (content hidden).",
+  configSecretsDifferent: "Secret values differ (decrypted and compared in plaintext; values not shown): {paths}",
+  configSecretsEqualNote: "Config secret values match (decrypted and compared in plaintext; values not shown).",
+  badPassphraseConfigNote: "Wrong passphrase or corrupted ciphertext: remote config secrets could not be decrypted; fell back to ciphertext fingerprint and public config comparison.",
+  badPassphraseDataNote: "Wrong passphrase or corrupted ciphertext: remote encrypted files could not be decrypted; fell back to ciphertext fingerprint and file metadata comparison.",
+  cipherFingerprintNote: "Remote ciphertext fingerprint: {fp}",
+  cipherSameAsBase: "same as baseline (ciphertext unchanged)",
+  cipherDiffersFromBase: "differs from baseline (ciphertext changed)",
+  cipherNoBase: "no baseline fingerprint (recorded after next upload/apply)",
   dataFileEqual: "Equal",
   dataFileRemoteOnly: "Added remotely",
   dataFileLocalOnly: "Added locally",
@@ -481,7 +507,7 @@ var en = {
   mergedContent: "Merged text",
   binaryNoMerge: "Binary files can only take one whole side (local or remote).",
   secretFileNote: "Secret file content is hidden; choose one whole side. Choosing remote requires a passphrase.",
-  lockedNote: "Remote file is encrypted; a passphrase is required to compare and apply it.",
+  lockedNote: "Remote files are encrypted; decrypt them for plaintext comparison and apply. Without decryption, ciphertext fingerprints and file metadata are still compared.",
   passphrase: "Passphrase",
   passphrasePlaceholder: "Session memory only, never saved",
   passphraseHint: "The passphrase stays only in session memory and is sent with requests; it is never written to disk, logs or Git. Configure it once in Settings and all plugins plus diff/upload/apply share it.",
@@ -710,6 +736,109 @@ function utf8ToBase64(text) {
   }
   return Buffer.from(str, "utf8").toString("base64");
 }
+function lineDiff(aText, bText) {
+  const a = aText === "" ? [] : String(aText).replace(/\r\n/g, "\n").split("\n");
+  const b = bText === "" ? [] : String(bText).replace(/\r\n/g, "\n").split("\n");
+  const n = a.length;
+  const m = b.length;
+  const out = [];
+  let prefix = 0;
+  while (prefix < n && prefix < m && a[prefix] === b[prefix]) prefix += 1;
+  let suffix = 0;
+  while (suffix < n - prefix && suffix < m - prefix && a[n - 1 - suffix] === b[m - 1 - suffix]) suffix += 1;
+  for (let i = 0; i < prefix; i += 1) out.push({ t: " ", text: a[i], a: i + 1, b: i + 1 });
+  const aMid = a.slice(prefix, n - suffix);
+  const bMid = b.slice(prefix, m - suffix);
+  const aa = aMid.length;
+  const bb = bMid.length;
+  if (aa === 0) {
+    for (let j = 0; j < bb; j += 1) out.push({ t: "+", text: bMid[j], b: prefix + j + 1 });
+  } else if (bb === 0) {
+    for (let i = 0; i < aa; i += 1) out.push({ t: "-", text: aMid[i], a: prefix + i + 1 });
+  } else if (aa * bb > 1e6) {
+    for (let i = 0; i < aa; i += 1) out.push({ t: "-", text: aMid[i], a: prefix + i + 1 });
+    for (let j = 0; j < bb; j += 1) out.push({ t: "+", text: bMid[j], b: prefix + j + 1 });
+  } else {
+    const width = bb + 1;
+    const dp = new Uint32Array((aa + 1) * width);
+    for (let i2 = aa - 1; i2 >= 0; i2 -= 1) {
+      for (let j2 = bb - 1; j2 >= 0; j2 -= 1) {
+        dp[i2 * width + j2] = aMid[i2] === bMid[j2] ? dp[(i2 + 1) * width + (j2 + 1)] + 1 : Math.max(dp[(i2 + 1) * width + j2], dp[i2 * width + (j2 + 1)]);
+      }
+    }
+    let i = 0;
+    let j = 0;
+    while (i < aa && j < bb) {
+      if (aMid[i] === bMid[j]) {
+        out.push({ t: " ", text: aMid[i], a: prefix + i + 1, b: prefix + j + 1 });
+        i += 1;
+        j += 1;
+      } else if (dp[(i + 1) * width + j] >= dp[i * width + (j + 1)]) {
+        out.push({ t: "-", text: aMid[i], a: prefix + i + 1 });
+        i += 1;
+      } else {
+        out.push({ t: "+", text: bMid[j], b: prefix + j + 1 });
+        j += 1;
+      }
+    }
+    while (i < aa) {
+      out.push({ t: "-", text: aMid[i], a: prefix + i + 1 });
+      i += 1;
+    }
+    while (j < bb) {
+      out.push({ t: "+", text: bMid[j], b: prefix + j + 1 });
+      j += 1;
+    }
+  }
+  for (let k = 0; k < suffix; k += 1) {
+    const ai = n - suffix + k;
+    const bi = m - suffix + k;
+    out.push({ t: " ", text: a[ai], a: ai + 1, b: bi + 1 });
+  }
+  return out;
+}
+function sideBySideRows(aText, bText) {
+  const lines = lineDiff(aText, bText);
+  const rows = [];
+  let i = 0;
+  while (i < lines.length) {
+    const cur = lines[i];
+    if (cur.t === " ") {
+      rows.push({ left: { no: cur.a, text: cur.text, kind: "ctx" }, right: { no: cur.b, text: cur.text, kind: "ctx" } });
+      i += 1;
+      continue;
+    }
+    const dels = [];
+    const adds = [];
+    while (i < lines.length && lines[i].t === "-") {
+      dels.push(lines[i]);
+      i += 1;
+    }
+    while (i < lines.length && lines[i].t === "+") {
+      adds.push(lines[i]);
+      i += 1;
+    }
+    if (dels.length === 0 && adds.length === 0) {
+      i += 1;
+      continue;
+    }
+    const len = Math.max(dels.length, adds.length);
+    for (let k = 0; k < len; k += 1) {
+      rows.push({
+        left: dels[k] ? { no: dels[k].a, text: dels[k].text, kind: "del" } : null,
+        right: adds[k] ? { no: adds[k].b, text: adds[k].text, kind: "add" } : null
+      });
+    }
+  }
+  return rows;
+}
+function prettyJson(value) {
+  try {
+    return JSON.stringify(value, null, 2);
+  } catch {
+    return String(value);
+  }
+}
 function toneForConfigState(state) {
   switch (state) {
     case "equal":
@@ -810,6 +939,12 @@ function PluginRow({ row, sel, onToggle, busy, onAction, onOpenDiff, onRemoveReq
   const canOpenData = !isLocalPath && !!remote && data.state !== "none";
   const checkedConfig = !!(sel && sel.config);
   const checkedData = !!(sel && sel.data);
+  const cfgConflictShown = !!cfg.conflict && checkedConfig;
+  const dataConflictShown = !!data.conflict && checkedData;
+  const cfgLabel = cfg.conflict && !checkedConfig ? t("stateUncheckedDiff") : cfgKey;
+  const dataLabel = data.conflict && !checkedData ? t("stateUncheckedDiff") : dataKey;
+  const cfgTone = isLocalPath ? "muted" : cfg.conflict && !checkedConfig ? "muted" : toneForConfigState(cfg.state);
+  const dataTone = isLocalPath ? "muted" : data.conflict && !checkedData ? "muted" : toneForDataState(data.state);
   const versionBadges = [];
   if (isLocalPath) versionBadges.push(/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "dsh-sync-badge is-neutral", children: t("badgeLocalOnly") }, "lp"));
   if (!isLocalPath && !local && remote) versionBadges.push(/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "dsh-sync-badge is-info", children: t("badgeRemoteOnly") }, "ro"));
@@ -840,8 +975,8 @@ function PluginRow({ row, sel, onToggle, busy, onAction, onOpenDiff, onRemoveReq
     ] }) }),
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { "data-label": t("colConfig"), children: stateBadge({
       state: cfg.state,
-      labelKey: cfgKey,
-      tone: isLocalPath ? "muted" : toneForConfigState(cfg.state),
+      labelKey: cfgLabel,
+      tone: cfgTone,
       canOpen: canOpenCfg,
       onOpen: () => onOpenDiff(row.name, "config"),
       busy,
@@ -850,8 +985,8 @@ function PluginRow({ row, sel, onToggle, busy, onAction, onOpenDiff, onRemoveReq
     }) }),
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { "data-label": t("colData"), children: stateBadge({
       state: data.state,
-      labelKey: dataKey,
-      tone: isLocalPath ? "muted" : toneForDataState(data.state),
+      labelKey: dataLabel,
+      tone: dataTone,
       canOpen: canOpenData,
       onOpen: () => onOpenDiff(row.name, "data"),
       busy,
@@ -873,14 +1008,14 @@ function PluginRow({ row, sel, onToggle, busy, onAction, onOpenDiff, onRemoveReq
         }
       ) : null,
       row.actions && row.actions.remove ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", className: "dsh-sync-btn is-danger is-small", onClick: () => onRemoveRequest(row.name), disabled: busy, children: t("remove") }) : null,
-      cfg.conflict || data.conflict ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+      cfgConflictShown || dataConflictShown ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
         "button",
         {
           type: "button",
           className: "dsh-sync-btn is-danger is-small",
-          onClick: () => onOpenDiff(row.name, cfg.conflict ? "config" : "data"),
+          onClick: () => onOpenDiff(row.name, cfgConflictShown ? "config" : "data"),
           disabled: busy,
-          children: cfg.state === "version-conflict" && cfg.conflict ? t("resolveVersion") : t("resolveConflict")
+          children: cfgConflictShown && cfg.state === "version-conflict" ? t("resolveVersion") : t("resolveConflict")
         }
       ) : null
     ] }) }),
@@ -1045,10 +1180,11 @@ function DataDiff({ data, passphrase, syncSecrets, busy, onSubmit }) {
   };
   const loadText = (path, text) => setTexts((prev) => ({ ...prev, [path]: text ?? "" }));
   const anyLocked = files.some((f) => f.locked);
-  const missingChoice = files.filter((f) => !choices[f.path]);
-  const lockedNeedPass = files.filter((f) => f.locked && choices[f.path] === "remote" && syncSecrets && !passphrase);
+  const lockUnresolved = files.filter((f) => f.locked && choices[f.path] === "remote" && syncSecrets && !passphrase);
   const lockedBlocked = files.filter((f) => f.locked && choices[f.path] === "remote" && !syncSecrets);
-  const unresolved = missingChoice.length + lockedNeedPass.length + lockedBlocked.length;
+  const missingChoice = files.filter((f) => !choices[f.path]);
+  const unresolved = missingChoice.length + lockUnresolved.length + lockedBlocked.length;
+  const fpMatch = data?.secretsFingerprintMatchesBase === true ? t("cipherSameAsBase") : data?.secretsFingerprintMatchesBase === false ? t("cipherDiffersFromBase") : t("cipherNoBase");
   const setAll = (choice) => {
     const next = {};
     for (const f of files) {
@@ -1076,9 +1212,21 @@ function DataDiff({ data, passphrase, syncSecrets, busy, onSubmit }) {
     return /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dsh-sync-notice", children: t("dataEmpty") });
   }
   return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { style: { display: "flex", flexDirection: "column", gap: 10 }, children: [
-    anyLocked ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dsh-sync-notice is-warn", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
+    data?.passphraseError === "bad-passphrase" ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dsh-sync-notice is-warn", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { children: t("badPassphraseDataNote") }) }) : anyLocked ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dsh-sync-notice is-warn", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
       /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { children: t("lockedNote") }),
       !syncSecrets ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { style: { marginTop: 4 }, children: t("secretSyncDisabledNote") }) : null
+    ] }) }) : null,
+    data?.remoteSecretsEncrypted && data?.remoteSecretsFingerprint ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dsh-sync-notice", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { children: [
+      t("cipherFingerprintNote", { fp: data.remoteSecretsFingerprint }),
+      " \xB7 ",
+      fpMatch,
+      data?.baseSecretsFingerprint ? /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "dsh-sync-sub", children: [
+        " (",
+        t("baseValue"),
+        ": ",
+        data.baseSecretsFingerprint,
+        ")"
+      ] }) : null
     ] }) }) : null,
     data?.secretsOmitted > 0 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dsh-sync-notice", children: t("dataSecretsOmitted", { count: data.secretsOmitted }) }) : null,
     /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { style: { display: "flex", flexDirection: "column", gap: 8 }, children: files.map((f) => {
@@ -1181,10 +1329,6 @@ function DataDiff({ data, passphrase, syncSecrets, busy, onSubmit }) {
 
 // src/client/components/DiffModal.jsx
 var import_jsx_runtime4 = require("react/jsx-runtime");
-function valueClass(v) {
-  if (isMissing(v)) return " is-missing";
-  return "";
-}
 function mergeKey(rowId, path) {
   return `${rowId}\0${path}`;
 }
@@ -1247,8 +1391,22 @@ function ConfigTab({ plugin, list, cfg, passphrase, busy, runAction, reload }) {
   }
   const unsyncable = Array.isArray(cfg.unsyncable) ? cfg.unsyncable : [];
   const canMerge = !cfg.unsyncable;
+  const sc = cfg.secretsCompare || {};
+  const fpText = (fp) => {
+    if (!fp) return "";
+    if (sc.fingerprintMatchesBase === true) return `${t("cipherSameAsBase")}`;
+    if (sc.fingerprintMatchesBase === false) return `${t("cipherDiffersFromBase")}`;
+    return `${t("cipherNoBase")}`;
+  };
   return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { style: { display: "flex", flexDirection: "column", gap: 10 }, children: [
-    cfg.remoteSecretsEncrypted ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-sync-notice is-warn", children: t("remoteSecretsNote") }) : null,
+    cfg.remoteSecretsEncrypted ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: `dsh-sync-notice ${sc.state === "equal" ? "is-info" : sc.state === "different" || sc.state === "bad-passphrase" ? "is-warn" : "is-info"}`, children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { children: [
+      sc.state === "bad-passphrase" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { children: t("badPassphraseConfigNote") }) : sc.state === "different" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { children: t("configSecretsDifferent", { paths: (sc.paths || []).slice(0, 20).join(", ") || "\u2014" }) }) : sc.state === "equal" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { children: t("configSecretsEqualNote") }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { children: t("remoteSecretsNote") }),
+      sc.remoteFingerprint ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-sync-sub", style: { marginTop: 3 }, children: [
+        t("cipherFingerprintNote", { fp: sc.remoteFingerprint }),
+        " \xB7 ",
+        fpText(sc.remoteFingerprint)
+      ] }) : null
+    ] }) }) : null,
     unsyncable.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-sync-notice is-warn", children: t("unsyncableNotice", { rows: unsyncable.map((u) => `${u.rowId || "?"}${u.reason ? ` (${u.reason})` : ""}`).join(", ") }) }) : null,
     secretList.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-sync-notice", children: t("secretPathsNotice", { paths: secretList.slice(0, 20).join(", ") }) }) : null,
     versionMismatch ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-sync-notice is-danger", role: "alert", children: [
@@ -1270,6 +1428,9 @@ function ConfigTab({ plugin, list, cfg, passphrase, busy, runAction, reload }) {
       entries.map((entry) => {
         const rowId = entry.rowId;
         const diffs = Array.isArray(entry.diffs) ? entry.diffs : [];
+        const localText = entry.localPresent ? prettyJson(entry.localEffective ?? {}) : "";
+        const remoteText = entry.remotePresent ? prettyJson(entry.remoteEffective ?? {}) : "";
+        const codeRows = localText !== remoteText ? sideBySideRows(localText, remoteText) : [];
         return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-sync-entry", children: [
           /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-sync-entry-head", children: [
             /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { children: [
@@ -1283,50 +1444,66 @@ function ConfigTab({ plugin, list, cfg, passphrase, busy, runAction, reload }) {
               /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("b", { children: entry.moduleName ?? "?" })
             ] }),
             !entry.localPresent ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-sync-badge is-info", children: t("badgeRemoteOnly") }) : null,
-            !entry.remotePresent ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-sync-badge is-neutral", children: t("badgeLocalOnlyNoRemote") }) : null
+            !entry.remotePresent ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-sync-badge is-neutral", children: t("badgeLocalOnlyNoRemote") }) : null,
+            entry.hasSecretDiff ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-sync-badge is-warn", children: t("secretValueChanged") }) : null
           ] }),
-          diffs.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-sync-sub", style: { padding: "8px 10px" }, children: t("configEmpty") }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { style: { overflowX: "auto" }, children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("table", { className: "dsh-sync-diff-table", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("tr", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("th", { className: "col-path", children: t("fieldPath") }),
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("th", { className: "col-val", children: t("baseValue") }),
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("th", { className: "col-val", children: t("localValue") }),
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("th", { className: "col-val", children: t("remoteValue") }),
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("th", { className: "col-choice", children: t("mergeConfig") })
-            ] }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("tbody", { children: diffs.map((d) => {
-              const local = choices[mergeKey(rowId, d.path)] === "local";
-              return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("tr", { children: [
-                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("td", { className: "col-path", "data-label": t("fieldPath"), children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-sync-path", children: d.path === "" ? "(root)" : d.path }) }),
-                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("td", { className: "col-val", "data-label": t("baseValue"), children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("pre", { className: `dsh-sync-val${valueClass(d.base)}`, children: formatValue(d.base, t) }) }),
-                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("td", { className: "col-val", "data-label": t("localValue"), children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("pre", { className: `dsh-sync-val is-local${valueClass(d.local)}`, children: formatValue(d.local, t) }) }),
-                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("td", { className: "col-val", "data-label": t("remoteValue"), children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("pre", { className: `dsh-sync-val is-remote${valueClass(d.remote)}`, children: formatValue(d.remote, t) }) }),
-                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("td", { className: "col-choice", "data-label": t("mergeConfig"), children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-sync-seg", role: "group", "aria-label": `${d.path} merge choice`, children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
-                    "button",
-                    {
-                      type: "button",
-                      className: local ? "is-active" : "",
-                      "aria-pressed": local,
-                      disabled: busy,
-                      onClick: () => setChoice(rowId, d.path, "local"),
-                      children: t("fieldLocal")
-                    }
-                  ),
-                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
-                    "button",
-                    {
-                      type: "button",
-                      className: !local ? "is-active" : "",
-                      "aria-pressed": !local,
-                      disabled: busy,
-                      onClick: () => setChoice(rowId, d.path, "remote"),
-                      children: t("fieldRemote")
-                    }
-                  )
-                ] }) })
-              ] }, d.path);
-            }) })
-          ] }) })
+          diffs.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-sync-sub", style: { padding: "8px 10px" }, children: t("configEmpty") }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
+            codeRows.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-sync-code-diff", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("table", { className: "dsh-sync-code-table", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("tr", { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("th", { children: t("localValue") }),
+                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("th", { children: t("remoteValue") })
+              ] }) }),
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("tbody", { children: codeRows.map((r, i) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("tr", { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("td", { className: `dsh-sync-code-cell${r.left ? ` is-${r.left.kind}` : " is-empty"}`, children: r.left ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-sync-code-line", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "ln", children: r.left.no ?? "" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "code", children: r.left.text === "" ? " " : r.left.text })
+                ] }) : null }),
+                /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("td", { className: `dsh-sync-code-cell${r.right ? ` is-${r.right.kind}` : " is-empty"}`, children: r.right ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-sync-code-line", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "ln", children: r.right.no ?? "" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "code", children: r.right.text === "" ? " " : r.right.text })
+                ] }) : null })
+              ] }, i)) })
+            ] }) }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-sync-sub", style: { padding: "8px 10px" }, children: t("configSecretsOnlyDiff") }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-sync-config-fields", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-sync-config-fields-title", children: t("configFieldChoices") }),
+              diffs.map((d) => {
+                const local = choices[mergeKey(rowId, d.path)] === "local";
+                return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-sync-config-field", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-sync-path", children: d.path === "" ? "(root)" : d.path }),
+                  d.secret ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "dsh-sync-badge is-warn", children: t("secretValueChanged") }) : null,
+                  /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "dsh-sync-seg", role: "group", "aria-label": `${d.path} merge choice`, children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+                      "button",
+                      {
+                        type: "button",
+                        className: local ? "is-active" : "",
+                        "aria-pressed": local,
+                        disabled: busy,
+                        onClick: () => setChoice(rowId, d.path, "local"),
+                        children: t("fieldLocal")
+                      }
+                    ),
+                    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
+                      "button",
+                      {
+                        type: "button",
+                        className: !local ? "is-active" : "",
+                        "aria-pressed": !local,
+                        disabled: busy,
+                        onClick: () => setChoice(rowId, d.path, "remote"),
+                        children: t("fieldRemote")
+                      }
+                    )
+                  ] }),
+                  !d.secret ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("span", { className: "dsh-sync-sub dsh-sync-config-field-values", children: [
+                    formatValue(d.local, t),
+                    " \u2192 ",
+                    formatValue(d.remote, t)
+                  ] }) : null
+                ] }, d.path);
+              })
+            ] })
+          ] })
         ] }, rowId);
       }),
       /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "dsh-sync-hint", children: t("mergeHint") }),
@@ -1806,9 +1983,9 @@ function actionSummary(res) {
   };
   return out;
 }
-function StatCard({ label, value, tone }) {
+function StatCard({ label, value, tone, title }) {
   const zero = !value;
-  return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: `dsh-sync-stat${zero ? " is-zero" : tone ? ` is-${tone}` : ""}`, children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: `dsh-sync-stat${zero ? " is-zero" : tone ? ` is-${tone}` : ""}`, title, children: [
     /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "dsh-sync-stat-label", children: label }),
     /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "dsh-sync-stat-value", children: value || 0 })
   ] });
@@ -2012,6 +2189,18 @@ function SyncPanel({ embedded = false }) {
       return row.config && row.config.conflict && sel.config || row.data && row.data.conflict && sel.data;
     });
   }, [rows, selections]);
+  const selectedConflictStats = (0, import_react7.useMemo)(() => {
+    let conflicts = 0;
+    let versionConflicts = 0;
+    for (const row of rows) {
+      const sel = selections[row.name] || {};
+      const cfgConflict = !!(row.config && row.config.conflict && sel.config);
+      const dataConflict = !!(row.data && row.data.conflict && sel.data);
+      if (cfgConflict || dataConflict) conflicts += 1;
+      if (row.config && row.config.state === "version-conflict" && sel.config) versionConflicts += 1;
+    }
+    return { conflicts, versionConflicts };
+  }, [rows, selections]);
   const selectedCounts = (0, import_react7.useMemo)(() => {
     let config = 0;
     let data = 0;
@@ -2180,8 +2369,8 @@ function SyncPanel({ embedded = false }) {
       status ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(import_jsx_runtime10.Fragment, { children: [
         /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "dsh-sync-summary", children: [
           /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(StatCard, { label: t("sumTotal"), value: summary.total || 0 }),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(StatCard, { label: t("sumConflicts"), value: summary.conflicts || 0, tone: "danger" }),
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(StatCard, { label: t("sumVersionConflicts"), value: summary.versionConflicts || 0, tone: "danger" }),
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(StatCard, { label: t("sumConflicts"), value: selectedConflictStats.conflicts, tone: "danger", title: t("sumConflictsHint") }),
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(StatCard, { label: t("sumVersionConflicts"), value: selectedConflictStats.versionConflicts, tone: "danger", title: t("sumConflictsHint") }),
           /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(StatCard, { label: t("sumUpdatable"), value: summary.updatable || 0, tone: "info" }),
           /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(StatCard, { label: t("sumRemoteOnly"), value: summary.remoteOnly || 0, tone: "info" }),
           /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(StatCard, { label: t("sumEnabledMismatch"), value: summary.enabledMismatch || 0, tone: "warn" }),
@@ -2536,6 +2725,21 @@ button.dsh-sync-badge:focus-visible { outline: 2px solid var(--dsw-focus-ring-co
 .dsh-sync-val.is-missing { color: var(--dsh-sync-text-3); font-style: italic; }
 .dsh-sync-val.is-secret { color: var(--dsh-sync-warn); font-style: italic; }
 .dsh-sync-path { font-family: var(--dsh-sync-mono); font-size: 11.5px; word-break: break-all; }
+.dsh-sync-code-diff { border-bottom: var(--dsh-sync-border); overflow: auto; max-height: 360px; background: var(--dsw-alias-bg-base, var(--dsh-sync-card)); }
+.dsh-sync-code-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-family: var(--dsh-sync-mono); font-size: 11.5px; line-height: 1.55; }
+.dsh-sync-code-table th { position: sticky; top: 0; z-index: 1; text-align: left; font-weight: 500; font-size: 11px; color: var(--dsh-sync-text-2); padding: 4px 8px; border-bottom: var(--dsh-sync-border); background: var(--dsh-sync-card-2); }
+.dsh-sync-code-table td { padding: 0; vertical-align: top; width: 50%; }
+.dsh-sync-code-table td + td { border-left: var(--dsh-sync-border); }
+.dsh-sync-code-cell.is-del { background: color-mix(in srgb, var(--dsh-sync-danger) 12%, transparent); }
+.dsh-sync-code-cell.is-add { background: color-mix(in srgb, var(--dsh-sync-ok) 15%, transparent); }
+.dsh-sync-code-cell.is-empty { background: color-mix(in srgb, var(--dsh-sync-text-3) 7%, transparent); }
+.dsh-sync-code-line { display: flex; min-height: 18px; }
+.dsh-sync-code-line .ln { flex: none; width: 34px; padding-right: 8px; text-align: right; color: var(--dsh-sync-text-3); user-select: none; }
+.dsh-sync-code-line .code { flex: 1; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.dsh-sync-config-fields { display: flex; flex-direction: column; gap: 5px; padding: 8px 10px; border-top: var(--dsh-sync-border); }
+.dsh-sync-config-fields-title { font-size: 11px; color: var(--dsh-sync-text-2); }
+.dsh-sync-config-field { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.dsh-sync-config-field-values { font-family: var(--dsh-sync-mono); word-break: break-all; }
 .dsh-sync-seg { display: inline-flex; border: var(--dsh-sync-border); border-radius: var(--dsh-sync-radius-sm); overflow: hidden; }
 .dsh-sync-seg button { appearance: none; border: none; background: transparent; color: var(--dsh-sync-text-2); padding: 2px 8px; font: inherit; font-size: 11.5px; cursor: pointer; }
 .dsh-sync-seg button + button { border-left: var(--dsh-sync-border); }

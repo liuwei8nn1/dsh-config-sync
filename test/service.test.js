@@ -239,13 +239,35 @@ test('service diff and secret upload/passphrase handling with encrypted configs 
     const row = st.rows.find((r) => r.name === 'vault');
     assert.equal(row.data.state, 'needs-passphrase');
 
-    // diff with wrong passphrase -> bad-passphrase; correct passphrase -> file equal (same local content)
-    await assert.rejects(service.diff({ plugin: 'vault', passphrase: 'wrong' }), (e) => e.code === 'bad-passphrase');
+    // diff with wrong passphrase degrades gracefully to ciphertext comparison (never fails the whole diff)
+    const wrongDiff = await service.diff({ plugin: 'vault', passphrase: 'wrong' });
+    assert.equal(wrongDiff.diff.data.passphraseError, 'bad-passphrase');
+    assert.equal(wrongDiff.diff.config.secretsCompare.state, 'bad-passphrase');
+    assert.ok(wrongDiff.diff.data.remoteSecretsFingerprint);
+    assert.equal(wrongDiff.diff.data.secretsFingerprintMatchesBase, true);
+    assert.equal(wrongDiff.diff.config.secretsCompare.fingerprintMatchesBase, true);
+    assert.equal(JSON.stringify(wrongDiff).includes('secret-value'), false);
     const goodDiff = await service.diff({ plugin: 'vault', passphrase: 'pw123' });
     const envFile = goodDiff.diff.data.files.find((f) => f.path === '.env');
     assert.equal(envFile.status, 'equal');
     assert.equal(envFile.secret, true);
+    assert.equal(goodDiff.diff.data.passphraseError, null);
+    assert.equal(goodDiff.diff.config.secretsCompare.state, 'equal');
     assert.equal(JSON.stringify(goodDiff).includes('secret-value'), false);
+    // config secret-only change: decrypted plaintext comparison flags the masked secret field
+    rows[0].override = { apiKey: 'changed-secret', model: 'm1' };
+    const secretOnly = await service.diff({ plugin: 'vault', passphrase: 'pw123' });
+    assert.equal(secretOnly.diff.config.secretsCompare.state, 'different');
+    assert.ok(secretOnly.diff.config.secretsCompare.paths.includes('secret-row/apiKey'));
+    const secEntry = secretOnly.diff.config.entries.find((e) => e.rowId === 'secret-row');
+    assert.ok(secEntry && secEntry.hasSecretDiff);
+    const secField = secEntry.diffs.find((d) => d.secret);
+    assert.ok(secField && secField.path === '/apiKey');
+    assert.equal(secField.local.$dshSyncSecret, true);
+    assert.equal(secField.remote.$dshSyncSecret, true);
+    const secretOnlyText = JSON.stringify(secretOnly);
+    assert.equal(secretOnlyText.includes('changed-secret'), false);
+    assert.equal(secretOnlyText.includes('local-secret'), false);
 
     // saveSettings validates, persists via callback and never stores passphrase
     const st2 = await service.saveSettings({ settings: { branch: 'release/1', syncSecrets: true, passphrase: 'nope', unknown: 1 } });
