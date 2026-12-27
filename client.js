@@ -1987,12 +1987,41 @@ function buildSelectedPayload(selection) {
   }
   return out;
 }
-function UploadPreviewModal({ passphrase, onClose, onDone }) {
+function cleanSelectionMap(raw) {
+  const out = {};
+  if (!raw || typeof raw !== "object") return out;
+  for (const [key, val] of Object.entries(raw)) {
+    if (!key || !val || typeof val !== "object") continue;
+    const item = {};
+    if (val.config) item.config = true;
+    if (!key.startsWith("source:") && val.data) item.data = true;
+    if (Object.keys(item).length > 0) out[key] = item;
+  }
+  return out;
+}
+function pruneSelectionToChoices(selection, choices) {
+  const byKey = /* @__PURE__ */ new Map();
+  for (const c of choices || []) byKey.set(c.key || c.name, c);
+  const out = {};
+  for (const [key, sel] of Object.entries(selection || {})) {
+    const c = byKey.get(key);
+    if (!c || !sel) continue;
+    const item = {};
+    const hasConfig = c.configEntries > 0 || c.remoteConfigEntries > 0;
+    const hasData = c.kind !== "source" && (c.dataFiles + c.secretFiles > 0 || c.remoteDataFiles > 0);
+    if (hasConfig && sel.config) item.config = true;
+    if (hasData && sel.data) item.data = true;
+    if (Object.keys(item).length > 0) out[key] = item;
+  }
+  return out;
+}
+function UploadPreviewModal({ passphrase, onClose, onDone, initialSelection, onSelectionChange }) {
   const t = useT();
+  const initial = (0, import_react6.useRef)(cleanSelectionMap(initialSelection)).current;
   const [phase, setPhase] = (0, import_react6.useState)("loading");
   const [preview, setPreview] = (0, import_react6.useState)(null);
   const [choices, setChoices] = (0, import_react6.useState)([]);
-  const [selection, setSelection] = (0, import_react6.useState)({});
+  const [selection, setSelection] = (0, import_react6.useState)(initial);
   const [refreshing, setRefreshing] = (0, import_react6.useState)(false);
   const [error, setError] = (0, import_react6.useState)(null);
   const aliveRef = (0, import_react6.useRef)(true);
@@ -2031,7 +2060,7 @@ function UploadPreviewModal({ passphrase, onClose, onDone }) {
   }, [passphrase]);
   (0, import_react6.useEffect)(() => {
     aliveRef.current = true;
-    void fetchPreview({}, { initial: true });
+    void fetchPreview(selectionRef.current, { initial: true });
     return () => {
       aliveRef.current = false;
     };
@@ -2040,10 +2069,21 @@ function UploadPreviewModal({ passphrase, onClose, onDone }) {
   const uploading = phase === "uploading";
   const ch = preview && preview.changes ? preview.changes : null;
   const applySelection = (next) => {
-    selectionRef.current = next;
-    setSelection(next);
-    void fetchPreview(next, { cached: true });
+    const cleaned = cleanSelectionMap(next);
+    selectionRef.current = cleaned;
+    setSelection(cleaned);
+    onSelectionChange?.(cleaned);
+    void fetchPreview(cleaned, { cached: true });
   };
+  (0, import_react6.useEffect)(() => {
+    if (phase !== "ready" || choices.length === 0) return;
+    const current = cleanSelectionMap(selectionRef.current);
+    const pruned = pruneSelectionToChoices(current, choices);
+    if (JSON.stringify(pruned) === JSON.stringify(current)) return;
+    selectionRef.current = pruned;
+    setSelection(pruned);
+    onSelectionChange?.(pruned);
+  }, [choices, phase, onSelectionChange]);
   const toggleAspect = (name, aspect, checked) => {
     if (uploading) return;
     const prev = selectionRef.current[name] || {};
@@ -2267,6 +2307,21 @@ function eligibleRow(row, remoteLoaded) {
 function eligibleSource(source, remoteLoaded) {
   return remoteLoaded && !!(source && source.config && source.config.state !== "none");
 }
+function cleanSelectionMap2(raw) {
+  const out = {};
+  if (!raw || typeof raw !== "object") return out;
+  for (const [key, val] of Object.entries(raw)) {
+    if (!key || !val || typeof val !== "object") continue;
+    const item = {};
+    if (val.config) item.config = true;
+    if (!key.startsWith("source:") && val.data) item.data = true;
+    if (Object.keys(item).length > 0) out[key] = item;
+  }
+  return out;
+}
+function selectionMapEqual(a, b) {
+  return JSON.stringify(cleanSelectionMap2(a)) === JSON.stringify(cleanSelectionMap2(b));
+}
 function buildApplyItems(rows, sources, selections, onlyRemote) {
   const items = [];
   for (const row of rows || []) {
@@ -2330,6 +2385,12 @@ function SyncPanel({ embedded = false }) {
   const busyRef = (0, import_react7.useRef)(false);
   const [passphrase, setPassphrase] = (0, import_react7.useState)("");
   const [selections, setSelections] = (0, import_react7.useState)({});
+  const [uploadSelections, setUploadSelections] = (0, import_react7.useState)({});
+  const [hydrated, setHydrated] = (0, import_react7.useState)(false);
+  const applySavedJsonRef = (0, import_react7.useRef)("{}");
+  const uploadSavedJsonRef = (0, import_react7.useRef)("{}");
+  const applySaveChainRef = (0, import_react7.useRef)(Promise.resolve());
+  const uploadSaveChainRef = (0, import_react7.useRef)(Promise.resolve());
   const [toasts, setToasts] = (0, import_react7.useState)([]);
   const toastSeq = (0, import_react7.useRef)(0);
   const [result, setResult] = (0, import_react7.useState)(null);
@@ -2381,29 +2442,58 @@ function SyncPanel({ embedded = false }) {
   const sources = (0, import_react7.useMemo)(() => status && Array.isArray(status.sources) ? status.sources : [], [status]);
   (0, import_react7.useEffect)(() => {
     if (!status) return;
+    const first = !hydrated;
+    if (first) setHydrated(true);
+    const savedApply = first && status.selections && typeof status.selections === "object" ? cleanSelectionMap2(status.selections.apply) : null;
+    const savedUpload = first && status.selections && typeof status.selections === "object" ? cleanSelectionMap2(status.selections.upload) : null;
+    if (savedUpload && Object.keys(savedUpload).length > 0) setUploadSelections(savedUpload);
     const loaded = !!(status.remote && status.remote.loaded);
     setSelections((prev) => {
-      let changed = false;
-      const next = { ...prev };
-      for (const row of status.rows || []) {
-        if (!eligibleRow(row, loaded)) {
-          if (Object.prototype.hasOwnProperty.call(next, row.name) && (next[row.name]?.config || next[row.name]?.data)) {
-            next[row.name] = { config: false, data: false };
-            changed = true;
-          }
+      let next = prev;
+      if (savedApply && Object.keys(savedApply).length > 0) next = { ...prev, ...savedApply };
+      if (loaded) {
+        const pruned = {};
+        for (const row of status.rows || []) {
+          if (!eligibleRow(row, loaded)) continue;
+          const sel = next[row.name];
+          if (!sel) continue;
+          const item = {};
+          if (sel.config) item.config = true;
+          if (sel.data) item.data = true;
+          if (Object.keys(item).length > 0) pruned[row.name] = item;
         }
-      }
-      for (const source of status.sources || []) {
-        if (!eligibleSource(source, loaded)) {
-          if (Object.prototype.hasOwnProperty.call(next, source.key) && (next[source.key]?.config || next[source.key]?.data)) {
-            next[source.key] = { config: false, data: false };
-            changed = true;
-          }
+        for (const source of status.sources || []) {
+          if (!eligibleSource(source, loaded)) continue;
+          const sel = next[source.key];
+          if (sel && sel.config) pruned[source.key] = { config: true };
         }
+        if (!selectionMapEqual(next, pruned)) next = pruned;
       }
-      return changed ? next : prev;
+      return selectionMapEqual(next, prev) ? prev : next;
     });
   }, [status]);
+  (0, import_react7.useEffect)(() => {
+    if (!hydrated) return;
+    const cleaned = cleanSelectionMap2(selections);
+    const json = JSON.stringify(cleaned);
+    if (json === applySavedJsonRef.current) return;
+    applySavedJsonRef.current = json;
+    applySaveChainRef.current = applySaveChainRef.current.catch(() => {
+    }).then(() => api("selections", { scope: "apply", selections: cleaned })).catch(() => {
+      applySavedJsonRef.current = "";
+    });
+  }, [hydrated, selections]);
+  (0, import_react7.useEffect)(() => {
+    if (!hydrated) return;
+    const cleaned = cleanSelectionMap2(uploadSelections);
+    const json = JSON.stringify(cleaned);
+    if (json === uploadSavedJsonRef.current) return;
+    uploadSavedJsonRef.current = json;
+    uploadSaveChainRef.current = uploadSaveChainRef.current.catch(() => {
+    }).then(() => api("selections", { scope: "upload", selections: cleaned })).catch(() => {
+      uploadSavedJsonRef.current = "";
+    });
+  }, [hydrated, uploadSelections]);
   const runExclusive = (0, import_react7.useCallback)(async (label, fn) => {
     if (busyRef.current) return void 0;
     busyRef.current = true;
@@ -2524,6 +2614,7 @@ function SyncPanel({ embedded = false }) {
     }));
   }, []);
   const conflictRows = (0, import_react7.useMemo)(() => {
+    if (!remoteLoaded) return [];
     const list = rows.filter((row) => {
       const sel = selections[row.name] || {};
       return row.config && row.config.conflict && sel.config || row.data && row.data.conflict && sel.data;
@@ -2533,8 +2624,9 @@ function SyncPanel({ embedded = false }) {
       return !!(source.config && source.config.conflict && sel.config);
     });
     return [...list, ...sourceList];
-  }, [rows, sources, selections]);
+  }, [rows, sources, selections, remoteLoaded]);
   const selectedConflictStats = (0, import_react7.useMemo)(() => {
+    if (!remoteLoaded) return { conflicts: 0, versionConflicts: 0 };
     let conflicts = 0;
     let versionConflicts = 0;
     for (const row of rows) {
@@ -2549,7 +2641,7 @@ function SyncPanel({ embedded = false }) {
       if (source.config && source.config.conflict && sel.config) conflicts += 1;
     }
     return { conflicts, versionConflicts };
-  }, [rows, sources, selections]);
+  }, [rows, sources, selections, remoteLoaded]);
   const selectedCounts = (0, import_react7.useMemo)(() => {
     let config = 0;
     let data = 0;
@@ -2927,6 +3019,8 @@ function SyncPanel({ embedded = false }) {
       UploadPreviewModal,
       {
         passphrase,
+        initialSelection: uploadSelections,
+        onSelectionChange: setUploadSelections,
         onClose: () => {
           if (!busy) setModal(null);
         },

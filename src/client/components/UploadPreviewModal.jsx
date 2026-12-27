@@ -30,12 +30,43 @@ function buildSelectedPayload(selection) {
   return out;
 }
 
-export function UploadPreviewModal({ passphrase, onClose, onDone }) {
+function cleanSelectionMap(raw) {
+  const out = {};
+  if (!raw || typeof raw !== 'object') return out;
+  for (const [key, val] of Object.entries(raw)) {
+    if (!key || !val || typeof val !== 'object') continue;
+    const item = {};
+    if (val.config) item.config = true;
+    if (!key.startsWith('source:') && val.data) item.data = true;
+    if (Object.keys(item).length > 0) out[key] = item;
+  }
+  return out;
+}
+
+function pruneSelectionToChoices(selection, choices) {
+  const byKey = new Map();
+  for (const c of choices || []) byKey.set(c.key || c.name, c);
+  const out = {};
+  for (const [key, sel] of Object.entries(selection || {})) {
+    const c = byKey.get(key);
+    if (!c || !sel) continue;
+    const item = {};
+    const hasConfig = c.configEntries > 0 || c.remoteConfigEntries > 0;
+    const hasData = c.kind !== 'source' && ((c.dataFiles + c.secretFiles) > 0 || c.remoteDataFiles > 0);
+    if (hasConfig && sel.config) item.config = true;
+    if (hasData && sel.data) item.data = true;
+    if (Object.keys(item).length > 0) out[key] = item;
+  }
+  return out;
+}
+
+export function UploadPreviewModal({ passphrase, onClose, onDone, initialSelection, onSelectionChange }) {
   const t = useT();
+  const initial = useRef(cleanSelectionMap(initialSelection)).current;
   const [phase, setPhase] = useState('loading');
   const [preview, setPreview] = useState(null);
   const [choices, setChoices] = useState([]);
-  const [selection, setSelection] = useState({});
+  const [selection, setSelection] = useState(initial);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState(null);
   const aliveRef = useRef(true);
@@ -76,8 +107,8 @@ export function UploadPreviewModal({ passphrase, onClose, onDone }) {
 
   useEffect(() => {
     aliveRef.current = true;
-    // Start with nothing selected: upload must be an explicit opt-in choice.
-    void fetchPreview({}, { initial: true });
+    // Restore the last saved upload picks; first-time use starts with nothing selected (explicit opt-in).
+    void fetchPreview(selectionRef.current, { initial: true });
     return () => { aliveRef.current = false; };
     // Run once on open.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -88,10 +119,24 @@ export function UploadPreviewModal({ passphrase, onClose, onDone }) {
   const ch = preview && preview.changes ? preview.changes : null;
 
   const applySelection = (next) => {
-    selectionRef.current = next;
-    setSelection(next);
-    void fetchPreview(next, { cached: true });
+    const cleaned = cleanSelectionMap(next);
+    selectionRef.current = cleaned;
+    setSelection(cleaned);
+    onSelectionChange?.(cleaned);
+    void fetchPreview(cleaned, { cached: true });
   };
+
+  // Drop restored keys that no longer exist in the current upload choices (uninstalled plugin,
+  // removed setting source, or aspects no longer present) without re-fetching the preview.
+  useEffect(() => {
+    if (phase !== 'ready' || choices.length === 0) return;
+    const current = cleanSelectionMap(selectionRef.current);
+    const pruned = pruneSelectionToChoices(current, choices);
+    if (JSON.stringify(pruned) === JSON.stringify(current)) return;
+    selectionRef.current = pruned;
+    setSelection(pruned);
+    onSelectionChange?.(pruned);
+  }, [choices, phase, onSelectionChange]);
 
   const toggleAspect = (name, aspect, checked) => {
     if (uploading) return;

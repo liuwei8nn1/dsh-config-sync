@@ -20,6 +20,23 @@ function eligibleSource(source, remoteLoaded) {
   return remoteLoaded && !!(source && source.config && source.config.state !== 'none');
 }
 
+function cleanSelectionMap(raw) {
+  const out = {};
+  if (!raw || typeof raw !== 'object') return out;
+  for (const [key, val] of Object.entries(raw)) {
+    if (!key || !val || typeof val !== 'object') continue;
+    const item = {};
+    if (val.config) item.config = true;
+    if (!key.startsWith('source:') && val.data) item.data = true;
+    if (Object.keys(item).length > 0) out[key] = item;
+  }
+  return out;
+}
+
+function selectionMapEqual(a, b) {
+  return JSON.stringify(cleanSelectionMap(a)) === JSON.stringify(cleanSelectionMap(b));
+}
+
 function buildApplyItems(rows, sources, selections, onlyRemote) {
   const items = [];
   for (const row of rows || []) {
@@ -89,6 +106,12 @@ export function SyncPanel({ embedded = false }) {
   const busyRef = useRef(false);
   const [passphrase, setPassphrase] = useState('');
   const [selections, setSelections] = useState({});
+  const [uploadSelections, setUploadSelections] = useState({});
+  const [hydrated, setHydrated] = useState(false);
+  const applySavedJsonRef = useRef('{}');
+  const uploadSavedJsonRef = useRef('{}');
+  const applySaveChainRef = useRef(Promise.resolve());
+  const uploadSaveChainRef = useRef(Promise.resolve());
   const [toasts, setToasts] = useState([]);
   const toastSeq = useRef(0);
   const [result, setResult] = useState(null);
@@ -145,32 +168,67 @@ export function SyncPanel({ embedded = false }) {
 
   useEffect(() => {
     if (!status) return;
+    const first = !hydrated;
+    if (first) setHydrated(true);
+    const savedApply = first && status.selections && typeof status.selections === 'object'
+      ? cleanSelectionMap(status.selections.apply)
+      : null;
+    const savedUpload = first && status.selections && typeof status.selections === 'object'
+      ? cleanSelectionMap(status.selections.upload)
+      : null;
+    if (savedUpload && Object.keys(savedUpload).length > 0) setUploadSelections(savedUpload);
     const loaded = !!(status.remote && status.remote.loaded);
     setSelections((prev) => {
-      let changed = false;
-      const next = { ...prev };
-      for (const row of status.rows || []) {
-        // Rows never get auto-checked: selection stays empty (unchecked) until the user ticks it.
-        if (!eligibleRow(row, loaded)) {
-          if (Object.prototype.hasOwnProperty.call(next, row.name)
-            && (next[row.name]?.config || next[row.name]?.data)) {
-            next[row.name] = { config: false, data: false };
-            changed = true;
-          }
+      let next = prev;
+      if (savedApply && Object.keys(savedApply).length > 0) next = { ...prev, ...savedApply };
+      if (loaded) {
+        const pruned = {};
+        for (const row of status.rows || []) {
+          if (!eligibleRow(row, loaded)) continue;
+          const sel = next[row.name];
+          if (!sel) continue;
+          const item = {};
+          if (sel.config) item.config = true;
+          if (sel.data) item.data = true;
+          if (Object.keys(item).length > 0) pruned[row.name] = item;
         }
-      }
-      for (const source of status.sources || []) {
-        if (!eligibleSource(source, loaded)) {
-          if (Object.prototype.hasOwnProperty.call(next, source.key)
-            && (next[source.key]?.config || next[source.key]?.data)) {
-            next[source.key] = { config: false, data: false };
-            changed = true;
-          }
+        for (const source of status.sources || []) {
+          if (!eligibleSource(source, loaded)) continue;
+          const sel = next[source.key];
+          if (sel && sel.config) pruned[source.key] = { config: true };
         }
+        if (!selectionMapEqual(next, pruned)) next = pruned;
       }
-      return changed ? next : prev;
+      return selectionMapEqual(next, prev) ? prev : next;
     });
+    // Hydration only happens on the first status; later status updates only prune stale picks.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [status]);
+
+  // Persist checkbox selections per profile; save chains keep rapid toggles in order.
+  useEffect(() => {
+    if (!hydrated) return;
+    const cleaned = cleanSelectionMap(selections);
+    const json = JSON.stringify(cleaned);
+    if (json === applySavedJsonRef.current) return;
+    applySavedJsonRef.current = json;
+    applySaveChainRef.current = applySaveChainRef.current
+      .catch(() => {})
+      .then(() => api('selections', { scope: 'apply', selections: cleaned }))
+      .catch(() => { applySavedJsonRef.current = ''; });
+  }, [hydrated, selections]);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    const cleaned = cleanSelectionMap(uploadSelections);
+    const json = JSON.stringify(cleaned);
+    if (json === uploadSavedJsonRef.current) return;
+    uploadSavedJsonRef.current = json;
+    uploadSaveChainRef.current = uploadSaveChainRef.current
+      .catch(() => {})
+      .then(() => api('selections', { scope: 'upload', selections: cleaned }))
+      .catch(() => { uploadSavedJsonRef.current = ''; });
+  }, [hydrated, uploadSelections]);
 
   const runExclusive = useCallback(async (label, fn) => {
     if (busyRef.current) return undefined;
@@ -304,6 +362,7 @@ export function SyncPanel({ embedded = false }) {
   }, []);
 
   const conflictRows = useMemo(() => {
+    if (!remoteLoaded) return [];
     const list = rows.filter((row) => {
       const sel = selections[row.name] || {};
       return (row.config && row.config.conflict && sel.config)
@@ -314,9 +373,10 @@ export function SyncPanel({ embedded = false }) {
       return !!(source.config && source.config.conflict && sel.config);
     });
     return [...list, ...sourceList];
-  }, [rows, sources, selections]);
+  }, [rows, sources, selections, remoteLoaded]);
 
   const selectedConflictStats = useMemo(() => {
+    if (!remoteLoaded) return { conflicts: 0, versionConflicts: 0 };
     let conflicts = 0;
     let versionConflicts = 0;
     for (const row of rows) {
@@ -331,7 +391,7 @@ export function SyncPanel({ embedded = false }) {
       if (source.config && source.config.conflict && sel.config) conflicts += 1;
     }
     return { conflicts, versionConflicts };
-  }, [rows, sources, selections]);
+  }, [rows, sources, selections, remoteLoaded]);
 
   const selectedCounts = useMemo(() => {
     let config = 0;
@@ -706,6 +766,8 @@ export function SyncPanel({ embedded = false }) {
       {modal && modal.type === 'upload' ? (
         <UploadPreviewModal
           passphrase={passphrase}
+          initialSelection={uploadSelections}
+          onSelectionChange={setUploadSelections}
           onClose={() => { if (!busy) setModal(null); }}
           onDone={onUploadDone}
         />
