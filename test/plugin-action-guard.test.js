@@ -59,6 +59,25 @@ test('stuck plugin install times out, blocks another plugin action and asks the 
   assert.equal(installCalls, 2);
 });
 
+test('already-installed is reported as a profile inconsistency when the bundle is not actually listed', async (t) => {
+  const pmBase = {
+    installBundle: async () => ({ application: 'failed', error: { code: 'already-installed', message: 'p is already installed' } }),
+  };
+  const broken = makeService(t, { ...pmBase, listBundles: async () => [] });
+  await assert.rejects(
+    broken.performAction({ action: 'install', plugin: 'p', requestId: 'req-broken-0001' }),
+    (e) => e.code === 'plugin-state-inconsistent' && /dsh plugin install/.test(e.message),
+  );
+  const healthy = makeService(t, {
+    ...pmBase,
+    listBundles: async () => [{ name: 'p', installed: true, availability: 'profile', enabled: false }],
+  });
+  await assert.rejects(
+    healthy.performAction({ action: 'install', plugin: 'p', requestId: 'req-healthy-0001' }),
+    (e) => e.code === 'already-installed',
+  );
+});
+
 test('a running plugin install does not block sync mutex or cancel-install', async (t) => {
   const pm = {
     installBundle: () => new Promise(() => {}),
