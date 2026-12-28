@@ -128,7 +128,7 @@ export function SettingsModal({ status, passphrase, onPassphraseChange, onPassph
         ) : null}
         {openError ? <div className="dsh-sync-notice is-danger" role="alert">{openError}</div> : null}
       </div>
-      <Checkbox checked={!!form.syncSecrets} onChange={(checked) => setField('syncSecrets', checked)} label={t('syncSecrets')} disabled={saving} />
+      <Checkbox className="dsh-sync-check" checked={!!form.syncSecrets} onChange={(checked) => setField('syncSecrets', checked)} label={t('syncSecrets')} disabled={saving} />
       <p className="dsh-sync-hint">{t('syncSecretsHint')}</p>
       <div className="dsh-sync-field">
         <label htmlFor="dsh-sync-set-pass">{t('passphrase')}</label>

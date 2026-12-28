@@ -4,6 +4,16 @@
 
 通过自己的 Git 仓库，在多台电脑之间手动同步 DeepSeek Harness（DSH）的插件和设置。安装 `@liuwei8nn1/dsh-config-sync` 后，打开 **设置 → 配置同步** 即可使用。
 
+## 界面
+
+配置同步主面板：
+
+![配置同步主面板](docs/screenshots/main.png)
+
+配置同步设置：
+
+![配置同步设置](docs/screenshots/settings.png)
+
 ## 功能
 
 | 同步内容 | 支持的操作 |

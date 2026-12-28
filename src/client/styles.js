@@ -110,7 +110,8 @@ button.dsh-sync-badge:focus-visible { outline: 2px solid var(--dsw-focus-ring-co
 .dsh-sync-row-actions .dsh-sync-btn.is-small { min-height: 22px; padding: 1px 6px; font-size: 11px; }
 .dsh-sync-checks, .dsh-sync-field { display: flex; flex-direction: column; gap: 4px; }
 .dsh-sync-check { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; color: var(--dsh-sync-text); white-space: nowrap; cursor: pointer; }
-.dsh-sync-check input { margin: 0; accent-color: var(--dsh-sync-accent); }
+.dsh-sync-check input { margin: 0; }
+.dsh-sync-checks .dsh-sync-check input { accent-color: var(--dsh-sync-accent); }
 .dsh-sync-check.is-disabled { color: var(--dsh-sync-text-3); cursor: not-allowed; }
 
 .dsh-sync-bottom { position: sticky; bottom: 0; z-index: 4; margin-top: 4px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-radius: var(--dsh-sync-radius); border: var(--dsh-sync-border-strong); background: var(--dsw-alias-bg-layer-1, var(--dsw-alias-bg-base, #fff)); box-shadow: var(--dsw-elevation-prominent, 0 4px 18px rgba(0, 0, 0, 0.14)); }
@@ -136,8 +137,9 @@ button.dsh-sync-badge:focus-visible { outline: 2px solid var(--dsw-focus-ring-co
 /* Modal shell comes from DSH ui-primitives; keep only plugin sizing and body layout. */
 .dsh-sync-modal[role="dialog"] { width: min(560px, 100%); max-height: 100%; }
 .dsh-sync-modal.is-wide[role="dialog"] { width: min(1040px, 100%); }
-.dsh-sync-modal-content { overflow-y: auto; min-height: 0; }
-.dsh-sync-modal-body { display: flex; flex-direction: column; gap: 10px; min-width: 0; color: var(--dsh-sync-text); font-size: 13px; line-height: 1.5; }
+.dsh-sync-modal-content { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.dsh-sync-modal-content > div:last-child { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+.dsh-sync-modal-body { flex: 1 1 auto; display: flex; flex-direction: column; gap: 10px; min-width: 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; color: var(--dsh-sync-text); font-size: 13px; line-height: 1.5; }
 
 .dsh-sync-tab-panel { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 
@@ -154,7 +156,7 @@ button.dsh-sync-badge:focus-visible { outline: 2px solid var(--dsw-focus-ring-co
 .dsh-sync-cache-row .dsh-sync-input-wrap { flex: 1 1 auto; min-width: 0; }
 .dsh-sync-cache-row .dsh-sync-btn { flex: none; }
 .dsh-sync-cache-path { font-family: var(--dsh-sync-mono); word-break: break-all; user-select: text; }
-.dsh-sync-modal .dsh-sync-check { font-size: 12.5px; line-height: 20px; }
+.dsh-sync-modal .dsh-sync-check { font-size: 12.5px; font-weight: 400; line-height: 20px; gap: 4px; }
 
 /* passphrase status row */
 .dsh-sync-passphrase { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px 10px; border-radius: var(--dsh-sync-radius-sm); background: var(--dsh-sync-card); border: var(--dsh-sync-border); }

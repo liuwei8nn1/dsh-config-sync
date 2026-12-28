@@ -4,6 +4,16 @@
 
 Manually sync third-party plugins and settings across multiple computers through your own Git repository for DeepSeek Harness (DSH). Install `@liuwei8nn1/dsh-config-sync` and open **Settings → Config Sync**.
 
+## Screenshots
+
+Config Sync panel:
+
+![Config Sync panel](docs/screenshots/main.png)
+
+Config Sync settings:
+
+![Config Sync settings](docs/screenshots/settings.png)
+
 ## Features
 
 | Synced data | Supported operations |
