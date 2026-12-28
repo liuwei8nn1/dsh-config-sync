@@ -351,8 +351,19 @@ test('service diff and secret upload/passphrase handling with encrypted configs 
     assert.equal(secField.local.$dshSyncSecret, true);
     assert.equal(secField.remote.$dshSyncSecret, true);
     const secretOnlyText = JSON.stringify(secretOnly);
-    assert.equal(secretOnlyText.includes('changed-secret'), false);
-    assert.equal(secretOnlyText.includes('local-secret'), false);
+    // Local UI diff exposes plaintext secrets for display/editing only (Git/upload stay masked).
+    assert.equal(secEntry.secretValues.local.apiKey, 'changed-secret');
+    assert.equal(secEntry.secretValues.remote.apiKey, 'local-secret');
+    assert.equal(secretOnlyText.includes('changed-secret'), true);
+    assert.equal(secretOnlyText.includes('local-secret'), true);
+    const lockedSecret = await service.diff({ plugin: 'vault' });
+    assert.equal(lockedSecret.diff.config.secretsCompare.state, 'needs-passphrase');
+    const lockedEntry = lockedSecret.diff.config.entries.find((e) => e.rowId === 'secret-row');
+    if (lockedEntry) {
+      assert.equal(lockedEntry.secretValues.remote, null);
+      assert.equal(lockedEntry.secretValues.local.apiKey, 'changed-secret');
+    }
+    assert.equal(JSON.stringify(lockedSecret.diff.data).includes('secret-value'), false);
 
     // saveSettings validates, persists via callback and never stores passphrase
     const st2 = await service.saveSettings({ settings: { branch: 'release/1', syncSecrets: true, passphrase: 'nope', unknown: 1 } });

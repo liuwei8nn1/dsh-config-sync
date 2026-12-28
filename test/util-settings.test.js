@@ -6,7 +6,7 @@ import {
   canonicalJson, deepEqual, deepClone, isPlainObject, isJsonSerializable, isAbsoluteFsPath,
   isValidSshGitUrl, validateGitUrl, isValidBranch, validateSubdir, normalizeSettings,
   coerceStoredSettings, isSafeRelPath, assertSafeRelPath, resolveInside, Mutex, SyncError,
-  safeName, shortHash, truncate, errorToWire, toSyncError,
+  safeName, shortHash, truncate, errorToWire, toSyncError, isJunctionLike,
 } from '../lib/util.js';
 import { DEFAULT_SETTINGS } from '../lib/constants.js';
 import { mkTemp, rmDir } from './helpers.js';
@@ -116,8 +116,12 @@ test('safe relative path and resolveInside reject traversal and symlinks', () =>
   try {
     assert.equal(resolveInside(root, 'a/b.txt'), path.join(root, 'a', 'b.txt'));
     assert.throws(() => resolveInside(root, '../evil'), (e) => e.code === 'unsafe-path');
-    fs.symlinkSync(path.join(root, 'real'), path.join(root, 'link'), 'junction');
     fs.mkdirSync(path.join(root, 'real'));
+    fs.symlinkSync(path.join(root, 'real'), path.join(root, 'link'), 'junction');
+    if (process.platform === 'win32') {
+      assert.equal(isJunctionLike(path.join(root, 'link')), true);
+      assert.equal(isJunctionLike(path.join(root, 'real')), false);
+    }
     assert.throws(() => resolveInside(root, 'link/x'), (e) => e.code === 'unsafe-path');
   } finally {
     rmDir(root);

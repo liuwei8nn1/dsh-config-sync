@@ -176,20 +176,37 @@ button.dsh-sync-badge:focus-visible { outline: 2px solid var(--dsw-focus-ring-co
 .dsh-sync-val.is-secret { color: var(--dsh-sync-warn); font-style: italic; }
 .dsh-sync-path { font-family: var(--dsh-sync-mono); font-size: 11.5px; word-break: break-all; }
 .dsh-sync-merge-summary { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; }
-.dsh-sync-code-diff { overflow: auto; max-height: min(56vh, 640px); background: var(--dsw-alias-bg-base, var(--dsh-sync-card)); }
-.dsh-sync-code-table { width: 100%; min-width: 660px; table-layout: fixed; border-spacing: 0; font-size: 12px; line-height: 1.6; }
-.dsh-sync-code-table th { position: sticky; top: 0; z-index: 1; text-align: left; font-weight: 600; padding: 6px 10px; border-bottom: var(--dsh-sync-border); background: var(--dsw-alias-bg-layer-1, var(--dsh-sync-card)); }
-.dsh-sync-code-table th:nth-child(2) { color: var(--dsh-sync-accent); }
-.dsh-sync-code-table td { padding: 2px 6px 2px 0; vertical-align: top; }
-.dsh-sync-code-table :is(th,td) + :is(th,td) { border-left: var(--dsh-sync-border); }
-.dsh-sync-code-table td.is-other { background: color-mix(in srgb, var(--dsh-sync-text-3) 7%, transparent); }
-.dsh-sync-code-table td.is-chosen { background: color-mix(in srgb, var(--dsh-sync-ok) 12%, transparent); }
-.dsh-sync-code-table .is-pending td { background: color-mix(in srgb, var(--dsh-sync-warn) 12%, transparent); }
-.dsh-sync-code-table .is-pending td:nth-child(2) { box-shadow: inset 3px 0 var(--dsh-sync-warn); }
-.dsh-sync-code-line { display: flex; font-family: var(--dsh-sync-mono); }
-.dsh-sync-code-line .ln { flex: none; min-width: 3ch; padding: 0 8px; text-align: right; color: var(--dsh-sync-text-3); user-select: none; }
+.dsh-sync-code-diff { overflow: auto; max-height: min(56vh, 640px); background: var(--dsw-alias-bg-base, var(--dsh-sync-card)); border-radius: var(--dsh-sync-radius-sm); font-size: 12px; line-height: 1.6; }
+.dsh-sync-diff-legend { position: sticky; top: 0; z-index: 2; display: flex; gap: 14px; padding: 5px 10px; border-bottom: var(--dsh-sync-border); background: var(--dsw-alias-bg-layer-1, var(--dsh-sync-card)); color: var(--dsh-sync-text-2); font-size: 11.5px; user-select: none; }
+.dsh-sync-diff-legend b { color: var(--dsh-sync-accent); font-size: 13px; }
+.dsh-sync-code-table { width: 100%; min-width: 680px; border-collapse: collapse; table-layout: fixed; }
+.dsh-sync-code-table th { position: sticky; top: 27px; z-index: 1; text-align: left; font-size: 11px; font-weight: 600; color: var(--dsh-sync-text-2); padding: 5px 8px; border-bottom: var(--dsh-sync-border); background: var(--dsw-alias-bg-layer-1, var(--dsh-sync-card)); }
+.dsh-sync-code-table th:nth-child(2) { color: var(--dsh-sync-ok); }
+.dsh-sync-code-table td { vertical-align: top; padding: 4px 6px; border-bottom: var(--dsh-sync-border); border-left: var(--dsh-sync-border); }
+.dsh-sync-code-table td:first-child { border-left: none; }
+.dsh-sync-code-row:last-child td { border-bottom: none; }
+.dsh-sync-code-cell.is-local { background: color-mix(in srgb, var(--dsh-sync-danger) 6%, transparent); }
+.dsh-sync-code-cell.is-remote { background: color-mix(in srgb, var(--dsh-sync-ok) 7%, transparent); }
+.dsh-sync-code-cell.is-result { background: color-mix(in srgb, var(--dsh-sync-info) 5%, transparent); }
+.dsh-sync-code-cell.is-chosen { background: color-mix(in srgb, var(--dsh-sync-ok) 14%, transparent); }
+.dsh-sync-code-cell.is-pending { background: color-mix(in srgb, var(--dsh-sync-warn) 13%, transparent); }
+.dsh-sync-code-cell.is-other { opacity: 0.55; }
+.dsh-sync-code-cell.is-error { background: color-mix(in srgb, var(--dsh-sync-danger) 12%, transparent); }
+.dsh-sync-code-side { display: flex; align-items: flex-start; gap: 3px; }
+.dsh-sync-code-lines { flex: 1 1 auto; min-width: 0; }
+.dsh-sync-code-line { display: flex; align-items: flex-start; font-family: var(--dsh-sync-mono); }
 .dsh-sync-code-line .code { flex: 1; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
-.dsh-sync-code-note { padding-left: 12px; font-style: italic; color: var(--dsh-sync-text-2); user-select: none; }
+.dsh-sync-code-row.is-pending { box-shadow: inset 3px 0 0 var(--dsh-sync-warn); }
+.dsh-sync-result-editor { display: block; width: 100%; box-sizing: border-box; resize: none; margin: 0; padding: 0 4px; border: 1px dashed transparent; border-radius: 4px; background: transparent; color: var(--dsh-sync-text); font-family: var(--dsh-sync-mono); font-size: 12px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; overflow: hidden; field-sizing: content; }
+.dsh-sync-result-editor:hover:not(:disabled), .dsh-sync-result-editor:focus { border-color: var(--dsh-sync-accent); background: var(--dsw-alias-bg-base, var(--dsh-sync-card)); outline: none; }
+.dsh-sync-result-editor:disabled { color: var(--dsh-sync-text-2); cursor: default; }
+.dsh-sync-edit-error { margin-top: 3px; color: var(--dsh-sync-danger); font-size: 11px; font-family: var(--dsh-sync-mono); white-space: pre-wrap; word-break: break-word; }
+.dsh-sync-pick-btn { flex: none; appearance: none; border: none; background: transparent; color: var(--dsh-sync-text-3); padding: 0 4px; margin: 0; font: inherit; font-size: 13px; line-height: 1.55; cursor: pointer; border-radius: 4px; }
+.dsh-sync-pick-btn:hover:not(:disabled) { color: var(--dsh-sync-text); background: var(--dsw-alias-interactive-bg-hover, transparent); }
+.dsh-sync-pick-btn.is-active { color: var(--dsh-sync-ok); font-weight: 700; opacity: 1; }
+.dsh-sync-pick-btn:disabled { cursor: default; opacity: 0.45; }
+.dsh-sync-pick-btn.is-active:disabled { opacity: 1; }
+.dsh-sync-code-note { padding-left: 6px; font-style: italic; color: var(--dsh-sync-text-2); user-select: none; font-family: var(--dsh-sync-font, inherit); margin-bottom: 2px; }
 .dsh-sync-inline-choice { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 3px 0 4px 12px; color: var(--dsh-sync-text-2); user-select: none; }
 .dsh-sync-seg { display: inline-flex; border: var(--dsh-sync-border); border-radius: var(--dsh-sync-radius-sm); overflow: hidden; }
 .dsh-sync-seg button { appearance: none; border: none; background: transparent; color: var(--dsh-sync-text-2); padding: 2px 8px; font: inherit; font-size: 11.5px; cursor: pointer; }

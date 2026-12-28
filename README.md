@@ -1,74 +1,75 @@
-# DSH Config Sync
+# DSH 配置同步
 
-English | [简体中文](./README.zh-CN.md)
+简体中文 | [English](./README.en.md)
 
-Manually sync third-party plugins and settings across multiple computers through your own Git repository for DeepSeek Harness (DSH). Install `@liuwei8nn1/dsh-config-sync` and open **Settings → Config Sync**.
+通过自己的 Git 仓库，在多台电脑之间手动同步 DeepSeek Harness（DSH）的插件和设置。安装 `@liuwei8nn1/dsh-config-sync` 后，打开 **设置 → 配置同步** 即可使用。
 
-## Features
+## 功能
 
-| Synced data | Supported operations |
+| 同步内容 | 支持的操作 |
 | --- | --- |
-| Plugin list | Compare third-party plugin versions and enabled states; install, upgrade, enable/disable, or uninstall on demand |
-| Plugin config | Sync only configuration overrides changed in the current profile, with a three-way YAML comparison and automatic merge |
-| DSH settings | Sync built-in settings and ACP Agents settings item by item, using the same merge model as plugin config |
-| Plugin data | Line-by-line comparison and merge for text files, with automatic backups before writes |
+| 插件清单 | 对比第三方插件的版本和启用状态，按需安装、升级、启停或卸载 |
+| 插件配置 | 只同步当前 profile 中修改过的配置，支持三栏对比和自动合并 |
+| DSH 设置 | 按项同步内置设置和 ACP Agents 设置，合并方式与插件配置相同 |
+| 插件数据 | 逐行对比和合并文本文件，写入前自动备份 |
 
-## Initial setup
+## 首次设置
 
-1. Prepare a private Git repository that every computer can access over SSH.
-2. Open the settings button in the top-right corner of the **Config Sync** panel and enter the repository URL, for example `git@gitee.com:<user>/data-sync.git`. The default branch is `main` and the default repository subdirectory is `dsh-sync`.
-3. Leave the SSH key path empty when using the system default key or ssh-agent. Save the settings and click **Pull remote**.
+1. 准备一个私有 Git 仓库，确保每台电脑都能通过 SSH 访问。
+2. 点击「配置同步」面板右上角的「设置」，填写仓库地址，例如 `git@gitee.com:<user>/data-sync.git`。分支默认用 `main`，仓库内子目录默认用 `dsh-sync`。
+3. 使用系统默认密钥或 ssh-agent 时，SSH 私钥路径可留空。保存后点击「拉取远程」。
 
-Every computer should use the same repository, branch, subdirectory, and profile name. Changing the repository, branch, subdirectory, or local cache directory resets the sync baseline and requires pulling again.
+各台电脑应使用相同的仓库、分支、子目录和 profile 名称。更换仓库、分支、子目录或本机缓存目录后，同步基线会重置，需要重新拉取。
 
-### Secret sync (optional)
+### 密钥同步（可选）
 
-Recognized secret fields are hidden and secret files are skipped by default. To sync secrets, enable **Sync secrets with encryption (experimental)** on each computer and enter the same passphrase.
+默认隐藏识别出的密钥字段，并跳过密钥文件。需要同步密钥时，在各台电脑上开启「启用加密密钥同步（实验性）」并填写相同的口令。
 
-- Only recognized secret fields and secret files are encrypted; everything else is stored in Git as plain text. Review the preview before uploading to avoid missing sensitive information.
-- The passphrase is stored in plain text locally at `~/.dsh/dsh-config-sync/state/passphrase.json` and is never uploaded to Git. Clear the passphrase field to delete it.
-- Secret detection is heuristic and cannot guarantee that every sensitive value is covered. Do not add this plugin's local state directory to Git.
+- 只有识别出的密钥字段和密钥文件会被加密，其他内容以明文保存到 Git。上传前请检查预览，避免遗漏敏感信息。
+- 配置对比界面会在本机以明文显示密钥字段，方便查看和修改；上传、Git 快照和日志中仍保持脱敏或加密。远程密钥需输入正确口令后才能显示明文。
+- 口令以明文保存在本机的 `~/.dsh/dsh-config-sync/state/passphrase.json` 中，不会上传到 Git。清空口令输入框即可删除。
+- 密钥识别是启发式的，不能保证覆盖所有敏感内容；不要把本插件的本地状态目录加入 Git。
 
-## Daily workflow
+## 日常同步
 
-### Upload local changes to Git
+### 把本机改动上传到 Git
 
-Click **Upload local…**, select the config, data, and DSH settings to upload, review the preview, and click **Upload and push**. **The plugin list is always replaced with the local list**; unselected config, data, and settings keep their remote versions.
+点击「上传本机…」，勾选要上传的配置、数据和 DSH 设置，检查预览后点击「上传并推送」。**插件清单会按本机全量更新**，未勾选的配置、数据和设置保留远程版本。
 
-### Apply remote changes locally
+### 把远程改动应用到本机
 
-Click **Pull remote**, then click a config or data badge to inspect differences. Select the items to sync, resolve conflicts, and click **Apply selected**. If only local content changed, click **Refresh** to recompute the comparison.
+点击「拉取远程」，再点击配置或数据徽标查看差异。勾选需要同步的内容，处理完冲突后点击「应用所选」。如果只改了本机内容，点击「刷新」即可重新对比。
 
-Upload and apply selections are remembered separately. On first use, everything is unchecked by default.
+插件会分别记住上传和应用时的勾选。首次使用时，默认都不勾选。
 
-> After applying ACP Agents settings, **fully quit and reopen DSH**. Do not save settings in the ACP Agents panel before restarting, or stale in-memory values may overwrite what was just synced.
+> 应用 ACP Agents 设置后，请**完全退出并重开 DSH**。重启前请勿在 ACP Agents 面板保存设置，以免旧值覆盖刚同步的内容。
 
-### Resolve config conflicts
+### 处理配置冲突
 
-Configuration is displayed as read-only YAML: local on the left, merged result in the middle, remote on the right. Non-conflicting changes are merged automatically. In the middle column, choose **Use local** or **Use remote** for each yellow conflict, review the preview, and click **Apply merge**.
+配置以三列 YAML 对比展示：左侧为本机、中间为可编辑的合并结果、右侧为远程。插件自动合并无冲突的改动；冲突处可点击本机侧 `←` 采用本机、远程侧 `→` 采用远程，或直接在中间修改 YAML。已采用的内容显示为绿色，待处理冲突显示为黄色，未采用的另一侧淡化显示。确认预览后点击「应用合并结果」。
 
-- Without a common baseline on first sync, every difference must be chosen manually. If both sides already match, click **Record baseline** to record the sync state without rewriting any configuration.
-- If remote has no configuration for a plugin, **Remove local config** restores the plugin defaults. To keep the current configuration, choose **Keep all local**.
-- When an array containing secrets changes, local secrets are never reused by old index. If matching remote secrets are unavailable, keep the local array or sync secrets and retry with the correct passphrase.
+- 首次同步没有共同基线时，每处差异都要手动选择。两侧配置一致时，点击「建立基线」即可记录同步状态，无需改写配置。
+- 远程没有某插件的配置时，选择「移除本机配置」会恢复插件默认值。要保留当前配置，请选「保留本机全部」。
+- 含密钥的数组发生变化时，不会按旧下标复用本机密钥。缺少对应远程密钥时，应保留本机数组，或同步密钥并输入正确口令后重试。
 
-### Plugin operations
+### 插件操作
 
-Use the plugin table to install, upgrade, enable/disable, or uninstall plugins directly. Failed installs/upgrades keep the error dialog open and expose expandable execution details with the command and output.
+插件表格可直接安装、升级、启用/停用或卸载插件。安装/升级失败时会保留失败弹窗，并可展开查看执行的命令和输出详情。
 
-Uninstalling removes the plugin package only by default; it **does not delete the local plugin data directory** and does not modify the remote snapshot. The uninstall confirmation offers an additional **Also delete this plugin's local data directory (irreversible)** option that affects only the local computer.
+卸载默认只移除插件包，**不会删除本机数据目录**，也不会修改远程快照。确认卸载时可以额外勾选「同时删除该插件的本机数据目录（不可恢复）」，该删除只影响本机。
 
-## Scope and limitations
+## 同步范围与限制
 
-- Sessions, workspaces, DSH account credentials (including `~/.dsh/.credentials.yaml`), this sync plugin itself, and plugins that depend on local paths are not synced.
-- Binary and encrypted files can only be selected as a whole from local or remote.
-- Only `tables.settings.overrides` from `acp_settings.json` is synced in DSH storage. Built-in settings exclude account, authentication, telemetry, update, remote-connection, and similar high-risk rows.
-- Plugin data capture skips `node_modules`, `.git`, logs, caches, and symlinks.
-- There are no background timers or automatic sync jobs; every pull, upload, and apply is explicitly triggered by the user.
-- Only SSH Git URLs are supported. Plugin installation is delegated to the DSH plugin manager; there is no npm registry selection or source fallback, and source sync delays or failures keep their real errors and execution details.
+- 不同步会话、工作区、DSH 账号凭据（包括 `~/.dsh/.credentials.yaml`）、同步插件自身或依赖本机路径的插件。
+- 二进制和加密文件只能整份选用本机或远程版本。
+- DSH 存储目录中仅同步 `acp_settings.json` 的 `tables.settings.overrides`。内置设置排除账号、认证、遥测、更新和远程连接等项目。
+- 插件数据目录会跳过 `node_modules`、`.git`、日志、缓存和符号链接。
+- 不内置后台定时任务或自动同步；所有拉取、上传和应用都由用户显式触发。
+- 同步只支持 SSH 形式的 Git 仓库。插件安装由 DSH 插件管理器执行，不提供 npm registry 选择或源回退逻辑；源的同步延迟或失败会保留真实错误与执行详情。
 
-## Data and repository layout
+## 数据与仓库布局
 
-The remote Git repository stores data per profile:
+远程 Git 仓库中按 profile 存放：
 
 ```text
 <subdir>/profiles/<profile>/
@@ -78,25 +79,25 @@ The remote Git repository stores data per profile:
   settings/<source>.json
 ```
 
-Local state, sync baselines, selection records, the comparison key, and the passphrase live under `~/.dsh/dsh-config-sync/` and are not part of the remote snapshot. The Git cache lives at `<cacheDir>/dsh-config-sync/repo-<hash>/`, or under the plugin data directory at `repo/repo-<hash>/` when `cacheDir` is unset. The Settings dialog shows the effective cache directory next to the cache field and provides an **Open cache directory** button to locate and clean it manually.
+本机状态、同步基线、选择记录、比较密钥和口令保存在 `~/.dsh/dsh-config-sync/` 下，不属于远程快照。Git 缓存位于 `<cacheDir>/dsh-config-sync/repo-<hash>/`；未设置 `cacheDir` 时位于插件数据目录的 `repo/repo-<hash>/`。设置页的「缓存目录」右侧有「打开缓存目录」按钮，并显示当前实际缓存目录路径，方便定位和手动清理。
 
-## Local installation and development
+## 本地安装与开发
 
-Requires Node.js 20 or newer (the DSH runtime requires `^0.4.0-rc.1`). From the project root:
+使用 Node.js 20 或更高版本（DSH 运行时要求 `^0.4.0-rc.1`），在项目根目录执行：
 
 ```bash
 npm install
 npm run build
 ```
 
-Then install from the local directory in the DSH plugin manager, or link the local profile to this directory during development. Useful checks after changing source:
+构建完成后，在 DSH 插件管理器中从本地目录安装，或开发时让本机 profile 链接到该目录。修改源码后可运行：
 
 ```bash
-npm run build:check  # verify client.js matches src/client
-npm run check        # static checks
-npm test             # automated tests
+npm run build:check  # 校验 client.js 与 src/client 一致
+npm run check        # 静态检查
+npm test             # 自动化测试
 ```
 
-## License
+## 许可证
 
 MIT

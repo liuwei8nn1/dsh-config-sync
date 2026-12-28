@@ -252,9 +252,11 @@ test('secret-only edits invalidate diffs and block unrelated remote overwrites f
     const { diff } = await svc.diff(action);
     assert.equal(diff.config.state, 'local-changed');
     assert.equal(diff.config.secretsCompare.state, 'different');
-    assert.doesNotMatch(JSON.stringify(diff), /local-value|remote-value/);
+    // The local UI diff shows plaintext secrets; Git upload plans stay masked.
+    assert.match(JSON.stringify(diff), /local-value|remote-value/);
   }
   const { plan } = buildUploadPlan({ local: await svc.captureLocal(), remote: svc.readRemote(), selected: {} });
+  assert.doesNotMatch(JSON.stringify(plan), /local-value|remote-value/);
   for (const cfg of [plan.configs.p, plan.settings.builtin, plan.settings[ACP_SOURCE_ID]]) {
     Object.values(cfg.entries)[0].effective.model = 'updated';
   }

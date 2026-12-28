@@ -182,6 +182,73 @@ test('ACP env and header markers stay stable on repeated sanitization and one-si
   assert.deepEqual(mergeConfigEntry(entry).root.result, remote);
 });
 
+test('manual merge result overrides validate paths/markers, resolve conflicts and remove fields', async () => {
+  const local = { a: 1, b: 2 };
+  const remote = { a: 2, b: 2 };
+  const base = { a: 0, b: 2 };
+  const rows = [];
+  addConfigRow(rows, { id: 'r', moduleName: 'p', override: local });
+  const configEditor = makeConfigEditor(rows);
+  const snapshot = value => ({ plugins: [{ name: 'p' }], configs: { p: cfg(value) } });
+  const apply = fieldOverrides => applyConfig({
+    configEditor, local: snapshot(local), remote: snapshot(remote), baseProfile: { plugins: { p: { config: publicEntries(cfg(base)) } } },
+    plugin: 'p', mode: 'merge', allowLocalOverwrite: true, fieldChoices: {}, fieldOverrides,
+  });
+  await assert.rejects(apply({}), { code: 'unresolved-merge' });
+  await assert.rejects(apply({ r: { '/missing': { value: 1 } } }), { code: 'invalid-merge' });
+  await assert.rejects(apply({ r: { '/a': { value: { $dshSyncSecret: true } } } }), { code: 'invalid-merge' });
+  await assert.rejects(apply({ r: { '/a': { value: undefined } } }), { code: 'invalid-merge' });
+  assert.equal(configEditor.calls.length, 0);
+  assert.equal((await apply({ r: { '/a': { value: 9 } } })).ok, true);
+  assert.deepEqual(rows[0].override, { a: 9, b: 2 });
+
+  const rows2 = [];
+  addConfigRow(rows2, { id: 'r', moduleName: 'p', override: local });
+  const editor2 = makeConfigEditor(rows2);
+  const res = await applyConfig({
+    configEditor: editor2, local: snapshot(local), remote: snapshot(remote), baseProfile: { plugins: { p: { config: publicEntries(cfg(base)) } } },
+    plugin: 'p', mode: 'merge', allowLocalOverwrite: true, fieldChoices: {}, fieldOverrides: { r: { '/a': { value: 1 }, '/b': { remove: true } } },
+  });
+  assert.equal(res.ok, true);
+  assert.deepEqual(rows2[0].override, { a: 1 });
+
+  const rows3 = [];
+  addConfigRow(rows3, { id: 'r', moduleName: 'p', override: local });
+  const editor3 = makeConfigEditor(rows3);
+  const token = 'sk-typed-token-1234567890abcdef';
+  const res3 = await applyConfig({
+    configEditor: editor3, local: snapshot(local), remote: snapshot(remote), baseProfile: { plugins: { p: { config: publicEntries(cfg(base)) } } },
+    plugin: 'p', mode: 'merge', allowLocalOverwrite: true,
+    fieldChoices: { r: { '/a': 'local' } }, fieldOverrides: { r: { '/b': { value: token } } },
+  });
+  assert.equal(res3.ok, true);
+  assert.ok(res3.warnings.some(w => w.includes('识别为密钥')));
+  assert.equal(rows3[0].override.b, token);
+});
+
+test('manual plaintext secret result is written and tracked as a secret path', async () => {
+  const localRaw = { apiKey: 'old-local', model: 'm1' };
+  const remoteRaw = { apiKey: 'old-remote', model: 'm2' };
+  const baseRaw = { apiKey: 'base-secret', model: 'm1' };
+  const rows = [];
+  addConfigRow(rows, { id: 'r', moduleName: 'p', override: localRaw });
+  const editor = makeConfigEditor(rows);
+  const localCfg = cfg(sanitizeConfig(localRaw).effective);
+  localCfg.entries.r.rawEffective = localRaw;
+  const remoteCfg = cfg(sanitizeConfig(remoteRaw).effective);
+  remoteCfg.secrets = encryptEnvelope({ r: { apiKey: 'old-remote' } }, 'pw', configAad('p'));
+  const plugins = [{ name: 'p' }];
+  const res = await applyConfig({
+    configEditor: editor, plugin: 'p', local: { plugins, configs: { p: localCfg } },
+    remote: { plugins, configs: { p: remoteCfg } },
+    baseProfile: { plugins: { p: { config: publicEntries(cfg(sanitizeConfig(baseRaw).effective)) } } },
+    mode: 'merge', allowLocalOverwrite: true, passphrase: 'pw',
+    fieldChoices: {}, fieldOverrides: { r: { '/apiKey': { value: 'manual-new-secret' } } },
+  });
+  assert.equal(res.ok, true);
+  assert.deepEqual(rows[0].override, { apiKey: 'manual-new-secret', model: 'm2' });
+});
+
 test('merge skips equal rows and rechecks edited or cleared rows inside editRow', async () => {
   const rows = [];
   const row = addConfigRow(rows, { id: 'r', moduleName: 'p', override: { n: 1 } });

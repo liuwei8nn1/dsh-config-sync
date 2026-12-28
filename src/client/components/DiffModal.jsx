@@ -16,14 +16,61 @@ export function ConfigTab({ plugin, source, list, cfg, stamp, passphrase, busy, 
     || cfg.state === 'version-conflict'
     || cfg.forcedByVersion === true);
   const canUpgrade = !source && !!(list && list.versionCompare === 'remote-newer' && list.actions && list.actions.upgrade);
-  const [fieldChoices, setFieldChoices] = useState({});
+  const [mergeState, setMergeState] = useState({});
+  const fieldChoices = mergeState.choices || {};
+  const fieldOverrides = mergeState.overrides || {};
+  const fieldDrafts = mergeState.drafts || {};
+  const fieldErrors = mergeState.errors || {};
   const previews = useMemo(() => entries.map(entry => ({
     entry, ...mergeConfigEntry(entry, fieldChoices[entry.rowId]),
   })), [entries, fieldChoices]);
-  const pending = previews.reduce((count, p) => count + p.conflicts.filter(c => !c.side).length, 0);
+  const pending = previews.reduce((count, p) => count + p.conflicts.filter(c => {
+    if (c.side) return false;
+    const row = fieldOverrides[p.entry.rowId];
+    return !(row && Object.prototype.hasOwnProperty.call(row, c.path));
+  }).length, 0);
+  const editErrors = Object.values(fieldErrors).reduce((count, row) => count + Object.keys(row || {}).length, 0);
 
   const setChoice = (rowId, path, side) => {
-    setFieldChoices(prev => ({ ...prev, [rowId]: { ...prev[rowId], [path]: side } }));
+    setMergeState((prev) => {
+      const p = prev || {};
+      const choices = { ...(p.choices || {}), [rowId]: { ...((p.choices || {})[rowId]), [path]: side } };
+      const withoutPath = (map) => {
+        const row = { ...((map || {})[rowId]) };
+        delete row[path];
+        const next = { ...(map || {}) };
+        if (Object.keys(row).length === 0) delete next[rowId];
+        else next[rowId] = row;
+        return next;
+      };
+      return {
+        ...p,
+        choices,
+        overrides: withoutPath(p.overrides),
+        drafts: withoutPath(p.drafts),
+        errors: withoutPath(p.errors),
+      };
+    });
+  };
+
+  const setEdit = (rowId, path, { text, override, error }) => {
+    setMergeState((prev) => {
+      const p = prev || {};
+      const drafts = { ...(p.drafts || {}), [rowId]: { ...((p.drafts || {})[rowId]), [path]: text } };
+      const overrides = { ...(p.overrides || {}) };
+      const errors = { ...(p.errors || {}) };
+      const rowOverrides = { ...(overrides[rowId] || {}) };
+      const rowErrors = { ...(errors[rowId] || {}) };
+      if (override) rowOverrides[path] = override;
+      else delete rowOverrides[path];
+      if (error) rowErrors[path] = error;
+      else delete rowErrors[path];
+      if (Object.keys(rowOverrides).length > 0) overrides[rowId] = rowOverrides;
+      else delete overrides[rowId];
+      if (Object.keys(rowErrors).length > 0) errors[rowId] = rowErrors;
+      else delete errors[rowId];
+      return { ...p, choices: p.choices || {}, overrides, drafts, errors };
+    });
   };
 
   const run = (payload) => {
@@ -36,7 +83,17 @@ export function ConfigTab({ plugin, source, list, cfg, stamp, passphrase, busy, 
   };
 
   const runMerge = () => {
-    if (!pending && canMerge) run({ action: versionMismatch ? 'resolve-version' : 'resolve-config', decision: 'merge', fieldChoices });
+    if (pending || editErrors || !canMerge) return;
+    const overridesPayload = {};
+    for (const [rowId, row] of Object.entries(fieldOverrides)) {
+      if (row && Object.keys(row).length > 0) overridesPayload[rowId] = row;
+    }
+    run({
+      action: versionMismatch ? 'resolve-version' : 'resolve-config',
+      decision: 'merge',
+      fieldChoices,
+      ...(Object.keys(overridesPayload).length > 0 ? { fieldOverrides: overridesPayload } : {}),
+    });
   };
   const runWhole = decision => run({ action: 'resolve-config', decision });
 
@@ -144,10 +201,13 @@ export function ConfigTab({ plugin, source, list, cfg, stamp, passphrase, busy, 
 
           <div className="dsh-sync-merge-summary">
             <p className="dsh-sync-hint">{t(cfg.baselineKnown ? 'mergeHint' : 'mergeNoBase')}</p>
-            <span role="status" className={`dsh-sync-badge ${pending ? 'is-warn' : 'is-ok'}`}>
-              {pending ? t('mergeRemaining', { count: pending }) : t('mergeReady')}
+            <span role="status" className={`dsh-sync-badge ${pending || editErrors ? 'is-warn' : 'is-ok'}`}>
+              {pending ? t('mergeRemaining', { count: pending }) : editErrors ? t('mergeEditErrors', { count: editErrors }) : t('mergeReady')}
             </span>
           </div>
+          {editErrors > 0 ? <div className="dsh-sync-notice is-danger" role="alert">{t('mergeEditErrorHint')}</div> : null}
+          {sc.state === 'bad-passphrase' && cfg.remoteSecretsEncrypted
+            ? <div className="dsh-sync-notice is-warn">{t('secretBadPassphrase')}</div> : null}
 
           {previews.map(({ entry, root }) => {
             const rowId = entry.rowId;
@@ -161,7 +221,21 @@ export function ConfigTab({ plugin, source, list, cfg, stamp, passphrase, busy, 
                   {!entry.remotePresent ? <span className="dsh-sync-badge is-neutral">{t('badgeLocalOnlyNoRemote')}</span> : null}
                   {entry.hasSecretDiff ? <span className="dsh-sync-badge is-warn">{t('secretValueChanged')}</span> : null}
                 </div>
-                <ConfigMerge rowId={rowId} root={root} disabled={busy || !canMerge} onChoice={setChoice} />
+                <ConfigMerge
+                  rowId={rowId}
+                  root={root}
+                  disabled={busy || !canMerge}
+                  onChoice={setChoice}
+                  onEdit={setEdit}
+                  localSecrets={entry.secretValues?.local || {}}
+                  remoteSecrets={entry.secretValues?.remote ?? null}
+                  remoteFallback={sc.state === 'bad-passphrase' ? t('secretBadPassphrase')
+                    : cfg.remoteSecretsEncrypted ? t('secretNeedsPassphrase') : t('secretNoPlaintext')}
+                  localFallback={t('secretNoPlaintext')}
+                  overrides={fieldOverrides[rowId] || {}}
+                  drafts={fieldDrafts[rowId] || {}}
+                  errors={fieldErrors[rowId] || {}}
+                />
               </div>
             );
           })}
@@ -173,7 +247,7 @@ export function ConfigTab({ plugin, source, list, cfg, stamp, passphrase, busy, 
                 <button type="button" className="dsh-sync-btn is-small" disabled={busy || blockedRemote} onClick={() => runWhole('remote')}>{remoteMissing ? (isSettingSource ? t('removeLocalSetting') : t('removeLocalConfig')) : t('useRemoteAll')}</button>
               </>
             ) : null}
-            <button type="button" className="dsh-sync-btn is-primary" onClick={runMerge} disabled={busy || !canMerge || pending > 0}>
+            <button type="button" className="dsh-sync-btn is-primary" onClick={runMerge} disabled={busy || !canMerge || pending > 0 || editErrors > 0}>
               {t('applyMerge')}
             </button>
           </div>

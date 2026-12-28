@@ -195,16 +195,50 @@ test('config tab renders aligned YAML, requires conflict choices and submits onl
     visit(module.exports.ConfigTab({ plugin: 'p', busy: false, cfg, stamp, runAction: payload => { request = payload; }, ...extra }));
     return nodes;
   }
-  const button = (nodes, label) => nodes.find(n => n.type === 'button' && n.props.children === label).props;
+  const button = (nodes, label) => nodes.find(n => n.type === 'button'
+    && (n.props.children === label || n.props['aria-label'] === label)).props;
+  const texts = nodes => nodes
+    .filter(n => n.type === 'span' && n.props.className === 'code')
+    .map(n => n.props.children);
+  const textarea = (nodes, rowPath) => nodes.find(n => n.type === 'textarea'
+    && n.props['aria-label'].endsWith(` ${rowPath}`)).props;
   const before = render();
-  assert.deepEqual(before.filter(n => n.type === 'th').map(n => n.props.children), ['fieldLocal', 'mergeResult', 'fieldRemote']);
-  assert.equal(before.filter(n => n.props.role === 'group').length, 1);
+  assert.equal(before.filter(n => n.type === 'th').length, 3);
+  assert.equal(before.filter(n => n.props.className === 'dsh-sync-diff-legend').length, 1);
+  assert.equal(texts(before).filter(text => text === 'mode: dark').length, 1);
+  assert.equal(texts(before).filter(text => text === 'mode: light').length, 1);
+  assert.equal(texts(before).filter(text => text === 'n: 2').length, 1);
+  assert.equal(texts(before).filter(text => text === 'n: 1').length, 1);
+  assert.match(textarea(before, '/n').value, /n: 2/);
   assert.equal(button(before, 'applyMerge').disabled, true);
-  button(before, 'takeRemote').onClick();
+  assert.equal(button(before, 'takeRemote')['aria-pressed'], false);
+  // Editing the middle cell resolves a conflict with a manual override.
+  textarea(before, '/mode').onChange({ target: { value: 'mode: custom' } });
+  const edited = render();
+  assert.equal(button(edited, 'applyMerge').disabled, false);
+  assert.equal(textarea(edited, '/mode').value, 'mode: custom');
+  button(edited, 'applyMerge').onClick();
+  assert.deepEqual(JSON.parse(JSON.stringify(request)), {
+    plugin: 'p', action: 'resolve-config', decision: 'merge', passphrase: '', expectedStamp: stamp,
+    fieldChoices: {},
+    fieldOverrides: { r: { '/mode': { value: 'custom' } } },
+  });
+  // Invalid YAML blocks applying and shows an inline error.
+  state = {};
+  const fresh = render();
+  textarea(fresh, '/mode').onChange({ target: { value: 'mode: [bad' } });
+  const broken = render();
+  assert.equal(button(broken, 'applyMerge').disabled, true);
+  assert.ok(broken.some(n => n.type === 'div' && n.props.className === 'dsh-sync-edit-error'));
+  state = {};
+  const reset = render();
+  button(reset, 'takeRemote').onClick();
   const after = render();
   assert.equal(button(after, 'applyMerge').disabled, false);
-  assert.equal(after.filter(n => n.props.children === 'mode: light').length, 2);
-  assert.equal(after.filter(n => n.props.children === 'n: 2').length, 2);
+  assert.equal(button(after, 'takeRemote')['aria-pressed'], true);
+  assert.equal(texts(after).filter(text => text === 'mode: light').length, 1);
+  assert.match(textarea(after, '/mode').value, /mode: light/);
+  assert.equal(texts(after).filter(text => text === 'n: 2').length, 1);
   button(after, 'applyMerge').onClick();
   assert.deepEqual(JSON.parse(JSON.stringify(request)), {
     plugin: 'p', action: 'resolve-config', decision: 'merge', passphrase: '', expectedStamp: stamp,
@@ -212,11 +246,47 @@ test('config tab renders aligned YAML, requires conflict choices and submits onl
   });
   button(after, 'takeLocal').onClick();
   const version = render({ cfg: { ...cfg, versionMismatch: true } });
-  assert.equal(version.filter(n => n.props.children === 'mode: dark').length, 2);
+  assert.equal(texts(version).filter(text => text === 'mode: dark').length, 1);
+  assert.match(textarea(version, '/mode').value, /mode: dark/);
   button(version, 'applyMerge').onClick();
   assert.equal(request.action, 'resolve-version');
   assert.equal(request.fieldChoices.r['/mode'], 'local');
   state = {};
+  // Secret values are shown in plaintext locally, and missing remote ciphertext is not masked as bullets.
+  const secretCfg = {
+    entries: [{
+      rowId: 'r', moduleName: 'p', localPresent: true, remotePresent: true, baselineKnown: false,
+      localEffective: { apiKey: { $dshSyncSecret: true } },
+      remoteEffective: { apiKey: { $dshSyncSecret: true } },
+      diffs: [{ path: '/apiKey', secret: true }],
+      blockedArrays: [], secretPaths: ['/apiKey'],
+      secretValues: { local: { apiKey: 'local-plain-key' }, remote: null },
+    }],
+    secretPaths: {}, baselineKnown: false, conflict: true,
+    remoteSecretsEncrypted: true,
+    secretsCompare: { state: 'needs-passphrase' },
+  };
+  const plain = render({ cfg: secretCfg });
+  const plainTexts = texts(plain).join('\n');
+  assert.match(plainTexts, /local-plain-key/);
+  assert.doesNotMatch(plainTexts, /••••••/);
+  assert.match(plainTexts, /secretNeedsPassphrase/);
+  state = {};
+  // Long multiline leaf values must expand the editor instead of showing an inner scrollbar.
+  const longArray = Array.from({ length: 16 }, (_, i) => `line-${i}`);
+  const remoteArray = Array.from({ length: 16 }, (_, i) => `old-${i}`);
+  const longCfg = {
+    entries: [{
+      rowId: 'r', moduleName: 'p', localPresent: true, remotePresent: true,
+      baselineKnown: true, basePresent: true, blockedArrays: [], diffs: [],
+      localEffective: longArray, remoteEffective: remoteArray, baseEffective: remoteArray,
+      secretValues: { local: {}, remote: null },
+    }],
+    secretPaths: {}, baselineKnown: true, conflict: false,
+    secretsCompare: { state: 'none' },
+  };
+  const longRender = render({ cfg: longCfg });
+  assert.equal(textarea(longRender, '/').rows, 16);
   const equal = { entries: [], conflict: true, baselineKnown: false, presentLocal: true, presentRemote: true,
     localHash: 'same', remoteHash: 'same', secretsCompare: { state: 'equal' } };
   button(render({ cfg: equal }), 'recordBaseline').onClick();

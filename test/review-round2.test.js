@@ -400,3 +400,35 @@ test('diff-apply rejects a stale diff stamp and accepts a fresh one; target chan
     rmDir(base);
   }
 });
+
+test('target change removes stale target state and legacy state/last.json is cleaned on startup', async () => {
+  const base = mkTemp('review2-state-');
+  try {
+    const env = initProfileEnv(path.join(base, 'env'));
+    const stateDir = path.join(env.dshHome, 'dsh-config-sync', 'state');
+    fs.mkdirSync(stateDir, { recursive: true });
+    fs.writeFileSync(path.join(stateDir, 'last.json'), '{}');
+    const rows = [];
+    const editor = makeConfigEditor(rows);
+    const pm = makePluginManager([]);
+    const svc = makeService(env, {
+      pluginManager: () => pm, configEditor: () => editor,
+      saveSettings: async () => {},
+    });
+    assert.equal(fs.existsSync(path.join(stateDir, 'last.json')), false);
+    const oldTargetDir = svc.targetStateDir();
+    fs.mkdirSync(oldTargetDir, { recursive: true });
+    fs.writeFileSync(path.join(oldTargetDir, 'last.json'), '{"remoteHead":"old"}');
+    const st = await svc.saveSettings({ settings: { gitUrl: 'git@example.invalid:other/repo.git' } });
+    assert.equal(st.settings.gitUrl, 'git@example.invalid:other/repo.git');
+    assert.equal(fs.existsSync(oldTargetDir), false);
+    assert.equal(fs.existsSync(svc.targetStateDir()), true);
+    // A cacheDir-only change keeps the same target id and its state directory.
+    const sameTargetDir = svc.targetStateDir();
+    fs.writeFileSync(path.join(sameTargetDir, 'marker'), 'keep');
+    await svc.saveSettings({ settings: { cacheDir: path.join(base, 'cache') } });
+    assert.equal(fs.existsSync(path.join(sameTargetDir, 'marker')), true);
+  } finally {
+    rmDir(base);
+  }
+});

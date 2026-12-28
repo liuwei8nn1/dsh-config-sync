@@ -9,15 +9,15 @@ function masked(_key, value) {
 
 // Serialize one structural block at a time so a multiline value never shifts
 // subsequent keys off their corresponding lines in the other columns.
-export function yamlRows(root) {
+export function yamlRows(root, { valueFor = null } = {}) {
   const rows = [];
   const numbers = { local: 0, result: 0, remote: 0 };
   function visit(node, indent) {
     const cells = {};
     for (const column of columns) {
-      const value = node[column];
+      const value = valueFor ? valueFor(node, column) : node[column];
       if (value === undefined) continue;
-      const nested = node.children && Object.keys(value).length > 0;
+      const nested = node.children && value !== null && typeof value === 'object' && Object.keys(value).length > 0;
       if (nested && node.key === undefined) continue;
       const block = node.key === undefined ? value : { [node.key]: nested ? {} : value };
       const text = stringify(block, masked, options).trimEnd();
