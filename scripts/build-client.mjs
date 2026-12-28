@@ -19,10 +19,11 @@ const result = await build({
   format: 'cjs',
   platform: 'browser',
   target: ['es2020'],
+  minify: true,
   charset: 'utf8',
   jsx: 'automatic',
   legalComments: 'none',
-  external: ['react', 'react/jsx-runtime'],
+  external: ['react', 'react/jsx-runtime', 'react-dom', 'react-dom/client', '@deepseek-ai/dsh-client-ui-primitives/client'],
   logLevel: 'warning',
 });
 

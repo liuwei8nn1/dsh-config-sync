@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Checkbox, Input } from '@deepseek-ai/dsh-client-ui-primitives/client';
 import { Modal } from './Modal.jsx';
 import { useT } from '../t-context.js';
 import { api } from '../api.js';
@@ -95,25 +96,25 @@ export function SettingsModal({ status, passphrase, onPassphraseChange, onPassph
     >
       <div className="dsh-sync-field">
         <label htmlFor="dsh-sync-set-giturl">{t('gitUrl')}</label>
-        <input id="dsh-sync-set-giturl" className="dsh-sync-input" type="text" spellCheck={false} value={form.gitUrl} onChange={(e) => setField('gitUrl', e.target.value)} disabled={saving} />
+        <Input id="dsh-sync-set-giturl" className="dsh-sync-input-wrap" type="text" spellCheck={false} value={form.gitUrl} onChange={(e) => setField('gitUrl', e.target.value)} disabled={saving} />
         <p className="dsh-sync-hint">{t('gitUrlHint')}</p>
       </div>
       <div className="dsh-sync-field">
         <label htmlFor="dsh-sync-set-branch">{t('branchLabel')}</label>
-        <input id="dsh-sync-set-branch" className="dsh-sync-input" type="text" spellCheck={false} value={form.branch} onChange={(e) => setField('branch', e.target.value)} disabled={saving} />
+        <Input id="dsh-sync-set-branch" className="dsh-sync-input-wrap" type="text" spellCheck={false} value={form.branch} onChange={(e) => setField('branch', e.target.value)} disabled={saving} />
       </div>
       <div className="dsh-sync-field">
         <label htmlFor="dsh-sync-set-subdir">{t('subdirLabel')}</label>
-        <input id="dsh-sync-set-subdir" className="dsh-sync-input" type="text" spellCheck={false} value={form.subdir} onChange={(e) => setField('subdir', e.target.value)} disabled={saving} />
+        <Input id="dsh-sync-set-subdir" className="dsh-sync-input-wrap" type="text" spellCheck={false} value={form.subdir} onChange={(e) => setField('subdir', e.target.value)} disabled={saving} />
       </div>
       <div className="dsh-sync-field">
         <label htmlFor="dsh-sync-set-ssh">{t('sshKeyPath')}</label>
-        <input id="dsh-sync-set-ssh" className="dsh-sync-input" type="text" spellCheck={false} value={form.sshKeyPath} onChange={(e) => setField('sshKeyPath', e.target.value)} disabled={saving} />
+        <Input id="dsh-sync-set-ssh" className="dsh-sync-input-wrap" type="text" spellCheck={false} value={form.sshKeyPath} onChange={(e) => setField('sshKeyPath', e.target.value)} disabled={saving} />
       </div>
       <div className="dsh-sync-field">
         <label htmlFor="dsh-sync-set-cache">{t('cacheDir')}</label>
         <div className="dsh-sync-cache-row">
-          <input id="dsh-sync-set-cache" className="dsh-sync-input" type="text" spellCheck={false} value={form.cacheDir} onChange={(e) => setField('cacheDir', e.target.value)} disabled={saving} />
+          <Input id="dsh-sync-set-cache" className="dsh-sync-input-wrap" type="text" spellCheck={false} value={form.cacheDir} onChange={(e) => setField('cacheDir', e.target.value)} disabled={saving} />
           <button type="button" className="dsh-sync-btn" onClick={openCacheDir} disabled={saving || openingCache || !cachePath}>
             {openingCache ? <span className="dsh-sync-spinner" aria-hidden="true" /> : null}
             {t('openCacheDir')}
@@ -127,16 +128,13 @@ export function SettingsModal({ status, passphrase, onPassphraseChange, onPassph
         ) : null}
         {openError ? <div className="dsh-sync-notice is-danger" role="alert">{openError}</div> : null}
       </div>
-      <label className="dsh-sync-checkline">
-        <input type="checkbox" checked={!!form.syncSecrets} onChange={(e) => setField('syncSecrets', e.target.checked)} disabled={saving} />
-        <span>{t('syncSecrets')}</span>
-      </label>
+      <Checkbox checked={!!form.syncSecrets} onChange={(checked) => setField('syncSecrets', checked)} label={t('syncSecrets')} disabled={saving} />
       <p className="dsh-sync-hint">{t('syncSecretsHint')}</p>
       <div className="dsh-sync-field">
         <label htmlFor="dsh-sync-set-pass">{t('passphrase')}</label>
-        <input
+        <Input
           id="dsh-sync-set-pass"
-          className="dsh-sync-input"
+          className="dsh-sync-input-wrap"
           type="password"
           autoComplete="off"
           spellCheck={false}

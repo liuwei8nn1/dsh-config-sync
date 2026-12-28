@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { Checkbox } from '@deepseek-ai/dsh-client-ui-primitives/client';
 import { Modal } from './Modal.jsx';
 import { useT } from '../t-context.js';
 import { api } from '../api.js';
@@ -262,25 +263,21 @@ export function UploadPreviewModal({ passphrase, onClose, onDone, initialSelecti
                     {helpText ? <HelpTip text={helpText} /> : null}
                     {isSource && c.requiresRestart ? <span className="dsh-sync-badge is-warn" style={{ marginLeft: 6 }}>{t('restartRequiredBadge')}</span> : null}
                   </span>
-                  <label className={`dsh-sync-check${cfgDisabled ? ' is-disabled' : ''}`}>
-                    <input
-                      type="checkbox"
-                      checked={!!sel.config}
-                      disabled={cfgDisabled || uploading || refreshing || loading}
-                      onChange={(e) => toggleAspect(key, 'config', e.target.checked)}
-                    />
-                    <span>{cfgText}</span>
-                  </label>
+                  <Checkbox
+                    checked={!!sel.config}
+                    disabled={cfgDisabled || uploading || refreshing || loading}
+                    onChange={(checked) => toggleAspect(key, 'config', checked)}
+                    label={cfgText}
+                    className={`dsh-sync-check${cfgDisabled ? ' is-disabled' : ''}`}
+                  />
                   {!isSource ? (
-                    <label className={`dsh-sync-check${dataDisabled ? ' is-disabled' : ''}`}>
-                      <input
-                        type="checkbox"
-                        checked={!!sel.data}
-                        disabled={dataDisabled || uploading || refreshing || loading}
-                        onChange={(e) => toggleAspect(key, 'data', e.target.checked)}
-                      />
-                      <span>{dataText}</span>
-                    </label>
+                    <Checkbox
+                      checked={!!sel.data}
+                      disabled={dataDisabled || uploading || refreshing || loading}
+                      onChange={(checked) => toggleAspect(key, 'data', checked)}
+                      label={dataText}
+                      className={`dsh-sync-check${dataDisabled ? ' is-disabled' : ''}`}
+                    />
                   ) : null}
                 </div>
               );

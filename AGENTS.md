@@ -6,7 +6,7 @@
 
 - 包名：`@liuwei8nn1/dsh-config-sync`，一个 DeepSeek Harness（DSH）第三方插件。
 - 功能：通过用户自己的 SSH Git 仓库，手动同步多台机器之间的第三方插件清单、插件配置覆盖、插件数据目录、DSH 内置设置和 ACP Agents 存储域设置。
-- 技术栈：原生 ESM JavaScript（`"type": "module"`）、Node.js >= 20；浏览器端为 React JSX，由 esbuild 打包成提交到仓库的 `client.js`；没有 TypeScript 构建步骤。
+- 技术栈：原生 ESM JavaScript（`"type": "module"`）、Node.js >= 20；浏览器端为 React JSX，由 esbuild 打包并压缩成提交到仓库的 `client.js`；React、React DOM 与 `@deepseek-ai/dsh-client-ui-primitives/client` 由 DSH 宿主共享（构建时 external），没有 TypeScript 构建步骤。
 - 运行要求：`engines.dsh` 为 `^0.4.0-rc.1`。
 - 远程仓库：`origin` 指向 Gitee，`github` 指向 GitHub。Git 提交信息使用中文。只有用户明确要求时才提交、推送或发布 npm。
 - 用户文档：`README.md` 默认中文，`README.en.md` 为英文；`README.md` 会发布到 npm，`AGENTS.md` 和 `PLAN_CONFIG_DIFF_MERGE.md` 不进入 npm 包。
@@ -41,7 +41,7 @@ npm test             # node --test test/*.test.js，端到端 Git 测试约 1 �
 - `lib/git.js`：SSH Git URL 校验、克隆/拉取/强校验检出、提交推送与错误映射。
 - `lib/service.js` 中的 `buildUploadPlan`：按选择生成远程写入计划、保密信封、删除记录和跳过项。
 - `lib/util.js`、`lib/constants.js`、`lib/diff.js`：通用工具、常量、JSON pointer/diff。
-- `src/client/`：UI 源码；`src/client/components/DiffModal.jsx`、`ConfigMerge.jsx`、`DataDiff.jsx` 等组件，`src/client/i18n.js` 中英文文案，`src/client/styles.js` 样式，`src/client/config-yaml.js` 仅负责只读 YAML 展示。
+- `src/client/`：UI 源码；`src/client/components/DiffModal.jsx`、`ConfigMerge.jsx`、`DataDiff.jsx` 等组件，`src/client/i18n.js` 中英文文案，`src/client/styles.js` 样式，`src/client/config-yaml.js` 仅负责只读 YAML 展示；`Modal`、`HelpTip` 及部分输入/复选框复用 DSH `ui-primitives`（`Modal.jsx` 为薄封装）。
 - `test/`：`node:test` 测试；`review-fixes.test.js`、`review-round2.test.js`、`review-round3.test.js`、`config-merge.test.js` 覆盖关键回归场景。
 
 ## 必须保持的行为与安全约束

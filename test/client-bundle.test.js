@@ -20,9 +20,28 @@ function loadBundle() {
     useRef: (v) => ({ current: v }),
   };
   const jsx = (type, props, key) => ({ type, props: props || {}, key });
+  const required = [];
+  const primitivesStub = {
+    Tooltip: ({ children }) => children,
+    SegmentedTabs: ({ items = [], value, onChange }) => jsx('div', {
+      role: 'tablist',
+      children: items.map((item) => jsx('button', {
+        type: 'button', role: 'tab', 'aria-selected': item.value === value,
+        onClick: () => onChange?.(item.value),
+      }, item.label)),
+    }),
+    Modal: ({ open, title, children, footer }) => (open ? jsx('div', { role: 'dialog', 'aria-label': title }, children, footer) : null),
+    Checkbox: ({ checked, disabled, onChange, label }) => jsx('label', {}, jsx('input', {
+      type: 'checkbox', checked, disabled, onChange: (e) => onChange?.(!!e?.target?.checked),
+    }), jsx('span', {}, label)),
+    Input: (props) => jsx('span', { className: props.className }, jsx('input', props)),
+  };
   const requireStub = (id) => {
+    required.push(id);
     if (id === 'react') return reactStub;
     if (id === 'react/jsx-runtime') return { jsx, jsxs: jsx, Fragment: 'Fragment' };
+    if (id === 'react-dom') return { createPortal: (node) => node };
+    if (id === '@deepseek-ai/dsh-client-ui-primitives/client') return primitivesStub;
     throw new Error(`unexpected require: ${id}`);
   };
   const sandbox = {
@@ -42,7 +61,7 @@ function loadBundle() {
   vm.runInNewContext(code, sandbox, { filename: 'client.js' });
   assert.ok(loaded, '__ModuleLoader__.load was not called');
   const exports = loaded.factory(requireStub);
-  return { loaded, exports };
+  return { loaded, exports, required };
 }
 
 function makeFakeCtx() {
@@ -83,9 +102,10 @@ function makeFakeCtx() {
 }
 
 test('client.js loads through __ModuleLoader__ and apply registers dictionaries, styles and slots', () => {
-  const { loaded, exports } = loadBundle();
+  const { loaded, exports, required } = loadBundle();
   assert.equal(loaded.id, '@liuwei8nn1/dsh-config-sync');
   assert.equal(typeof exports.apply, 'function');
+  assert.ok(required.includes('@deepseek-ai/dsh-client-ui-primitives/client'), 'DSH primitives must stay external');
   assert.equal(JSON.stringify(Array.from(exports.inject)), JSON.stringify(['slots', 'locale']));
   assert.equal(exports.PANEL_ID, 'dsh-config-sync');
   assert.equal(exports.PLUGINS_PAGE, undefined);
@@ -165,7 +185,7 @@ test('config tab renders aligned YAML, requires conflict choices and submits onl
   const { outputFiles } = buildSync({
     entryPoints: [path.join(root, 'src/client/components/DiffModal.jsx')],
     bundle: true, platform: 'browser', jsx: 'automatic', format: 'cjs', write: false,
-    external: ['react', 'react/jsx-runtime'],
+    external: ['react', 'react/jsx-runtime', 'react-dom', '@deepseek-ai/dsh-client-ui-primitives/client'],
   });
   let state = {};
   const react = {
@@ -173,9 +193,18 @@ test('config tab renders aligned YAML, requires conflict choices and submits onl
     useState: () => [state, update => { state = update(state); }],
   };
   const jsx = (type, props) => typeof type === 'function' ? type(props) : { type, props };
+  const primitives = {
+    Tooltip: ({ children }) => children,
+    SegmentedTabs: () => null,
+    Modal: ({ children }) => children,
+  };
   const module = {};
   vm.runInNewContext(outputFiles[0].text, {
-    module, require: id => id === 'react' ? react : { jsx, jsxs: jsx, Fragment: 'Fragment' },
+    module, require: (id) => {
+      if (id === 'react') return react;
+      if (id === '@deepseek-ai/dsh-client-ui-primitives/client') return primitives;
+      return { jsx, jsxs: jsx, Fragment: 'Fragment' };
+    },
   });
   const row = effective => ({ r: { effective } });
   const cfg = diffConfigs({

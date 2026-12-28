@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { SegmentedTabs } from '@deepseek-ai/dsh-client-ui-primitives/client';
 import { Modal } from './Modal.jsx';
 import { DataDiff } from './DataDiff.jsx';
 import { HelpTip } from './HelpTip.jsx';
@@ -308,6 +309,10 @@ export function DiffModal({ plugin, source, initialTab, passphrase, syncSecrets,
     ? (list.labelKey ? t(list.labelKey) : (list.name || source || plugin))
     : (source || plugin);
   const modalTitle = `${targetName} · ${tab === 'data' ? t('modalData') : t('modalConfig')}`;
+  const tabItems = isSettingSource ? [] : [
+    { value: 'config', label: t('modalConfig'), id: 'dsh-sync-diff-tab-config', panelId: 'dsh-sync-diff-panel' },
+    { value: 'data', label: t('modalData'), id: 'dsh-sync-diff-tab-data', panelId: 'dsh-sync-diff-panel' },
+  ];
 
   return (
     <Modal
@@ -323,24 +328,9 @@ export function DiffModal({ plugin, source, initialTab, passphrase, syncSecrets,
       )}
     >
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center', justifyContent: 'space-between' }}>
-        <div className="dsh-sync-tabs" role="tablist">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={tab === 'config'}
-            className={`dsh-sync-tab${tab === 'config' ? ' is-active' : ''}`}
-            onClick={() => setTab('config')}
-          >{t('modalConfig')}</button>
-          {!isSettingSource ? (
-            <button
-              type="button"
-              role="tab"
-              aria-selected={tab === 'data'}
-              className={`dsh-sync-tab${tab === 'data' ? ' is-active' : ''}`}
-              onClick={() => setTab('data')}
-            >{t('modalData')}</button>
-          ) : null}
-        </div>
+        {!isSettingSource ? (
+          <SegmentedTabs items={tabItems} value={tab} onChange={setTab} label={modalTitle} size="sm" />
+        ) : null}
         <div className="dsh-sync-passphrase" style={{ padding: 0, border: 'none', background: 'transparent' }}>
           {passphrase ? (
             <span className="dsh-sync-hint">{t('passphrase')}: <b>{t('passphraseSet')}</b></span>
@@ -351,55 +341,62 @@ export function DiffModal({ plugin, source, initialTab, passphrase, syncSecrets,
         </div>
       </div>
 
-      {loading ? (
-        <div className="dsh-sync-loading"><span className="dsh-sync-spinner" aria-hidden="true" />{t('loadingDiff')}</div>
-      ) : null}
+      <div
+        id="dsh-sync-diff-panel"
+        className="dsh-sync-tab-panel"
+        role="tabpanel"
+        aria-labelledby={!isSettingSource ? `dsh-sync-diff-tab-${tab}` : undefined}
+      >
+        {loading ? (
+          <div className="dsh-sync-loading"><span className="dsh-sync-spinner" aria-hidden="true" />{t('loadingDiff')}</div>
+        ) : null}
 
-      {err ? (
-        <div className="dsh-sync-notice is-danger" role="alert">
-          <div>
-            <div className="dsh-sync-notice-title">{t('diffFailed')}</div>
-            <div>{errorText(t, err)}</div>
+        {err ? (
+          <div className="dsh-sync-notice is-danger" role="alert">
+            <div>
+              <div className="dsh-sync-notice-title">{t('diffFailed')}</div>
+              <div>{errorText(t, err)}</div>
+            </div>
+            <button type="button" className="dsh-sync-btn" onClick={() => loadDiff(passphrase)}>{t('retry')}</button>
           </div>
-          <button type="button" className="dsh-sync-btn" onClick={() => loadDiff(passphrase)}>{t('retry')}</button>
-        </div>
-      ) : null}
+        ) : null}
 
-      {!err && !loading && tab === 'config' && cfg ? (
-        <ConfigTab
-          key={JSON.stringify([plugin, source, diff.stamp])}
-          plugin={plugin}
-          source={source}
-          list={list}
-          cfg={cfg}
-          stamp={diff.stamp}
-          passphrase={passphrase}
-          busy={busy}
-          runAction={runAction}
-          reload={reload}
-        />
-      ) : null}
+        {!err && !loading && tab === 'config' && cfg ? (
+          <ConfigTab
+            key={JSON.stringify([plugin, source, diff.stamp])}
+            plugin={plugin}
+            source={source}
+            list={list}
+            cfg={cfg}
+            stamp={diff.stamp}
+            passphrase={passphrase}
+            busy={busy}
+            runAction={runAction}
+            reload={reload}
+          />
+        ) : null}
 
-      {!isSettingSource && !err && !loading && tab === 'data' && data ? (
-        <DataDiff
-          data={data}
-          passphrase={passphrase}
-          syncSecrets={!!syncSecrets}
-          busy={busy}
-          onSubmit={(action, fileChoices) => {
-            runAction(
-              {
-                action,
-                plugin,
-                fileChoices,
-                passphrase: passphrase || '',
-                ...(diff.stamp ? { expectedStamp: diff.stamp } : {}),
-              },
-              { onSuccess: () => reload() },
-            );
-          }}
-        />
-      ) : null}
+        {!isSettingSource && !err && !loading && tab === 'data' && data ? (
+          <DataDiff
+            data={data}
+            passphrase={passphrase}
+            syncSecrets={!!syncSecrets}
+            busy={busy}
+            onSubmit={(action, fileChoices) => {
+              runAction(
+                {
+                  action,
+                  plugin,
+                  fileChoices,
+                  passphrase: passphrase || '',
+                  ...(diff.stamp ? { expectedStamp: diff.stamp } : {}),
+                },
+                { onSuccess: () => reload() },
+              );
+            }}
+          />
+        ) : null}
+      </div>
     </Modal>
   );
 }
