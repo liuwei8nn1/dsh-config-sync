@@ -73,6 +73,24 @@ test('syncFromRemote clones, fetches, force-checks out branch and updates origin
   }
 });
 
+test('isGitRepo and syncFromRemote recover a partial cache left by an interrupted clone', async () => {
+  const base = mkTemp('git-partial-');
+  try {
+    const { url } = initBareRemote(base);
+    const workdir = path.join(base, 'repo-0123456789ab');
+    fs.mkdirSync(path.join(workdir, '.git', 'objects'), { recursive: true });
+    fs.writeFileSync(path.join(workdir, 'stale.txt'), 'leftover');
+    assert.equal(isGitRepo(workdir), false);
+    const synced = await syncFromRemote({ workdir, remoteUrl: url, branch: 'main' });
+    assert.equal(synced.cloned, true);
+    assert.equal(isGitRepo(workdir), true);
+    assert.equal(fs.existsSync(path.join(workdir, 'stale.txt')), false);
+    assert.equal(fs.existsSync(path.join(workdir, 'README.md')), true);
+  } finally {
+    rmDir(base);
+  }
+});
+
 test('commitAndPush writes only the profile subtree, commits, pushes, and detects no-op / stale head', async () => {
   const base = mkTemp('git-push-');
   try {
