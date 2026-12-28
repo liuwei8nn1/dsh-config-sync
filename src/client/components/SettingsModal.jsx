@@ -20,9 +20,25 @@ export function SettingsModal({ status, passphrase, onPassphraseChange, onPassph
     syncSecrets: !!s.syncSecrets,
   });
   const [saving, setSaving] = useState(false);
+  const [openingCache, setOpeningCache] = useState(false);
   const [error, setError] = useState('');
+  const [openError, setOpenError] = useState('');
+  const cachePath = status && status.cache && typeof status.cache.path === 'string' ? status.cache.path : '';
 
   const setField = (key, value) => setForm((prev) => ({ ...prev, [key]: value }));
+
+  const openCacheDir = async () => {
+    if (openingCache) return;
+    setOpeningCache(true);
+    setOpenError('');
+    try {
+      await api('open-cache-dir');
+    } catch (err) {
+      setOpenError(errorText(t, err));
+    } finally {
+      setOpeningCache(false);
+    }
+  };
 
   const save = async () => {
     if (saving) return;
@@ -96,8 +112,20 @@ export function SettingsModal({ status, passphrase, onPassphraseChange, onPassph
       </div>
       <div className="dsh-sync-field">
         <label htmlFor="dsh-sync-set-cache">{t('cacheDir')}</label>
-        <input id="dsh-sync-set-cache" className="dsh-sync-input" type="text" spellCheck={false} value={form.cacheDir} onChange={(e) => setField('cacheDir', e.target.value)} disabled={saving} />
+        <div className="dsh-sync-cache-row">
+          <input id="dsh-sync-set-cache" className="dsh-sync-input" type="text" spellCheck={false} value={form.cacheDir} onChange={(e) => setField('cacheDir', e.target.value)} disabled={saving} />
+          <button type="button" className="dsh-sync-btn" onClick={openCacheDir} disabled={saving || openingCache || !cachePath}>
+            {openingCache ? <span className="dsh-sync-spinner" aria-hidden="true" /> : null}
+            {t('openCacheDir')}
+          </button>
+        </div>
         <p className="dsh-sync-hint">{t('cacheDirHint')}</p>
+        {cachePath ? (
+          <p className="dsh-sync-hint">
+            {t('cacheDirCurrent')} <code className="dsh-sync-cache-path">{cachePath}</code>
+          </p>
+        ) : null}
+        {openError ? <div className="dsh-sync-notice is-danger" role="alert">{openError}</div> : null}
       </div>
       <label className="dsh-sync-checkline">
         <input type="checkbox" checked={!!form.syncSecrets} onChange={(e) => setField('syncSecrets', e.target.checked)} disabled={saving} />

@@ -78,7 +78,7 @@
   settings/<source>.json
 ```
 
-本机状态、同步基线、选择记录、比较密钥和口令保存在 `~/.dsh/dsh-config-sync/` 下，不属于远程快照。Git 缓存位于 `<cacheDir>/dsh-config-sync/repo-<hash>/`；未设置 `cacheDir` 时位于插件数据目录的 `repo/repo-<hash>/`。
+本机状态、同步基线、选择记录、比较密钥和口令保存在 `~/.dsh/dsh-config-sync/` 下，不属于远程快照。Git 缓存位于 `<cacheDir>/dsh-config-sync/repo-<hash>/`；未设置 `cacheDir` 时位于插件数据目录的 `repo/repo-<hash>/`。设置页的「缓存目录」右侧有「打开缓存目录」按钮，并显示当前实际缓存目录路径，方便定位和手动清理。
 
 ## 本地安装与开发
 

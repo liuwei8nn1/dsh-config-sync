@@ -149,6 +149,10 @@ button.dsh-sync-badge:focus-visible { outline: 2px solid var(--dsw-focus-ring-co
 .dsh-sync-input:focus, .dsh-sync-textarea:focus { outline: 2px solid var(--dsw-focus-ring-color, var(--dsh-sync-accent)); outline-offset: -1px; }
 .dsh-sync-textarea { font-family: var(--dsh-sync-mono); font-size: 12px; line-height: 1.5; min-height: 180px; resize: vertical; white-space: pre; }
 .dsh-sync-hint { color: var(--dsh-sync-text-2); font-size: 11.5px; margin: 0; }
+.dsh-sync-cache-row { display: flex; align-items: center; gap: 8px; }
+.dsh-sync-cache-row .dsh-sync-input { flex: 1 1 auto; min-width: 0; }
+.dsh-sync-cache-row .dsh-sync-btn { flex: none; }
+.dsh-sync-cache-path { font-family: var(--dsh-sync-mono); word-break: break-all; user-select: text; }
 .dsh-sync-checkline { display: inline-flex; align-items: flex-start; gap: 7px; font-size: 12.5px; cursor: pointer; }
 .dsh-sync-checkline input { margin-top: 2px; accent-color: var(--dsh-sync-accent); }
 

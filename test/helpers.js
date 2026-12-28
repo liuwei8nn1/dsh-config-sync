@@ -132,6 +132,7 @@ export function makeService(env, opts = {}) {
     saveSettings: opts.saveSettings || null,
     now: opts.now || (() => Date.UTC(2026, 0, 2, 3, 4, 5)),
     hostname: 'test-host',
+    openDirectory: opts.openDirectory || (async () => {}),
   });
 }
 

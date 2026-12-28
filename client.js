@@ -259,6 +259,8 @@ var zh = {
   subdirLabel: "仓库内子目录",
   sshKeyPath: "SSH 私钥路径（可选）",
   cacheDir: "缓存目录（可选）",
+  openCacheDir: "打开缓存目录",
+  cacheDirCurrent: "当前实际使用的缓存目录：",
   cacheDirHint: "留空使用本插件数据目录下的 repo；该目录由插件管理，刷新会 checkout -f 重置已跟踪文件，上传只写入 <subdir>/profiles/<profile>。",
   syncSecrets: "启用加密密钥同步（实验性）",
   syncSecretsHint: "默认关闭。关闭时识别到的密钥文件不会上传，配置中的密钥字段只写入隐藏标记。开启后需要你输入口令，使用 AES-256-GCM + scrypt 加密；本插件没有内置密钥。口令自动保存在本机状态文件，不会同步到 Git。密钥检测并非完美，请自行确认同步内容。",
@@ -404,7 +406,8 @@ var zh = {
   encryptedLabel: "已加密",
   binaryLabel: "二进制",
   textLabel: "文本",
-  "err.cache-dir-invalid": "缓存目录不可用（目录非空且不是 Git 仓库，或无法清理/被占用）。请完全退出 DSH 或手动删除缓存目录后重试。",
+  "err.cache-dir-invalid": "缓存目录不可用（目录非空且不是 Git 仓库，或无法清理/被占用）。请完全退出 DSH 或手动删除缓存目录后重试。可在「设置」里点击「打开缓存目录」定位当前缓存目录。",
+  "err.open-cache-dir-failed": "无法打开缓存目录，请手动前往该目录删除。",
   "err.git-error": "Git 命令失败，请查看详情。",
   "err.internal-error": "内部错误。",
   "err.invalid-body": "请求体读取失败。",
@@ -628,6 +631,8 @@ var en = {
   subdirLabel: "Subdirectory in repository",
   sshKeyPath: "SSH private key path (optional)",
   cacheDir: "Cache directory (optional)",
+  openCacheDir: "Open cache directory",
+  cacheDirCurrent: "Effective cache directory:",
   cacheDirHint: "Empty uses repo/ under this plugin’s data directory. The cache is plugin-managed: refresh resets tracked files with checkout -f, upload writes only <subdir>/profiles/<profile>.",
   syncSecrets: "Enable encrypted secret sync (experimental)",
   syncSecretsHint: "Off by default. When off, detected secret files are not uploaded and secret config fields become hidden markers only. When on, you enter a passphrase and encryption uses AES-256-GCM + scrypt; there is no built-in key. The passphrase is saved in a local state file and never synced to Git. Secret detection is not perfect—review what you sync.",
@@ -773,7 +778,8 @@ var en = {
   encryptedLabel: "encrypted",
   binaryLabel: "binary",
   textLabel: "text",
-  "err.cache-dir-invalid": "Cache directory is unusable (non-empty non-repository directory, or cannot be cleaned/is in use). Fully quit DSH or delete the cache directory manually, then retry.",
+  "err.cache-dir-invalid": "Cache directory is unusable (non-empty non-repository directory, or cannot be cleaned/is in use). Fully quit DSH or delete the cache directory manually, then retry. Use “Open cache directory” in Settings to locate it.",
+  "err.open-cache-dir-failed": "Could not open the cache directory; open it manually to delete it.",
   "err.git-error": "Git command failed; see details.",
   "err.internal-error": "Internal error.",
   "err.invalid-body": "Failed to read the request body.",
@@ -5146,8 +5152,23 @@ function SettingsModal({ status, passphrase, onPassphraseChange, onPassphraseCom
     syncSecrets: !!s.syncSecrets
   });
   const [saving, setSaving] = (0, import_react6.useState)(false);
+  const [openingCache, setOpeningCache] = (0, import_react6.useState)(false);
   const [error, setError] = (0, import_react6.useState)("");
+  const [openError, setOpenError] = (0, import_react6.useState)("");
+  const cachePath = status && status.cache && typeof status.cache.path === "string" ? status.cache.path : "";
   const setField = (key, value) => setForm((prev) => ({ ...prev, [key]: value }));
+  const openCacheDir = async () => {
+    if (openingCache) return;
+    setOpeningCache(true);
+    setOpenError("");
+    try {
+      await api("open-cache-dir");
+    } catch (err) {
+      setOpenError(errorText(t, err));
+    } finally {
+      setOpeningCache(false);
+    }
+  };
   const save = async () => {
     if (saving) return;
     setSaving(true);
@@ -5217,8 +5238,20 @@ function SettingsModal({ status, passphrase, onPassphraseChange, onPassphraseCom
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "dsh-sync-field", children: [
           /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("label", { htmlFor: "dsh-sync-set-cache", children: t("cacheDir") }),
-          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("input", { id: "dsh-sync-set-cache", className: "dsh-sync-input", type: "text", spellCheck: false, value: form.cacheDir, onChange: (e) => setField("cacheDir", e.target.value), disabled: saving }),
-          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { className: "dsh-sync-hint", children: t("cacheDirHint") })
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "dsh-sync-cache-row", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("input", { id: "dsh-sync-set-cache", className: "dsh-sync-input", type: "text", spellCheck: false, value: form.cacheDir, onChange: (e) => setField("cacheDir", e.target.value), disabled: saving }),
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("button", { type: "button", className: "dsh-sync-btn", onClick: openCacheDir, disabled: saving || openingCache || !cachePath, children: [
+              openingCache ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "dsh-sync-spinner", "aria-hidden": "true" }) : null,
+              t("openCacheDir")
+            ] })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { className: "dsh-sync-hint", children: t("cacheDirHint") }),
+          cachePath ? /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("p", { className: "dsh-sync-hint", children: [
+            t("cacheDirCurrent"),
+            " ",
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("code", { className: "dsh-sync-cache-path", children: cachePath })
+          ] }) : null,
+          openError ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "dsh-sync-notice is-danger", role: "alert", children: openError }) : null
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("label", { className: "dsh-sync-checkline", children: [
           /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("input", { type: "checkbox", checked: !!form.syncSecrets, onChange: (e) => setField("syncSecrets", e.target.checked), disabled: saving }),
@@ -6907,6 +6940,10 @@ button.dsh-sync-badge:focus-visible { outline: 2px solid var(--dsw-focus-ring-co
 .dsh-sync-input:focus, .dsh-sync-textarea:focus { outline: 2px solid var(--dsw-focus-ring-color, var(--dsh-sync-accent)); outline-offset: -1px; }
 .dsh-sync-textarea { font-family: var(--dsh-sync-mono); font-size: 12px; line-height: 1.5; min-height: 180px; resize: vertical; white-space: pre; }
 .dsh-sync-hint { color: var(--dsh-sync-text-2); font-size: 11.5px; margin: 0; }
+.dsh-sync-cache-row { display: flex; align-items: center; gap: 8px; }
+.dsh-sync-cache-row .dsh-sync-input { flex: 1 1 auto; min-width: 0; }
+.dsh-sync-cache-row .dsh-sync-btn { flex: none; }
+.dsh-sync-cache-path { font-family: var(--dsh-sync-mono); word-break: break-all; user-select: text; }
 .dsh-sync-checkline { display: inline-flex; align-items: flex-start; gap: 7px; font-size: 12.5px; cursor: pointer; }
 .dsh-sync-checkline input { margin-top: 2px; accent-color: var(--dsh-sync-accent); }
 

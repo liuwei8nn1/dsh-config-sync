@@ -50,7 +50,7 @@ test('sameOrigin accepts a matching http(s)/dsh-app origin or no origin (desktop
 });
 
 test('routes: method, origin, path and body validation', async () => {
-  const service = { status: async () => ({ ok: true }), saveSettings: async (b) => ({ got: b }) };
+  const service = { status: async () => ({ ok: true }), saveSettings: async (b) => ({ got: b }), openCacheDir: async () => ({ path: 'cache' }) };
   const handler = createHandler({ getService: () => service });
 
   const ok = await call(handler, { body: {} });
@@ -98,6 +98,10 @@ test('routes: method, origin, path and body validation', async () => {
   // trailing slash and leading duplicate slashes are normalized
   const slash = await call(handler, { url: `${API_PREFIX}/status/` });
   assert.equal(slash.statusCode, 200);
+
+  const openCache = await call(handler, { url: `${API_PREFIX}/open-cache-dir`, body: { path: 'C:/evil' } });
+  assert.equal(openCache.statusCode, 200);
+  assert.deepEqual(openCache.body.data, { path: 'cache' });
 });
 
 test('routes: errors map to HTTP status and service errors are sanitized', async () => {

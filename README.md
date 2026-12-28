@@ -78,7 +78,7 @@ The remote Git repository stores data per profile:
   settings/<source>.json
 ```
 
-Local state, sync baselines, selection records, the comparison key, and the passphrase live under `~/.dsh/dsh-config-sync/` and are not part of the remote snapshot. The Git cache lives at `<cacheDir>/dsh-config-sync/repo-<hash>/`, or under the plugin data directory at `repo/repo-<hash>/` when `cacheDir` is unset.
+Local state, sync baselines, selection records, the comparison key, and the passphrase live under `~/.dsh/dsh-config-sync/` and are not part of the remote snapshot. The Git cache lives at `<cacheDir>/dsh-config-sync/repo-<hash>/`, or under the plugin data directory at `repo/repo-<hash>/` when `cacheDir` is unset. The Settings dialog shows the effective cache directory next to the cache field and provides an **Open cache directory** button to locate and clean it manually.
 
 ## Local installation and development
 
