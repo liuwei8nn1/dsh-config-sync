@@ -37,6 +37,13 @@ test('summarizeChange normalizes applied/restart-required/overridden/pending/fai
   assert.equal(none.error.code, 'no-result');
   const pendingWithoutError = summarizeChange({ application: 'failed', pendingBuilds: ['a'] });
   assert.match(pendingWithoutError.message, /批准/);
+  const cancelled = summarizeChange({ application: 'cancelled', target: 'p' });
+  assert.equal(cancelled.ok, false);
+  assert.equal(cancelled.cancelled, true);
+  assert.equal(cancelled.message, '操作已取消。');
+  const longTail = summarizeChange({ application: 'failed', error: { code: 'x', message: `${'noise\n'.repeat(400)}ERR_PNPM_EPERM final` } });
+  assert.match(longTail.message, /ERR_PNPM_EPERM final$/);
+  assert.ok(longTail.message.length <= 1505);
 });
 
 test('install/upgrade/remove/setEnabled validate inputs and pass approvedBuilds', async () => {
@@ -52,6 +59,9 @@ test('install/upgrade/remove/setEnabled validate inputs and pass approvedBuilds'
   assert.equal(installed.spec, 'p@1.2.3');
   assert.deepEqual(pm.calls[0].options.approvedBuilds, ['b']);
   assert.deepEqual(pm.calls[0].options.expected, { name: 'p', version: '1.2.3' });
+  const withId = await installPlugin({ pluginManager: pm, name: 'p', remote: { version: '1.2.3' }, requestId: 'req-abcdef12' });
+  assert.equal(withId.requestId, 'req-abcdef12');
+  assert.equal(pm.calls.at(-1).options.requestId, 'req-abcdef12');
   await assert.rejects(installPlugin({ pluginManager: pm, name: '-bad' }), (e) => e.code === 'invalid-spec');
   await assert.rejects(installPlugin({ pluginManager: null, name: 'p' }), (e) => e.code === 'plugin-manager-unavailable');
   await assert.rejects(installPlugin({ pluginManager: pm, remote: {} }), (e) => e.code === 'invalid-request');

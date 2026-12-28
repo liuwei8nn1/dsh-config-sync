@@ -10,7 +10,15 @@ import { SettingsModal } from './SettingsModal.jsx';
 import { UploadPreviewModal } from './UploadPreviewModal.jsx';
 import { BuildApprovalModal } from './BuildApprovalModal.jsx';
 import { ConfirmModal } from './ConfirmModal.jsx';
+import { PluginProgressModal } from './PluginProgressModal.jsx';
 import { ToastStack } from './Toast.jsx';
+
+function newRequestId() {
+  try {
+    if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+  } catch { /* fall through */ }
+  return `req-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+}
 
 function eligibleRow(row, remoteLoaded) {
   return remoteLoaded && !row.localPathOnly && (!!row.local || !!row.remote);
@@ -126,6 +134,8 @@ export function SyncPanel({ embedded = false }) {
   const [approval, setApproval] = useState(null);
   const [removeTarget, setRemoveTarget] = useState(null);
   const [removeError, setRemoveError] = useState('');
+  const [actionTarget, setActionTarget] = useState(null);
+  const [actionProgress, setActionProgress] = useState(null);
   const aliveRef = useRef(true);
 
   const mounted = useCallback(() => aliveRef.current, []);
@@ -373,6 +383,12 @@ export function SyncPanel({ embedded = false }) {
       return res;
     } catch (err) {
       if (!mounted()) return null;
+      // A concurrent request rejected as busy must not overwrite the result of the operation that holds the lock.
+      if (err && err.code === 'busy') {
+        addToast(errorText(t, err), 'error');
+        opts.onError?.(err);
+        return null;
+      }
       setResult({
         kind: 'error',
         action: payload.action || null,
@@ -392,15 +408,28 @@ export function SyncPanel({ embedded = false }) {
   const approveBuilds = useCallback(async () => {
     const current = approval;
     if (!current) return;
-    setApproval({ ...current, busy: true });
+    setApproval(null);
+    const payload = current.payload || {};
+    const requestId = typeof payload.requestId === 'string' ? payload.requestId : '';
     await runExclusive('approve-builds', async () => {
-      const res = await executeAction(
-        { ...current.payload, approvedBuilds: current.pendingBuilds },
-        current.opts,
-      );
-      if (!mounted()) return;
-      if (res && res.pending) return; // executeAction stored the next pending state
-      setApproval(null);
+      if (mounted()) {
+        setActionProgress({
+          action: payload.action === 'upgrade' ? 'upgrade' : 'install',
+          plugin: payload.plugin || '',
+          requestId,
+          cancelling: false,
+        });
+      }
+      try {
+        const res = await executeAction(
+          { ...payload, approvedBuilds: current.pendingBuilds },
+          current.opts,
+        );
+        if (!mounted()) return;
+        if (res && res.pending) return; // executeAction stored the next pending state
+      } finally {
+        if (mounted()) setActionProgress(null);
+      }
     });
   }, [approval, executeAction, mounted, runExclusive]);
 
@@ -578,8 +607,58 @@ export function SyncPanel({ embedded = false }) {
       setRemoveTarget(plugin);
       return;
     }
+    if (action === 'install' || action === 'upgrade') {
+      setActionTarget({ action, plugin });
+      return;
+    }
     void runAction({ action, plugin });
   }, [runAction]);
+
+  const onPluginActionConfirm = useCallback(() => {
+    const target = actionTarget;
+    if (!target || busyRef.current) return;
+    setActionTarget(null);
+    const requestId = target.action === 'install' ? newRequestId() : '';
+    const payload = { action: target.action, plugin: target.plugin };
+    if (requestId) payload.requestId = requestId;
+    setActionProgress({ action: target.action, plugin: target.plugin, requestId, cancelling: false });
+    const pending = runAction(payload);
+    if (pending && typeof pending.finally === 'function') {
+      void pending.finally(() => { if (mounted()) setActionProgress(null); });
+    } else if (mounted()) {
+      setActionProgress(null);
+    }
+  }, [actionTarget, mounted, runAction]);
+
+  const onCancelProgress = useCallback(async () => {
+    const current = actionProgress;
+    if (!current || !current.requestId || current.action !== 'install' || current.cancelling) return;
+    setActionProgress({ ...current, cancelling: true });
+    let timer;
+    try {
+      const res = await Promise.race([
+        api('action', { action: 'cancel-install', requestId: current.requestId }),
+        new Promise((resolve) => { timer = setTimeout(() => resolve({ status: 'unresponsive' }), 15000); }),
+      ]);
+      if (!mounted()) return;
+      const status = res && res.status;
+      if (status === 'too-late' || status === 'not-running' || status === 'unresponsive') {
+        addToast(
+          status === 'too-late' ? t('cancelTooLate') : status === 'not-running' ? t('cancelNotRunning') : t('cancelPending'),
+          status === 'too-late' ? 'warn' : 'info',
+        );
+        setActionProgress((cur) => (cur && cur.requestId === current.requestId ? { ...cur, cancelling: false } : cur));
+      } else if (status === 'cancelled') {
+        addToast(t('cancelAccepted'), 'info');
+      }
+    } catch (err) {
+      if (!mounted()) return;
+      addToast(errorText(t, err), 'error');
+      setActionProgress((cur) => (cur && cur.requestId === current.requestId ? { ...cur, cancelling: false } : cur));
+    } finally {
+      clearTimeout(timer);
+    }
+  }, [actionProgress, addToast, mounted, t]);
 
   const onRemoveConfirm = useCallback(() => {
     if (!removeTarget) return;
@@ -888,6 +967,39 @@ export function SyncPanel({ embedded = false }) {
           error={removeError}
           onConfirm={onRemoveConfirm}
           onCancel={() => { if (!busy) setRemoveTarget(null); }}
+        />
+      ) : null}
+
+      {actionTarget ? (
+        <ConfirmModal
+          title={actionTarget.action === 'install' ? t('confirmInstallTitle') : t('confirmUpgradeTitle')}
+          message={(() => {
+            const row = rows.find((r) => r.name === actionTarget.plugin) || null;
+            if (actionTarget.action === 'install') {
+              return t('confirmInstallMessage', {
+                name: actionTarget.plugin,
+                version: (row && row.remote && row.remote.version) || '—',
+              });
+            }
+            return t('confirmUpgradeMessage', {
+              name: actionTarget.plugin,
+              from: (row && row.local && row.local.version) || '—',
+              to: (row && row.remote && row.remote.version) || '—',
+            });
+          })()}
+          confirmLabel={actionTarget.action === 'install' ? t('install') : t('upgrade')}
+          busy={busy}
+          onConfirm={onPluginActionConfirm}
+          onCancel={() => { if (!busy) setActionTarget(null); }}
+        />
+      ) : null}
+
+      {actionProgress ? (
+        <PluginProgressModal
+          action={actionProgress.action}
+          plugin={actionProgress.plugin}
+          cancelling={!!actionProgress.cancelling}
+          onCancel={actionProgress.action === 'install' && actionProgress.requestId ? onCancelProgress : null}
         />
       ) : null}
 

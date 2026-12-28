@@ -82,331 +82,350 @@ async function api(route, payload = {}) {
 // src/client/i18n.js
 var NS = "dshConfigSync";
 var zh = {
-  entryLabel: "\u914D\u7F6E\u540C\u6B65",
-  tabLabel: "\u914D\u7F6E\u540C\u6B65",
-  title: "\u914D\u7F6E\u540C\u6B65",
-  subtitle: "\u624B\u52A8\u901A\u8FC7 SSH Git \u4ED3\u5E93\u5728\u591A\u53F0\u673A\u5668\u4E4B\u95F4\u540C\u6B65\u7B2C\u4E09\u65B9\u63D2\u4EF6\u3001\u63D2\u4EF6\u914D\u7F6E\u4E0E\u79C1\u6709\u6570\u636E\u76EE\u5F55",
-  refresh: "\u62C9\u53D6\u8FDC\u7A0B",
-  refreshing: "\u6B63\u5728\u62C9\u53D6\u2026",
-  settings: "\u8BBE\u7F6E",
-  uploadButton: "\u4E0A\u4F20\u672C\u673A\u2026",
-  notLoaded: "\u5C1A\u672A\u62C9\u53D6\u8FDC\u7A0B\u6570\u636E",
-  notLoadedHint: "\u70B9\u51FB\u201C\u62C9\u53D6\u8FDC\u7A0B\u201D\u83B7\u53D6\u8FDC\u7A0B\u5FEB\u7167\u540E\u5373\u53EF\u5BF9\u6BD4\u3001\u5B89\u88C5\u3001\u5E94\u7528\u6216\u4E0A\u4F20\u3002",
-  refreshDone: "\u5DF2\u62C9\u53D6\u8FDC\u7A0B\u6570\u636E",
-  reload: "\u5237\u65B0",
-  reloading: "\u6B63\u5728\u5237\u65B0\u2026",
-  reloadDone: "\u5DF2\u5237\u65B0\u672C\u673A\u72B6\u6001",
-  device: "\u8BBE\u5907",
-  branch: "\u5206\u652F",
-  subdir: "\u5B50\u76EE\u5F55",
-  head: "\u5F53\u524D\u63D0\u4EA4",
-  lastRefresh: "\u4E0A\u6B21\u62C9\u53D6",
-  never: "\u4ECE\u672A",
-  remoteNotLoaded: "\u8FDC\u7A0B\u672A\u52A0\u8F7D",
-  sumTotal: "\u63D2\u4EF6\u603B\u6570",
-  sumConflicts: "\u51B2\u7A81",
-  sumConflictsHint: "\u4EC5\u7EDF\u8BA1\u5DF2\u52FE\u9009\u7684\u914D\u7F6E/\u6570\u636E\uFF1B\u672A\u52FE\u9009\u7684\u51B2\u7A81\u4E0D\u663E\u793A\u3001\u4E0D\u963B\u585E\u5E94\u7528\u3002",
-  stateUncheckedDiff: "\u6709\u5DEE\u5F02",
-  sumConfigConflicts: "\u914D\u7F6E\u51B2\u7A81",
-  sumDataConflicts: "\u6570\u636E\u51B2\u7A81",
-  sumVersionConflicts: "\u7248\u672C\u51B2\u7A81",
-  sumUpdatable: "\u53EF\u5347\u7EA7",
-  sumRemoteOnly: "\u4EC5\u8FDC\u7A0B",
-  sumEnabledMismatch: "\u542F\u7528\u72B6\u6001\u4E0D\u540C",
-  sumConfigUpdates: "\u914D\u7F6E\u6709\u66F4\u65B0",
-  sumDataUpdates: "\u6570\u636E\u6709\u66F4\u65B0",
-  sumLocalPathOnly: "\u672C\u673A\u4E13\u7528",
-  loading: "\u52A0\u8F7D\u4E2D\u2026",
-  loadFailed: "\u52A0\u8F7D\u72B6\u6001\u5931\u8D25",
-  retry: "\u91CD\u8BD5",
-  colSyncConfig: "\u540C\u6B65\u914D\u7F6E",
-  colSyncData: "\u540C\u6B65\u6570\u636E",
-  colSync: "\u540C\u6B65",
-  colSyncHint: "\u52FE\u9009\u8981\u201C\u5E94\u7528\u6240\u9009/\u4EC5\u5E94\u7528\u8FDC\u7A0B\u6709\u66F4\u65B0\u7684\u9879\u201D\u4ECE\u8FDC\u7A0B\u5E94\u7528\u5230\u672C\u673A\u7684\u65B9\u9762\uFF1B\u9ED8\u8BA4\u4E0D\u52FE\u9009\uFF0C\u4E0D\u5F71\u54CD\u201C\u4E0A\u4F20\u672C\u673A\u201D\u3002",
-  badgeLocalOnly: "\u4EC5\u672C\u673A\u4E13\u7528\u63D2\u4EF6",
-  badgeRemoteOnly: "\u4EC5\u8FDC\u7A0B\uFF08\u672A\u5B89\u88C5\uFF09",
-  badgeLocalOnlyNoRemote: "\u4EC5\u672C\u673A\uFF08\u8FDC\u7A0B\u65E0\uFF09",
-  badgeInstalled: "\u5DF2\u5B89\u88C5",
-  localVersion: "\u672C\u673A",
-  remoteVersion: "\u8FDC\u7A0B",
-  versionUnknown: "\u7248\u672C\u672A\u77E5",
-  enabled: "\u542F\u7528",
-  disabled: "\u505C\u7528",
-  alignEnable: "\u542F\u7528\uFF08\u5BF9\u9F50\u8FDC\u7A0B\uFF09",
-  alignDisable: "\u505C\u7528\uFF08\u5BF9\u9F50\u8FDC\u7A0B\uFF09",
-  install: "\u5B89\u88C5",
-  upgrade: "\u5347\u7EA7",
-  remove: "\u5378\u8F7D",
-  viewConfigDiff: "\u914D\u7F6E\u5DEE\u5F02",
-  viewDataDiff: "\u6570\u636E\u5DEE\u5F02",
-  resolveConflict: "\u89E3\u51B3\u51B2\u7A81",
-  resolveVersion: "\u5904\u7406\u7248\u672C\u51B2\u7A81",
-  stateConfigNone: "\u65E0\u914D\u7F6E",
-  stateConfigEqual: "\u4E00\u81F4",
-  stateConfigRemoteChanged: "\u8FDC\u7A0B\u6709\u66F4\u65B0",
-  stateConfigLocalChanged: "\u672C\u673A\u5DF2\u4FEE\u6539",
-  stateConfigConflict: "\u51B2\u7A81",
-  remoteDeletedBanner: "\u8FDC\u7A0B\u6CA1\u6709\u8BE5\u63D2\u4EF6\u7684\u914D\u7F6E\uFF0C\u672C\u673A\u4ECD\u6709\u914D\u7F6E\uFF1A\u53EF\u4FDD\u7559\u672C\u673A\u914D\u7F6E\uFF0C\u6216\u79FB\u9664\u672C\u673A\u914D\u7F6E\u8986\u76D6\uFF08\u6062\u590D\u63D2\u4EF6\u9ED8\u8BA4\u914D\u7F6E\uFF09\u3002",
-  removeLocalConfig: "\u79FB\u9664\u672C\u673A\u914D\u7F6E",
-  remoteMissingHint: "\u8FDC\u7A0B\u6CA1\u6709\u8BE5\u63D2\u4EF6\u7684\u914D\u7F6E\uFF1B\u4E0B\u65B9\u4EC5\u5C55\u793A\u672C\u673A\u914D\u7F6E\u5185\u5BB9\u3002\u201C\u4FDD\u7559\u672C\u673A\u5168\u90E8\u201D\u4FDD\u7559\u672C\u673A\u914D\u7F6E\u5E76\u4EE5\u5F53\u524D\u8FDC\u7A0B\u72B6\u6001\u4E3A\u57FA\u7EBF\uFF0C\u201C\u79FB\u9664\u672C\u673A\u914D\u7F6E\u201D\u6062\u590D\u63D2\u4EF6\u9ED8\u8BA4\u914D\u7F6E\u3002",
-  stateConfigVersionConflict: "\u7248\u672C\u4E0D\u4E00\u81F4",
-  stateConfigUnsyncable: "\u4E0D\u53EF\u540C\u6B65",
-  stateConfigMissingLocal: "\u7F3A\u5C11\u672C\u673A\u63D2\u4EF6",
-  stateDataNone: "\u65E0\u6570\u636E",
-  stateDataEqual: "\u4E00\u81F4",
-  stateDataRemoteChanged: "\u8FDC\u7A0B\u6709\u66F4\u65B0",
-  stateDataLocalChanged: "\u672C\u673A\u5DF2\u4FEE\u6539",
-  stateDataDiverged: "\u53CC\u65B9\u5404\u6709\u4FEE\u6539",
-  stateDataConflict: "\u51B2\u7A81",
-  stateDataNeedsPassphrase: "\u9700\u8981\u53E3\u4EE4",
-  applySelected: "\u5E94\u7528\u6240\u9009",
-  applying: "\u6B63\u5728\u5E94\u7528\u2026",
-  onlyRemoteUpdated: "\u4EC5\u5E94\u7528\u8FDC\u7A0B\u6709\u66F4\u65B0\u7684\u9879",
-  selectedSummary: "\u5DF2\u9009 {config} \u4E2A\u63D2\u4EF6\u7684\u914D\u7F6E\u3001{data} \u4E2A\u63D2\u4EF6\u7684\u6570\u636E",
-  conflictHint: "\u6240\u9009\u4E2D\u6709 {count} \u9879\u51B2\u7A81\uFF0C\u9700\u5148\u5728\u5DEE\u5F02\u7A97\u53E3\u4E2D\u89E3\u51B3\uFF08\u70B9\u51FB\u51B2\u7A81\u5FBD\u6807\u6216\u201C\u89E3\u51B3\u51B2\u7A81\u201D\uFF09\uFF0C\u6216\u53D6\u6D88\u52FE\u9009\u8BE5\u9879\u3002",
-  nothingToApply: "\u6240\u9009\u9879\u76EE\u4E2D\u6CA1\u6709\u53EF\u81EA\u52A8\u5E94\u7528\u7684\u8FDC\u7A0B\u66F4\u65B0\u3002",
-  applyDone: "\u5E94\u7528\u5B8C\u6210",
-  applyPartial: "\u90E8\u5206\u9879\u76EE\u5DF2\u5904\u7406\uFF0C\u8BF7\u67E5\u770B\u7ED3\u679C\u4E0E\u63D0\u793A\u3002",
-  modalConfig: "\u914D\u7F6E",
-  modalData: "\u6570\u636E",
-  close: "\u5173\u95ED",
-  loadingDiff: "\u6B63\u5728\u52A0\u8F7D\u5DEE\u5F02\u2026",
-  diffFailed: "\u52A0\u8F7D\u5DEE\u5F02\u5931\u8D25",
-  configEmpty: "\u4E24\u4FA7\u6CA1\u6709\u53EF\u663E\u793A\u7684\u914D\u7F6E\u5DEE\u5F02\u3002",
-  dataEmpty: "\u4E24\u4FA7\u6CA1\u6709\u6570\u636E\u6587\u4EF6\u3002",
-  rowId: "\u914D\u7F6E\u884C",
-  moduleName: "\u6A21\u5757",
-  fieldPath: "\u5B57\u6BB5\u8DEF\u5F84",
-  baseValue: "\u57FA\u7EBF\u503C",
-  localValue: "\u672C\u673A\u503C",
-  remoteValue: "\u8FDC\u7A0B\u503C",
-  missing: "\uFF08\u4E0D\u5B58\u5728\uFF09",
-  secretHidden: "\u2022\u2022\u2022\u2022\u2022\u2022\uFF08\u5DF2\u52A0\u5BC6/\u5DF2\u9690\u85CF\uFF09",
-  unsyncableNotice: "\u5B58\u5728\u4E0D\u53EF\u5E8F\u5217\u5316\u7684\u914D\u7F6E\uFF08\u5982 !!js\uFF09\uFF0C\u5DF2\u8DF3\u8FC7\u540C\u6B65\uFF1A{rows}",
-  secretPathsNotice: "\u5BC6\u94A5\u5B57\u6BB5\u7684\u503C\u4E0D\u4F1A\u4EE5\u660E\u6587\u663E\u793A\uFF1A{paths}",
-  remoteSecretsNote: "\u8FDC\u7A0B\u5305\u542B\u52A0\u5BC6\u7684\u914D\u7F6E\u5BC6\u94A5\uFF1B\u8F93\u5165\u53E3\u4EE4\u540E\u624D\u4F1A\u4F7F\u7528\u8FDC\u7A0B\u5BC6\u94A5\u503C\uFF0C\u5426\u5219\u4FDD\u7559\u672C\u673A\u5BC6\u94A5\u3002",
-  useRemoteAll: "\u4F7F\u7528\u8FDC\u7A0B\u5168\u90E8",
-  useLocalAll: "\u4FDD\u7559\u672C\u673A\u5168\u90E8",
-  applySelectedFields: "\u5408\u5E76\u5E76\u5E94\u7528\u6240\u9009\u5B57\u6BB5",
-  mergeConfig: "\u5408\u5E76\u914D\u7F6E",
-  useRemoteNoUpgrade: "\u4F7F\u7528\u8FDC\u7A0B\u914D\u7F6E\uFF08\u4E0D\u5347\u7EA7\uFF09",
-  upgradeApply: "\u5347\u7EA7\u5E76\u5E94\u7528\u8FDC\u7A0B\u914D\u7F6E",
-  keepLocal: "\u4FDD\u7559\u672C\u673A\u914D\u7F6E",
-  versionBanner: "\u672C\u673A\u7248\u672C {local} \u4E0E\u8FDC\u7A0B\u7248\u672C {remote} \u4E0D\u4E00\u81F4\uFF1B\u540C\u6B65\u914D\u7F6E\u524D\u5FC5\u987B\u663E\u5F0F\u9009\u62E9\u5904\u7406\u65B9\u5F0F\u3002",
-  versionBannerNoLocal: "\u672C\u673A\u4E0E\u8FDC\u7A0B\u63D2\u4EF6\u7248\u672C\u4E0D\u4E00\u81F4\uFF1B\u540C\u6B65\u914D\u7F6E\u524D\u5FC5\u987B\u663E\u5F0F\u9009\u62E9\u5904\u7406\u65B9\u5F0F\u3002",
-  fieldLocal: "\u672C\u673A",
-  fieldRemote: "\u8FDC\u7A0B",
-  mergeHint: "\u5DEE\u5F02\u5B57\u6BB5\u9ED8\u8BA4\u4F7F\u7528\u8FDC\u7A0B\u503C\u3002\u9009\u62E9\u201C\u672C\u673A\u201D\u4F1A\u4FDD\u7559\u672C\u673A\u503C\u3002\u65E0\u6CD5\u53D6\u5F97\u8FDC\u7A0B\u5BC6\u94A5\u65F6\u4FDD\u7559\u5DF2\u6709\u7684\u672C\u673A\u5BC6\u94A5\u3002",
-  configFieldChoices: "\u5DEE\u5F02\u5B57\u6BB5\uFF08\u5408\u5E76\u65F6\u751F\u6548\uFF09",
-  secretValueChanged: "\u5BC6\u94A5\u503C\u6709\u5DEE\u5F02",
-  configSecretsOnlyDiff: "\u516C\u5F00\u914D\u7F6E\u4E00\u81F4\uFF0C\u4EC5\u5BC6\u94A5\u503C\u5B58\u5728\u5DEE\u5F02\uFF08\u5185\u5BB9\u5DF2\u9690\u85CF\uFF09\u3002",
-  configSecretsDifferent: "\u5BC6\u94A5\u503C\u5B58\u5728\u5DEE\u5F02\uFF08\u5DF2\u89E3\u5BC6\u5E76\u4EE5\u660E\u6587\u5BF9\u6BD4\uFF0C\u4E0D\u663E\u793A\u5177\u4F53\u503C\uFF09\uFF1A{paths}",
-  configSecretsEqualNote: "\u914D\u7F6E\u5BC6\u94A5\u503C\u4E00\u81F4\uFF08\u5DF2\u89E3\u5BC6\u5E76\u4EE5\u660E\u6587\u5BF9\u6BD4\uFF0C\u4E0D\u663E\u793A\u5177\u4F53\u503C\uFF09\u3002",
-  badPassphraseConfigNote: "\u53E3\u4EE4\u9519\u8BEF\u6216\u5BC6\u6587\u635F\u574F\uFF0C\u65E0\u6CD5\u89E3\u5BC6\u8FDC\u7A0B\u914D\u7F6E\u5BC6\u94A5\uFF1B\u5DF2\u56DE\u9000\u4E3A\u5BC6\u6587\u6307\u7EB9\u4E0E\u516C\u5F00\u914D\u7F6E\u5BF9\u6BD4\u3002",
-  badPassphraseDataNote: "\u53E3\u4EE4\u9519\u8BEF\u6216\u5BC6\u6587\u635F\u574F\uFF0C\u65E0\u6CD5\u89E3\u5BC6\u8FDC\u7A0B\u52A0\u5BC6\u6587\u4EF6\uFF1B\u5DF2\u56DE\u9000\u4E3A\u5BC6\u6587\u6307\u7EB9\u4E0E\u6587\u4EF6\u5143\u6570\u636E\u5BF9\u6BD4\u3002",
-  cipherFingerprintNote: "\u8FDC\u7A0B\u5BC6\u6587\u6307\u7EB9\uFF1A{fp}",
-  cipherSameAsBase: "\u4E0E\u57FA\u7EBF\u4E00\u81F4\uFF08\u5BC6\u6587\u672A\u53D8\u5316\uFF09",
-  cipherDiffersFromBase: "\u4E0E\u57FA\u7EBF\u4E0D\u540C\uFF08\u5BC6\u6587\u5DF2\u53D8\u5316\uFF09",
-  cipherNoBase: "\u65E0\u57FA\u7EBF\u6307\u7EB9\uFF08\u4E0B\u6B21\u4E0A\u4F20/\u5E94\u7528\u540E\u8BB0\u5F55\uFF09",
-  dataFileEqual: "\u4E00\u81F4",
-  dataFileRemoteOnly: "\u4EC5\u8FDC\u7A0B\u65B0\u589E",
-  dataFileLocalOnly: "\u4EC5\u672C\u673A\u65B0\u589E",
-  dataFileRemoteChanged: "\u8FDC\u7A0B\u6709\u66F4\u65B0",
-  dataFileLocalChanged: "\u672C\u673A\u5DF2\u4FEE\u6539",
-  dataFileConflict: "\u51B2\u7A81",
-  dataFileLocked: "\u5DF2\u52A0\u5BC6\uFF08\u9700\u53E3\u4EE4\uFF09",
-  dataFileSecretOmitted: "\u672C\u673A\u5BC6\u94A5\uFF08\u672A\u540C\u6B65\uFF09",
-  fileConflictUnresolved: "\u8BF7\u4E3A\u6BCF\u4E2A\u51B2\u7A81\u6587\u4EF6\u9009\u62E9\u201C\u672C\u673A\u201D\u6216\u201C\u8FDC\u7A0B\u201D\uFF08\u6587\u672C\u4E5F\u53EF\u5408\u5E76\u7F16\u8F91\uFF09\u3002",
-  useLocalAllData: "\u4F7F\u7528\u672C\u673A\u5168\u90E8",
-  useRemoteAllData: "\u4F7F\u7528\u8FDC\u7A0B\u5168\u90E8",
-  applySelectedFiles: "\u5E94\u7528\u6240\u9009\u6587\u4EF6",
-  chooseLocal: "\u672C\u673A",
-  chooseRemote: "\u8FDC\u7A0B",
-  mergeEdit: "\u5408\u5E76\u7F16\u8F91",
-  loadLocal: "\u4ECE\u672C\u673A\u8F7D\u5165",
-  loadRemote: "\u4ECE\u8FDC\u7A0B\u8F7D\u5165",
-  mergedContent: "\u5408\u5E76\u540E\u7684\u6587\u672C",
-  binaryNoMerge: "\u4E8C\u8FDB\u5236\u6587\u4EF6\u53EA\u80FD\u6574\u4FA7\u9009\u62E9\u672C\u673A\u6216\u8FDC\u7A0B\u3002",
-  secretFileNote: "\u5BC6\u94A5\u6587\u4EF6\u5185\u5BB9\u5DF2\u9690\u85CF\uFF0C\u53EA\u80FD\u6574\u4FA7\u9009\u62E9\u672C\u673A\u6216\u8FDC\u7A0B\uFF1B\u9009\u62E9\u8FDC\u7A0B\u9700\u8981\u53E3\u4EE4\u3002",
-  lockedNote: "\u8FDC\u7A0B\u6587\u4EF6\u5DF2\u52A0\u5BC6\uFF1B\u89E3\u5BC6\u540E\u53EF\u505A\u660E\u6587\u5BF9\u6BD4\u5E76\u5E94\u7528\uFF0C\u672A\u89E3\u5BC6\u65F6\u4ECD\u4F1A\u663E\u793A\u5BC6\u6587\u6307\u7EB9\u4E0E\u6587\u4EF6\u5143\u6570\u636E\u3002",
-  passphrase: "\u53E3\u4EE4",
-  passphrasePlaceholder: "\u8F93\u5165\u540E\u81EA\u52A8\u4FDD\u5B58\u5728\u672C\u673A\uFF0C\u91CD\u542F\u81EA\u52A8\u6062\u590D",
-  passphraseHint: "\u53E3\u4EE4\u81EA\u52A8\u4FDD\u5B58\u5728\u672C\u673A\u63D2\u4EF6\u72B6\u6001\u76EE\u5F55\uFF08\u4EC5\u672C\u673A\u4F7F\u7528\uFF0C\u4E0D\u8FDB\u5165\u63D2\u4EF6\u6E05\u5355\u3001\u914D\u7F6E\u5FEB\u7167\u6216 Git\uFF09\uFF0C\u91CD\u542F DSH \u540E\u81EA\u52A8\u6062\u590D\uFF1B\u53EA\u9700\u5728\u201C\u8BBE\u7F6E\u201D\u91CC\u914D\u7F6E\u4E00\u6B21\uFF0C\u6240\u6709\u63D2\u4EF6\u4E0E\u5DEE\u5F02/\u4E0A\u4F20/\u5E94\u7528\u5171\u7528\u3002",
-  passphraseSet: "\u5DF2\u8BBE\u7F6E",
-  passphraseUnset: "\u672A\u8BBE\u7F6E",
-  passphraseInSettingsHint: "\u53EA\u9700\u5728\u8FD9\u91CC\u914D\u7F6E\u4E00\u6B21\uFF1A\u6240\u6709\u63D2\u4EF6\u7684\u52A0\u5BC6\u4E0A\u4F20\u3001\u89E3\u5BC6\u5BF9\u6BD4\u4E0E\u5E94\u7528\u5171\u7528\u8FD9\u540C\u4E00\u4E2A\u53E3\u4EE4\u3002\u53E3\u4EE4\u81EA\u52A8\u4FDD\u5B58\u5728\u672C\u673A\u72B6\u6001\u6587\u4EF6\uFF08\u4E0D\u4F1A\u540C\u6B65\u5230 Git\u3001\u4E5F\u4E0D\u4F1A\u5199\u5165\u65E5\u5FD7\uFF09\uFF0C\u91CD\u542F DSH \u540E\u81EA\u52A8\u6062\u590D\uFF1B\u6E05\u7A7A\u8F93\u5165\u6846\u5373\u5220\u9664\u5DF2\u4FDD\u5B58\u53E3\u4EE4\u3002",
-  passphraseNotSetHint: "\u5C1A\u672A\u8BBE\u7F6E\u53E3\u4EE4\uFF1A\u5982\u9700\u89E3\u5BC6\u8FDC\u7A0B\u52A0\u5BC6\u5BC6\u94A5\u6216\u4E0A\u4F20\u672C\u673A\u5BC6\u94A5\uFF0C\u8BF7\u5230\u300C\u8BBE\u7F6E \u2192 \u914D\u7F6E\u540C\u6B65 \u2192 \u8BBE\u7F6E\u300D\u586B\u5199\u53E3\u4EE4\uFF0C\u7136\u540E\u91CD\u65B0\u6253\u5F00\u5DEE\u5F02/\u4E0A\u4F20\u9884\u89C8\u3002",
-  reloadDiff: "\u4F7F\u7528\u53E3\u4EE4\u91CD\u65B0\u5BF9\u6BD4",
-  reloadDiffShort: "\u91CD\u65B0\u5BF9\u6BD4",
-  dataSecretsOmitted: "\u672C\u673A\u8BC6\u522B\u5230 {count} \u4E2A\u5BC6\u94A5\u6587\u4EF6\uFF0C\u672A\u7EB3\u5165\u516C\u5F00\u540C\u6B65\u3002",
-  dataApplyDone: "\u6570\u636E\u6587\u4EF6\u5DF2\u5E94\u7528",
-  settingsTitle: "\u914D\u7F6E\u540C\u6B65\u8BBE\u7F6E",
-  gitUrl: "Git \u4ED3\u5E93\u5730\u5740\uFF08\u4EC5 SSH\uFF09",
-  gitUrlHint: "\u53EA\u63A5\u53D7 git@host:path \u6216 ssh://\u2026 \u5F62\u5F0F\uFF1B\u4E0D\u5141\u8BB8 http/https\u3001file \u6216\u672C\u5730\u8DEF\u5F84\u3002",
-  branchLabel: "\u5206\u652F",
-  subdirLabel: "\u4ED3\u5E93\u5185\u5B50\u76EE\u5F55",
-  sshKeyPath: "SSH \u79C1\u94A5\u8DEF\u5F84\uFF08\u53EF\u9009\uFF09",
-  cacheDir: "\u7F13\u5B58\u76EE\u5F55\uFF08\u53EF\u9009\uFF09",
-  cacheDirHint: "\u7559\u7A7A\u4F7F\u7528\u672C\u63D2\u4EF6\u6570\u636E\u76EE\u5F55\u4E0B\u7684 repo\uFF1B\u8BE5\u76EE\u5F55\u7531\u63D2\u4EF6\u7BA1\u7406\uFF0C\u5237\u65B0\u4F1A checkout -f \u91CD\u7F6E\u5DF2\u8DDF\u8E2A\u6587\u4EF6\uFF0C\u4E0A\u4F20\u53EA\u5199\u5165 <subdir>/profiles/<profile>\u3002",
-  syncSecrets: "\u542F\u7528\u52A0\u5BC6\u5BC6\u94A5\u540C\u6B65\uFF08\u5B9E\u9A8C\u6027\uFF09",
-  syncSecretsHint: "\u9ED8\u8BA4\u5173\u95ED\u3002\u5173\u95ED\u65F6\u8BC6\u522B\u5230\u7684\u5BC6\u94A5\u6587\u4EF6\u4E0D\u4F1A\u4E0A\u4F20\uFF0C\u914D\u7F6E\u4E2D\u7684\u5BC6\u94A5\u5B57\u6BB5\u53EA\u5199\u5165\u9690\u85CF\u6807\u8BB0\u3002\u5F00\u542F\u540E\u9700\u8981\u4F60\u8F93\u5165\u53E3\u4EE4\uFF0C\u4F7F\u7528 AES-256-GCM + scrypt \u52A0\u5BC6\uFF1B\u672C\u63D2\u4EF6\u6CA1\u6709\u5185\u7F6E\u5BC6\u94A5\u3002\u53E3\u4EE4\u81EA\u52A8\u4FDD\u5B58\u5728\u672C\u673A\u72B6\u6001\u6587\u4EF6\uFF0C\u4E0D\u4F1A\u540C\u6B65\u5230 Git\u3002\u5BC6\u94A5\u68C0\u6D4B\u5E76\u975E\u5B8C\u7F8E\uFF0C\u8BF7\u81EA\u884C\u786E\u8BA4\u540C\u6B65\u5185\u5BB9\u3002",
-  settingsNote: "\u4FDD\u5B58\u540E\u672C\u63D2\u4EF6\u4F1A\u91CD\u65B0\u52A0\u8F7D\uFF1B\u82E5\u754C\u9762\u77ED\u6682\u65AD\u5F00\u8FDE\u63A5\uFF0C\u8BF7\u7A0D\u5019\u91CD\u8BD5\u3002",
-  save: "\u4FDD\u5B58",
-  saving: "\u6B63\u5728\u4FDD\u5B58\u2026",
-  saved: "\u8BBE\u7F6E\u5DF2\u4FDD\u5B58",
-  cancel: "\u53D6\u6D88",
-  uploadTitle: "\u4E0A\u4F20\u672C\u673A\u5230\u8FDC\u7A0B",
-  uploadPreparing: "\u6B63\u5728\u62C9\u53D6\u8FDC\u7A0B\u5E76\u8BA1\u7B97\u5C06\u53D1\u751F\u7684\u53D8\u66F4\u2026",
-  uploadSemantics: "\u5728\u8FD9\u91CC\u5355\u72EC\u52FE\u9009\u8981\u4E0A\u4F20\u7684\u914D\u7F6E\u3001\u6570\u636E\u548C\u8BBE\u7F6E\u3002\u63D2\u4EF6\u6E05\u5355\u4F1A\u6309\u672C\u673A\u5B89\u88C5\u60C5\u51B5\u5168\u91CF\u66F4\u65B0\u3002\u672A\u52FE\u9009\u7684\u5185\u5BB9\u4F1A\u4FDD\u7559\u5728\u8FDC\u7A0B\uFF0C\u5305\u62EC\u672C\u673A\u672A\u5B89\u88C5\u63D2\u4EF6\u7684\u914D\u7F6E\u548C\u6570\u636E\u3002",
-  uploadPickTitle: "\u9009\u62E9\u8981\u4E0A\u4F20\u7684\u5185\u5BB9",
-  uploadPickHint: "\u9ED8\u8BA4\u5168\u90E8\u4E0D\u52FE\u9009\uFF1B\u53EA\u4E0A\u4F20\u4F60\u52FE\u9009\u7684\u63D2\u4EF6\u914D\u7F6E/\u6570\u636E\uFF0C\u672A\u52FE\u9009\u7684\u63D2\u4EF6\u8FDC\u7A0B\u4FDD\u6301\u539F\u6837\u3002",
-  uploadPickAllConfig: "\u5168\u9009\u914D\u7F6E",
-  uploadPickAllData: "\u5168\u9009\u6570\u636E",
-  uploadPickClear: "\u6E05\u7A7A",
-  uploadPickConfigCount: "\u914D\u7F6E\uFF08{count} \u9879\uFF09",
-  uploadPickConfigRemoteOnly: "\u914D\u7F6E\uFF08\u672C\u673A\u4E3A\u7A7A\uFF0C\u52FE\u9009\u5C06\u79FB\u9664\u8FDC\u7A0B {count} \u9879\uFF09",
-  uploadPickDataCount: "\u6570\u636E\uFF08{count} \u4E2A\u6587\u4EF6\uFF09",
-  uploadPickDataRemoteOnly: "\u6570\u636E\uFF08\u672C\u673A\u4E3A\u7A7A\uFF0C\u52FE\u9009\u5C06\u79FB\u9664\u8FDC\u7A0B {count} \u4E2A\u6587\u4EF6\uFF09",
-  uploadPickSummary: "\u5DF2\u9009\uFF1A\u914D\u7F6E {config} \u4E2A\u63D2\u4EF6\uFF0C\u6570\u636E {data} \u4E2A\u63D2\u4EF6",
-  uploadPickNothingYet: "\u8BF7\u5148\u5728\u4E0A\u65B9\u52FE\u9009\u8981\u4E0A\u4F20\u7684\u914D\u7F6E/\u6570\u636E\uFF08\u9ED8\u8BA4\u4E0D\u52FE\u9009\uFF09\u3002",
-  uploadChanges: "\u5C06\u53D1\u751F\u7684\u8FDC\u7A0B\u53D8\u66F4",
-  pluginsAdded: "\u65B0\u589E\u63D2\u4EF6",
-  pluginsRemoved: "\u79FB\u9664\u63D2\u4EF6",
-  pluginsChanged: "\u63D2\u4EF6\u4FE1\u606F\u53D8\u5316",
-  configsAdded: "\u65B0\u589E\u914D\u7F6E",
-  configsRemoved: "\u79FB\u9664\u914D\u7F6E",
-  configsChanged: "\u914D\u7F6E\u53D8\u5316",
-  dataFilesAdded: "\u65B0\u589E\u6570\u636E\u6587\u4EF6",
-  dataFilesRemoved: "\u79FB\u9664\u6570\u636E\u6587\u4EF6",
-  dataFilesChanged: "\u6570\u636E\u6587\u4EF6\u53D8\u5316",
-  uploadNoChanges: "\u6CA1\u6709\u53D8\u5316\uFF08\u4E0D\u4F1A\u4EA7\u751F\u65B0\u63D0\u4EA4\uFF09",
-  secretsPreservedNote: "\u8FDC\u7A0B\u52A0\u5BC6\u5BC6\u94A5\u5C06\u4FDD\u7559\uFF0C\u672A\u968F\u672C\u673A\u66F4\u65B0\u3002",
-  uploadWarnings: "\u63D0\u793A",
-  uploadConfirm: "\u4E0A\u4F20\u5E76\u63A8\u9001",
-  uploadingNow: "\u6B63\u5728\u4E0A\u4F20\u5E76\u63A8\u9001\u2026",
-  uploaded: "\u5DF2\u4E0A\u4F20\u5E76\u63A8\u9001\uFF1A{head}",
-  uploadedNoChanges: "\u8FDC\u7A0B\u6CA1\u6709\u53D8\u5316\uFF0C\u65E0\u9700\u63D0\u4EA4",
-  previewAgain: "\u91CD\u65B0\u9884\u89C8",
-  previewFailed: "\u9884\u89C8\u5931\u8D25",
-  passphraseNeededUpload: "\u68C0\u6D4B\u5230\u5BC6\u94A5\u5185\u5BB9\u9700\u8981\u53E3\u4EE4\u624D\u80FD\u52A0\u5BC6\u4E0A\u4F20\uFF1B\u4E0D\u8F93\u5165\u53E3\u4EE4\u4E5F\u53EF\u4EE5\u4E0A\u4F20\uFF0C\u4F46\u672C\u673A\u5BC6\u94A5\u4F1A\u88AB\u8DF3\u8FC7\u5E76\u4FDD\u7559\u8FDC\u7A0B\u5DF2\u6709\u52A0\u5BC6\u5BC6\u94A5\u3002",
-  buildTitle: "\u9700\u8981\u6279\u51C6\u6784\u5EFA\u811A\u672C",
-  buildWarning: "\u4EE5\u4E0B\u4F9D\u8D56\u5305\u542B\u5B89\u88C5/\u6784\u5EFA\u811A\u672C\u3002\u63D2\u4EF6\u7BA1\u7406\u5668\u9700\u8981\u4F60\u7684\u660E\u786E\u6279\u51C6\u624D\u4F1A\u8FD0\u884C\u5B83\u4EEC\uFF1B\u672C\u63D2\u4EF6\u4E0D\u4F1A\u81EA\u52A8\u6279\u51C6\u3002",
-  approveAndContinue: "\u6279\u51C6\u5E76\u7EE7\u7EED",
-  reject: "\u53D6\u6D88",
-  confirmRemoveTitle: "\u5378\u8F7D\u63D2\u4EF6",
-  confirmRemoveMessage: "\u786E\u5B9A\u8981\u5378\u8F7D\u672C\u673A\u63D2\u4EF6 {name} \u5417\uFF1F\u5378\u8F7D\u4E0D\u4F1A\u5220\u9664\u672C\u673A\u6570\u636E\u76EE\u5F55\uFF08~/.dsh/<\u63D2\u4EF6\u6570\u636E\u76EE\u5F55>\uFF09\uFF0C\u4E5F\u4E0D\u4F1A\u4FEE\u6539\u8FDC\u7A0B\u5FEB\u7167\u3002",
-  actionDone: "\u64CD\u4F5C\u5B8C\u6210",
-  restartRequired: "\u9700\u8981\u91CD\u542F DSH \u540E\u751F\u6548",
-  operationResult: "\u6700\u8FD1\u64CD\u4F5C\u7ED3\u679C",
-  dismiss: "\u5173\u95ED\u63D0\u793A",
-  details: "\u8BE6\u60C5",
-  warnings: "\u8B66\u544A",
-  errorGeneric: "\u8BF7\u6C42\u5931\u8D25",
-  copy: "\u590D\u5236",
-  error: "\u9519\u8BEF",
-  ok: "\u5B8C\u6210",
-  passphraseRequired: "\u9700\u8981\u53E3\u4EE4",
-  "err.busy": "\u5DF2\u6709\u540C\u6B65\u64CD\u4F5C\u6B63\u5728\u8FDB\u884C\uFF0C\u8BF7\u7A0D\u5019\u518D\u8BD5\u3002",
-  "err.invalid-settings": "\u8BBE\u7F6E\u65E0\u6548\uFF0C\u8BF7\u68C0\u67E5 Git \u5730\u5740\u3001\u5206\u652F\u3001\u5B50\u76EE\u5F55\u548C\u8DEF\u5F84\u3002",
-  "err.preview-stale": "\u672C\u673A\u5185\u5BB9\u6216\u4E0A\u4F20\u9009\u9879\u5DF2\u53D8\u5316\uFF0C\u8BF7\u91CD\u65B0\u9884\u89C8\u518D\u4E0A\u4F20\u3002",
-  "err.remote-changed": "\u8FDC\u7A0B\u5206\u652F\u5DF2\u53D8\u5316\uFF0C\u8BF7\u5237\u65B0\u8FDC\u7A0B\u5E76\u91CD\u65B0\u9884\u89C8\u3002",
-  "err.conflict": "\u5B58\u5728\u51B2\u7A81\uFF0C\u9700\u8981\u663E\u5F0F\u9009\u62E9\u5904\u7406\u65B9\u5F0F\u3002",
-  "err.version-conflict": "\u63D2\u4EF6\u7248\u672C\u4E0D\u4E00\u81F4\uFF0C\u8BF7\u5148\u5904\u7406\u7248\u672C\u51B2\u7A81\u3002",
-  "err.passphrase-required": "\u9700\u8981\u8F93\u5165\u53E3\u4EE4\u3002",
-  "err.bad-passphrase": "\u53E3\u4EE4\u9519\u8BEF\u6216\u52A0\u5BC6\u6570\u636E\u635F\u574F\u3002",
-  "err.conflict-unresolved": "\u8FD8\u6709\u51B2\u7A81\u6587\u4EF6\u672A\u9009\u62E9\u5904\u7406\u65B9\u5F0F\u3002",
-  "err.apply-partial": "\u90E8\u5206\u914D\u7F6E\u9879\u672A\u80FD\u5E94\u7528\uFF0C\u57FA\u7EBF\u672A\u66F4\u65B0\u3002",
-  "err.plugin-not-installed": "\u672C\u673A\u5C1A\u672A\u5B89\u88C5\u8BE5\u63D2\u4EF6\u3002",
-  "err.config-editor-unavailable": "\u914D\u7F6E\u7F16\u8F91\u5668\u5F53\u524D\u4E0D\u53EF\u7528\u3002",
-  "err.plugin-manager-unavailable": "\u63D2\u4EF6\u7BA1\u7406\u5668\u5F53\u524D\u4E0D\u53EF\u7528\u3002",
-  "err.auth-failed": "SSH \u8BA4\u8BC1\u5931\u8D25\uFF0C\u8BF7\u68C0\u67E5\u5BC6\u94A5\u4E0E\u4ED3\u5E93\u6743\u9650\u3002",
-  "err.network": "\u7F51\u7EDC\u8FDE\u63A5\u5931\u8D25\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\u4E0E SSH \u914D\u7F6E\u3002",
-  "err.timeout": "Git \u64CD\u4F5C\u8D85\u65F6\u3002",
-  "err.not-found": "\u8FDC\u7A0B\u4ED3\u5E93\u6216\u63A5\u53E3\u4E0D\u5B58\u5728\u3002",
-  "err.git-missing": "\u672A\u627E\u5230 git \u547D\u4EE4\u3002",
-  "err.no-remote-config": "\u8FDC\u7A0B\u6CA1\u6709\u8BE5\u63D2\u4EF6\u7684\u914D\u7F6E\u3002",
-  "err.unsyncable": "\u914D\u7F6E\u5305\u542B\u4E0D\u53EF\u5E8F\u5217\u5316\u7684\u503C\uFF08\u5982 !!js\uFF09\uFF0C\u65E0\u6CD5\u540C\u6B65\u3002",
-  "err.not-upgradable": "\u65E0\u6CD5\u5347\u7EA7\uFF1A\u8FDC\u7A0B\u7248\u672C\u4E0D\u662F\u66F4\u65B0\u7684 SemVer \u7248\u672C\u3002",
-  "err.manual-update-required": "\u8BE5 Git \u63D2\u4EF6\u9700\u8981\u5728\u63D2\u4EF6\u7BA1\u7406\u5668\u4E2D\u624B\u52A8\u66F4\u65B0\u3002",
-  "err.expect": "\u64CD\u4F5C\u672A\u6210\u529F\uFF0C\u8BF7\u67E5\u770B\u8BE6\u60C5\u3002",
-  "err.unsafe-path": "\u8DEF\u5F84\u4E0D\u5B89\u5168\uFF0C\u5DF2\u62D2\u7EDD\u5199\u5165\u3002",
-  "err.merge-not-allowed": "\u8BE5\u6587\u4EF6\u4E0D\u652F\u6301\u5408\u5E76\u7F16\u8F91\u3002",
-  "err.invalid-merge": "\u5408\u5E76\u5185\u5BB9\u65E0\u6548\u3002",
-  "err.forbidden-origin": "\u8DE8\u7AD9\u8BF7\u6C42\u88AB\u62D2\u7EDD\u3002",
-  "err.invalid-json": "\u8BF7\u6C42\u683C\u5F0F\u9519\u8BEF\u3002",
-  "err.body-too-large": "\u8BF7\u6C42\u4F53\u8FC7\u5927\u3002",
-  "err.settings-unavailable": "\u65E0\u6CD5\u4FDD\u5B58\u8BBE\u7F6E\uFF08\u914D\u7F6E\u7F16\u8F91\u5668\u4E0D\u53EF\u7528\uFF09\u3002",
-  "err.install-failed": "\u5B89\u88C5\u5931\u8D25\u3002",
-  "err.upgrade-failed": "\u5347\u7EA7\u5931\u8D25\u3002",
-  "err.remove-failed": "\u5378\u8F7D\u5931\u8D25\u3002",
-  "err.enable-failed": "\u542F\u7528/\u505C\u7528\u5931\u8D25\u3002",
-  "err.corrupt-remote": "\u8FDC\u7A0B\u5FEB\u7167\u6570\u636E\u635F\u574F\uFF0C\u8BF7\u91CD\u65B0\u62C9\u53D6\u3002",
-  "err.missing-remote-file": "\u8FDC\u7A0B\u6587\u4EF6\u5185\u5BB9\u7F3A\u5931\uFF0C\u8BF7\u91CD\u65B0\u62C9\u53D6\u3002",
-  "err.no-version-conflict": "\u672C\u673A\u4E0E\u8FDC\u7A0B\u7248\u672C\u4E00\u81F4\uFF0C\u65E0\u9700\u5904\u7406\u7248\u672C\u51B2\u7A81\u3002",
-  "err.not-installed": "\u672C\u673A\u672A\u5B89\u88C5\u8BE5\u63D2\u4EF6\u3002",
-  "err.already-installed": "\u672C\u673A\u5DF2\u5B89\u88C5\u8BE5\u63D2\u4EF6\u3002",
-  "err.not-in-remote": "\u8FDC\u7A0B\u6CA1\u6709\u8BE5\u63D2\u4EF6\u8BB0\u5F55\u3002",
-  "err.not-removable": "\u8BE5\u63D2\u4EF6\u4E0D\u53EF\u5378\u8F7D\u3002",
-  "err.unknown-plugin": "\u627E\u4E0D\u5230\u63D2\u4EF6\u8BB0\u5F55\u3002",
-  "err.remote-not-loaded": "\u5C1A\u672A\u62C9\u53D6\u8FDC\u7A0B\u6570\u636E\uFF0C\u8BF7\u5148\u62C9\u53D6\u8FDC\u7A0B\u3002",
-  colPlugin: "\u63D2\u4EF6",
-  colVersionState: "\u7248\u672C\u4E0E\u72B6\u6001",
-  colConfig: "\u914D\u7F6E",
-  colData: "\u6570\u636E",
-  colActions: "\u64CD\u4F5C",
-  lineDiffTitle: "\u884C\u7EA7\u5DEE\u5F02",
-  fileTooLargeNote: "\u6587\u4EF6\u8F83\u5927\uFF0C\u672A\u663E\u793A\u5B8C\u6574\u6587\u672C\u5DEE\u5F02\uFF0C\u4EC5\u663E\u793A\u5143\u6570\u636E\u3002",
-  backupDirNote: "\u5907\u4EFD\u76EE\u5F55\uFF1A{path}",
-  secretSyncDisabledNote: "\u5F53\u524D\u672A\u542F\u7528\u201C\u52A0\u5BC6\u540C\u6B65\u5BC6\u94A5\u201D\uFF0C\u65E0\u6CD5\u5E94\u7528\u8FDC\u7A0B\u52A0\u5BC6\u7684\u5BC6\u94A5\u6587\u4EF6\uFF1B\u8BF7\u5148\u5728\u8BBE\u7F6E\u4E2D\u542F\u7528\u3002",
-  noPlugins: "\u6CA1\u6709\u53EF\u663E\u793A\u7684\u63D2\u4EF6\u3002",
-  encryptedLabel: "\u5DF2\u52A0\u5BC6",
-  binaryLabel: "\u4E8C\u8FDB\u5236",
-  textLabel: "\u6587\u672C",
-  "err.cache-dir-invalid": "\u7F13\u5B58\u76EE\u5F55\u4E0D\u53EF\u7528\uFF08\u76EE\u5F55\u5DF2\u5B58\u5728\u4E14\u975E\u7A7A\uFF0C\u6216\u4E0D\u662F Git \u4ED3\u5E93\uFF09\u3002",
-  "err.git-error": "Git \u547D\u4EE4\u5931\u8D25\uFF0C\u8BF7\u67E5\u770B\u8BE6\u60C5\u3002",
-  "err.internal-error": "\u5185\u90E8\u9519\u8BEF\u3002",
-  "err.invalid-body": "\u8BF7\u6C42\u4F53\u8BFB\u53D6\u5931\u8D25\u3002",
-  "err.invalid-context": "\u7F3A\u5C11 DSH profile \u4E0A\u4E0B\u6587\u3002",
-  "err.invalid-decision": "\u672A\u77E5\u7684\u5904\u7406\u65B9\u5F0F\u3002",
-  "err.invalid-git-url": "Git \u5730\u5740\u65E0\u6548\uFF1A\u53EA\u63A5\u53D7 git@host:path \u6216 ssh:// \u5F62\u5F0F\u3002",
-  "err.invalid-request": "\u8BF7\u6C42\u53C2\u6570\u65E0\u6548\u3002",
-  "err.invalid-spec": "\u63D2\u4EF6\u5B89\u88C5\u6765\u6E90 spec \u65E0\u6548\u3002",
-  "err.method-not-allowed": "\u4EC5\u652F\u6301 POST \u8BF7\u6C42\u3002",
-  "err.remote-file-missing": "\u8FDC\u7A0B\u6587\u4EF6\u5185\u5BB9\u7F3A\u5931\uFF0C\u8BF7\u91CD\u65B0\u62C9\u53D6\u8FDC\u7A0B\u3002",
-  "err.secret-sync-disabled": "\u672A\u542F\u7528\u201C\u52A0\u5BC6\u540C\u6B65\u5BC6\u94A5\u201D\uFF0C\u65E0\u6CD5\u5E94\u7528\u8FDC\u7A0B\u52A0\u5BC6\u7684\u5BC6\u94A5\u5185\u5BB9\u3002",
-  "err.service-unavailable": "\u540C\u6B65\u670D\u52A1\u5C1A\u672A\u5C31\u7EEA\uFF0C\u8BF7\u7A0D\u5019\u91CD\u8BD5\u3002",
-  "err.unknown-action": "\u672A\u77E5\u64CD\u4F5C\u3002",
-  "err.apply-config-failed": "\u90E8\u5206\u914D\u7F6E\u884C\u672A\u80FD\u5E94\u7528\uFF0C\u57FA\u7EBF\u672A\u66F4\u65B0\u3002",
-  "err.local-changed": "\u672C\u673A\u8BBE\u7F6E\u6587\u4EF6\u5728\u5BF9\u6BD4\u540E\u5DF2\u88AB\u4FEE\u6539\uFF0C\u8BF7\u5237\u65B0\u72B6\u6001\u518D\u91CD\u8BD5\u3002",
-  "err.corrupt-local": "\u672C\u673A\u8BBE\u7F6E\u6587\u4EF6\u65E0\u6CD5\u89E3\u6790\uFF0C\u5DF2\u4E2D\u6B62\u5199\u5165\u3002",
-  "err.unknown-setting-source": "\u672A\u77E5\u7684\u8BBE\u7F6E\u9879\u3002",
-  "err.unsupported-setting-source": "\u6682\u4E0D\u652F\u6301\u8BE5\u8BBE\u7F6E\u7C7B\u578B\u3002",
-  settingsSectionTitle: "DSH \u8BBE\u7F6E",
-  settingsSectionHelp: "\u540C\u6B65 DSH \u81EA\u8EAB\u53CA\u5B58\u50A8\u57DF\u63D2\u4EF6\u8BBE\u7F6E\uFF0C\u72EC\u7ACB\u4E8E\u4E0A\u9762\u7684\u7B2C\u4E09\u65B9\u63D2\u4EF6\u5217\u8868\uFF1B\u9ED8\u8BA4\u4E0D\u52FE\u9009\uFF0C\u52FE\u9009\u540E\u624D\u53C2\u4E0E\u5E94\u7528\u548C\u51B2\u7A81\u7EDF\u8BA1\u3002",
-  settingsBuiltinTitle: "DSH \u5185\u7F6E\u8BBE\u7F6E",
-  settingsBuiltinHelp: "\u540C\u6B65 profile \u4E2D DSH \u5B98\u65B9\u5185\u7F6E\u63D2\u4EF6\u7684\u914D\u7F6E\u8986\u76D6\uFF08\u5982\u9ED8\u8BA4\u6A21\u578B\u3001\u6A21\u578B\u63D0\u4F9B\u5546\u3001\u4E3B\u9898\u3001\u804A\u5929\u504F\u597D\u3001\u63D2\u4EF6\u5E02\u573A\u7D22\u5F15\u7B49\uFF09\u3002\u8D26\u53F7\u3001\u5F15\u5BFC\u3001\u8BA4\u8BC1\u3001\u9065\u6D4B\u3001\u66F4\u65B0\u4E0E\u8FDC\u7A0B\u8FDE\u63A5\u7B49\u9AD8\u98CE\u9669\u914D\u7F6E\u5DF2\u81EA\u52A8\u6392\u9664\u3002",
-  settingsSourceAcpLabel: "ACP Agents \u8BBE\u7F6E",
-  settingsSourceAcpHelp: "\u540C\u6B65 ~/.dsh/storages/acp_settings.json \u4E2D tables.settings.overrides\uFF1AACP \u667A\u80FD\u4F53\u914D\u7F6E\uFF08profiles\u3001customProfiles\u3001\u542F\u7528\u72B6\u6001\u3001env/headers \u7B49\uFF09\u3002\u5199\u5165\u540E\u9700\u8981\u91CD\u542F DSH \u751F\u6548\u3002",
-  restartRequiredBadge: "\u9700\u91CD\u542F\u751F\u6548",
-  restartRequiredNotice: "\u5199\u5165\u6B64\u8BBE\u7F6E\u540E\u9700\u8981\u5B8C\u5168\u9000\u51FA\u5E76\u91CD\u5F00 DSH \u624D\u4F1A\u751F\u6548\uFF1B\u91CD\u542F\u524D\u8BF7\u4E0D\u8981\u5728\u5BF9\u5E94\u63D2\u4EF6\u8BBE\u7F6E\u9875\u4FDD\u5B58\uFF0C\u4EE5\u514D\u5185\u5B58\u91CC\u7684\u65E7\u503C\u8986\u76D6\u521A\u5199\u5165\u7684\u5185\u5BB9\u3002",
-  restartRequiredToast: "\u5DF2\u5199\u5165\u8BBE\u7F6E\uFF0C\u8BF7\u5B8C\u5168\u9000\u51FA\u5E76\u91CD\u5F00 DSH \u540E\u751F\u6548",
-  colSetting: "\u8BBE\u7F6E\u9879",
-  settingChanges: "\u8BBE\u7F6E\u53D8\u66F4",
-  "entryDesc.generic": "DSH \u5185\u7F6E\u63D2\u4EF6\u7684 profile \u914D\u7F6E\u8986\u76D6\u3002",
-  "entryDesc.builtinHelp": "\u8BE5\u914D\u7F6E\u9879\u6765\u81EA DSH \u5B98\u65B9\u5185\u7F6E\u63D2\u4EF6\uFF1B\u4E0B\u65B9\u6309\u5B57\u6BB5\u5BF9\u6BD4\u672C\u673A\u4E0E\u8FDC\u7A0B\u7684\u6709\u6548\u8986\u76D6\u503C\u3002",
-  "entryDesc.agent-default-model": "\u9ED8\u8BA4 Agent \u4F7F\u7528\u7684\u6A21\u578B\u4E0E Provider",
-  "entryDesc.llm-pi-ai": "LLM Provider \u5217\u8868\u3001\u6A21\u578B\u4E0E\u63A5\u5165\u5730\u5740",
-  "entryDesc.ui-chat": "\u804A\u5929\u9875\u663E\u793A\u7EC6\u9879\u3001\u8BE6\u7EC6\u6A21\u5F0F\u4E0E\u6027\u80FD\u4FE1\u606F",
-  "entryDesc.ui-theme": "\u754C\u9762\u4E3B\u9898\u504F\u597D",
-  "entryDesc.plugin-market": "\u63D2\u4EF6\u5E02\u573A\u7D22\u5F15\u5730\u5740\u4E0E\u6765\u6E90\u914D\u7F6E",
-  "entryDesc.agent-preset-registry": "Agent \u9ED8\u8BA4\u9884\u8BBE\u6CE8\u518C\u8868",
-  "entryDesc.subagent-model-selection-settings": "\u5B50\u4EE3\u7406\u53EF\u9009\u6A21\u578B\u767D\u540D\u5355\u4E0E\u542F\u7528\u72B6\u6001",
-  "entryDesc.agent-team": "Agent Team \u591A\u667A\u80FD\u4F53\u914D\u7F6E",
-  "entryDesc.ui-settings": "\u8BBE\u7F6E\u9875\u5404\u5206\u9875\u7684\u542F\u7528\u72B6\u6001",
-  "entryDesc.storageOverrides": "ACP Agents \u8BBE\u7F6E\u8986\u76D6\uFF1Aprofiles/customProfiles\u3001\u542F\u7528\u72B6\u6001\u3001env/headers \u7B49",
-  remoteDeletedBannerSetting: "\u8FDC\u7A0B\u6CA1\u6709\u8BE5\u9879\u8BBE\u7F6E\uFF0C\u672C\u673A\u4ECD\u6709\u8BBE\u7F6E\uFF1A\u53EF\u4FDD\u7559\u672C\u673A\u8BBE\u7F6E\uFF0C\u6216\u79FB\u9664\u672C\u673A\u8BBE\u7F6E\u6062\u590D\u9ED8\u8BA4\u3002",
-  remoteMissingHintSetting: "\u8FDC\u7A0B\u6CA1\u6709\u8BE5\u9879\u8BBE\u7F6E\uFF1B\u4E0B\u65B9\u4EC5\u5C55\u793A\u672C\u673A\u8BBE\u7F6E\u5185\u5BB9\u3002\u201C\u4FDD\u7559\u672C\u673A\u5168\u90E8\u201D\u4FDD\u7559\u672C\u673A\u8BBE\u7F6E\u5E76\u4EE5\u5F53\u524D\u8FDC\u7A0B\u72B6\u6001\u4E3A\u57FA\u7EBF\uFF0C\u201C\u79FB\u9664\u672C\u673A\u8BBE\u7F6E\u201D\u6062\u590D\u9ED8\u8BA4\u3002",
-  removeLocalSetting: "\u79FB\u9664\u672C\u673A\u8BBE\u7F6E"
+  entryLabel: "配置同步",
+  tabLabel: "配置同步",
+  title: "配置同步",
+  subtitle: "手动通过 SSH Git 仓库在多台机器之间同步第三方插件、插件配置与私有数据目录",
+  refresh: "拉取远程",
+  refreshing: "正在拉取…",
+  settings: "设置",
+  uploadButton: "上传本机…",
+  notLoaded: "尚未拉取远程数据",
+  notLoadedHint: "点击“拉取远程”获取远程快照后即可对比、安装、应用或上传。",
+  refreshDone: "已拉取远程数据",
+  reload: "刷新",
+  reloading: "正在刷新…",
+  reloadDone: "已刷新本机状态",
+  device: "设备",
+  branch: "分支",
+  subdir: "子目录",
+  head: "当前提交",
+  lastRefresh: "上次拉取",
+  never: "从未",
+  remoteNotLoaded: "远程未加载",
+  sumTotal: "插件总数",
+  sumConflicts: "冲突",
+  sumConflictsHint: "仅统计已勾选的配置/数据；未勾选的冲突不显示、不阻塞应用。",
+  stateUncheckedDiff: "有差异",
+  sumConfigConflicts: "配置冲突",
+  sumDataConflicts: "数据冲突",
+  sumVersionConflicts: "版本冲突",
+  sumUpdatable: "可升级",
+  sumRemoteOnly: "仅远程",
+  sumEnabledMismatch: "启用状态不同",
+  sumConfigUpdates: "配置有更新",
+  sumDataUpdates: "数据有更新",
+  sumLocalPathOnly: "本机专用",
+  loading: "加载中…",
+  loadFailed: "加载状态失败",
+  retry: "重试",
+  colSyncConfig: "同步配置",
+  colSyncData: "同步数据",
+  colSync: "同步",
+  colSyncHint: "勾选要“应用所选/仅应用远程有更新的项”从远程应用到本机的方面；默认不勾选，不影响“上传本机”。",
+  badgeLocalOnly: "仅本机专用插件",
+  badgeRemoteOnly: "仅远程（未安装）",
+  badgeLocalOnlyNoRemote: "仅本机（远程无）",
+  badgeInstalled: "已安装",
+  localVersion: "本机",
+  remoteVersion: "远程",
+  versionUnknown: "版本未知",
+  enabled: "启用",
+  disabled: "停用",
+  alignEnable: "启用（对齐远程）",
+  alignDisable: "停用（对齐远程）",
+  install: "安装",
+  upgrade: "升级",
+  remove: "卸载",
+  viewConfigDiff: "配置差异",
+  viewDataDiff: "数据差异",
+  resolveConflict: "解决冲突",
+  resolveVersion: "处理版本冲突",
+  stateConfigNone: "无配置",
+  stateConfigEqual: "一致",
+  stateConfigRemoteChanged: "远程有更新",
+  stateConfigLocalChanged: "本机已修改",
+  stateConfigConflict: "冲突",
+  remoteDeletedBanner: "远程没有该插件的配置，本机仍有配置：可保留本机配置，或移除本机配置覆盖（恢复插件默认配置）。",
+  removeLocalConfig: "移除本机配置",
+  remoteMissingHint: "远程没有该插件的配置；下方仅展示本机配置内容。“保留本机全部”保留本机配置并以当前远程状态为基线，“移除本机配置”恢复插件默认配置。",
+  stateConfigVersionConflict: "版本不一致",
+  stateConfigUnsyncable: "不可同步",
+  stateConfigMissingLocal: "缺少本机插件",
+  stateDataNone: "无数据",
+  stateDataEqual: "一致",
+  stateDataRemoteChanged: "远程有更新",
+  stateDataLocalChanged: "本机已修改",
+  stateDataDiverged: "双方各有修改",
+  stateDataConflict: "冲突",
+  stateDataNeedsPassphrase: "需要口令",
+  applySelected: "应用所选",
+  applying: "正在应用…",
+  onlyRemoteUpdated: "仅应用远程有更新的项",
+  selectedSummary: "已选 {config} 个插件的配置、{data} 个插件的数据",
+  conflictHint: "所选中有 {count} 项冲突，需先在差异窗口中解决（点击冲突徽标或“解决冲突”），或取消勾选该项。",
+  nothingToApply: "所选项目中没有可自动应用的远程更新。",
+  applyDone: "应用完成",
+  applyPartial: "部分项目已处理，请查看结果与提示。",
+  modalConfig: "配置",
+  modalData: "数据",
+  close: "关闭",
+  loadingDiff: "正在加载差异…",
+  diffFailed: "加载差异失败",
+  configEmpty: "两侧没有可显示的配置差异。",
+  dataEmpty: "两侧没有数据文件。",
+  rowId: "配置行",
+  moduleName: "模块",
+  fieldPath: "字段路径",
+  baseValue: "基线值",
+  localValue: "本机值",
+  remoteValue: "远程值",
+  missing: "（不存在）",
+  secretHidden: "••••••（已加密/已隐藏）",
+  unsyncableNotice: "存在不可序列化的配置（如 !!js），已跳过同步：{rows}",
+  secretPathsNotice: "密钥字段的值不会以明文显示：{paths}",
+  remoteSecretsNote: "远程包含加密的配置密钥；输入口令后才会使用远程密钥值，否则保留本机密钥。",
+  useRemoteAll: "使用远程全部",
+  useLocalAll: "保留本机全部",
+  applySelectedFields: "合并并应用所选字段",
+  mergeConfig: "合并配置",
+  useRemoteNoUpgrade: "使用远程配置（不升级）",
+  upgradeApply: "升级并应用远程配置",
+  keepLocal: "保留本机配置",
+  versionBanner: "本机版本 {local} 与远程版本 {remote} 不一致；同步配置前必须显式选择处理方式。",
+  versionBannerNoLocal: "本机与远程插件版本不一致；同步配置前必须显式选择处理方式。",
+  fieldLocal: "本机",
+  fieldRemote: "远程",
+  mergeHint: "差异字段默认使用远程值。选择“本机”会保留本机值。无法取得远程密钥时保留已有的本机密钥。",
+  configFieldChoices: "差异字段（合并时生效）",
+  secretValueChanged: "密钥值有差异",
+  configSecretsOnlyDiff: "公开配置一致，仅密钥值存在差异（内容已隐藏）。",
+  configSecretsDifferent: "密钥值存在差异（已解密并以明文对比，不显示具体值）：{paths}",
+  configSecretsEqualNote: "配置密钥值一致（已解密并以明文对比，不显示具体值）。",
+  badPassphraseConfigNote: "口令错误或密文损坏，无法解密远程配置密钥；已回退为密文指纹与公开配置对比。",
+  badPassphraseDataNote: "口令错误或密文损坏，无法解密远程加密文件；已回退为密文指纹与文件元数据对比。",
+  cipherFingerprintNote: "远程密文指纹：{fp}",
+  cipherSameAsBase: "与基线一致（密文未变化）",
+  cipherDiffersFromBase: "与基线不同（密文已变化）",
+  cipherNoBase: "无基线指纹（下次上传/应用后记录）",
+  dataFileEqual: "一致",
+  dataFileRemoteOnly: "仅远程新增",
+  dataFileLocalOnly: "仅本机新增",
+  dataFileRemoteChanged: "远程有更新",
+  dataFileLocalChanged: "本机已修改",
+  dataFileConflict: "冲突",
+  dataFileLocked: "已加密（需口令）",
+  dataFileSecretOmitted: "本机密钥（未同步）",
+  fileConflictUnresolved: "请为每个冲突文件选择“本机”或“远程”（文本也可合并编辑）。",
+  useLocalAllData: "使用本机全部",
+  useRemoteAllData: "使用远程全部",
+  applySelectedFiles: "应用所选文件",
+  chooseLocal: "本机",
+  chooseRemote: "远程",
+  mergeEdit: "合并编辑",
+  loadLocal: "从本机载入",
+  loadRemote: "从远程载入",
+  mergedContent: "合并后的文本",
+  binaryNoMerge: "二进制文件只能整侧选择本机或远程。",
+  secretFileNote: "密钥文件内容已隐藏，只能整侧选择本机或远程；选择远程需要口令。",
+  lockedNote: "远程文件已加密；解密后可做明文对比并应用，未解密时仍会显示密文指纹与文件元数据。",
+  passphrase: "口令",
+  passphrasePlaceholder: "输入后自动保存在本机，重启自动恢复",
+  passphraseHint: "口令自动保存在本机插件状态目录（仅本机使用，不进入插件清单、配置快照或 Git），重启 DSH 后自动恢复；只需在“设置”里配置一次，所有插件与差异/上传/应用共用。",
+  passphraseSet: "已设置",
+  passphraseUnset: "未设置",
+  passphraseInSettingsHint: "只需在这里配置一次：所有插件的加密上传、解密对比与应用共用这同一个口令。口令自动保存在本机状态文件（不会同步到 Git、也不会写入日志），重启 DSH 后自动恢复；清空输入框即删除已保存口令。",
+  passphraseNotSetHint: "尚未设置口令：如需解密远程加密密钥或上传本机密钥，请到「设置 → 配置同步 → 设置」填写口令，然后重新打开差异/上传预览。",
+  reloadDiff: "使用口令重新对比",
+  reloadDiffShort: "重新对比",
+  dataSecretsOmitted: "本机识别到 {count} 个密钥文件，未纳入公开同步。",
+  dataApplyDone: "数据文件已应用",
+  settingsTitle: "配置同步设置",
+  gitUrl: "Git 仓库地址（仅 SSH）",
+  gitUrlHint: "只接受 git@host:path 或 ssh://… 形式；不允许 http/https、file 或本地路径。",
+  branchLabel: "分支",
+  subdirLabel: "仓库内子目录",
+  sshKeyPath: "SSH 私钥路径（可选）",
+  cacheDir: "缓存目录（可选）",
+  cacheDirHint: "留空使用本插件数据目录下的 repo；该目录由插件管理，刷新会 checkout -f 重置已跟踪文件，上传只写入 <subdir>/profiles/<profile>。",
+  syncSecrets: "启用加密密钥同步（实验性）",
+  syncSecretsHint: "默认关闭。关闭时识别到的密钥文件不会上传，配置中的密钥字段只写入隐藏标记。开启后需要你输入口令，使用 AES-256-GCM + scrypt 加密；本插件没有内置密钥。口令自动保存在本机状态文件，不会同步到 Git。密钥检测并非完美，请自行确认同步内容。",
+  settingsNote: "保存后本插件会重新加载；若界面短暂断开连接，请稍候重试。",
+  save: "保存",
+  saving: "正在保存…",
+  saved: "设置已保存",
+  cancel: "取消",
+  uploadTitle: "上传本机到远程",
+  uploadPreparing: "正在拉取远程并计算将发生的变更…",
+  uploadSemantics: "在这里单独勾选要上传的配置、数据和设置。插件清单会按本机安装情况全量更新。未勾选的内容会保留在远程，包括本机未安装插件的配置和数据。",
+  uploadPickTitle: "选择要上传的内容",
+  uploadPickHint: "默认全部不勾选；只上传你勾选的插件配置/数据，未勾选的插件远程保持原样。",
+  uploadPickAllConfig: "全选配置",
+  uploadPickAllData: "全选数据",
+  uploadPickClear: "清空",
+  uploadPickConfigCount: "配置（{count} 项）",
+  uploadPickConfigRemoteOnly: "配置（本机为空，勾选将移除远程 {count} 项）",
+  uploadPickDataCount: "数据（{count} 个文件）",
+  uploadPickDataRemoteOnly: "数据（本机为空，勾选将移除远程 {count} 个文件）",
+  uploadPickSummary: "已选：配置 {config} 个插件，数据 {data} 个插件",
+  uploadPickNothingYet: "请先在上方勾选要上传的配置/数据（默认不勾选）。",
+  uploadChanges: "将发生的远程变更",
+  pluginsAdded: "新增插件",
+  pluginsRemoved: "移除插件",
+  pluginsChanged: "插件信息变化",
+  configsAdded: "新增配置",
+  configsRemoved: "移除配置",
+  configsChanged: "配置变化",
+  dataFilesAdded: "新增数据文件",
+  dataFilesRemoved: "移除数据文件",
+  dataFilesChanged: "数据文件变化",
+  uploadNoChanges: "没有变化（不会产生新提交）",
+  secretsPreservedNote: "远程加密密钥将保留，未随本机更新。",
+  uploadWarnings: "提示",
+  uploadConfirm: "上传并推送",
+  uploadingNow: "正在上传并推送…",
+  uploaded: "已上传并推送：{head}",
+  uploadedNoChanges: "远程没有变化，无需提交",
+  previewAgain: "重新预览",
+  previewFailed: "预览失败",
+  passphraseNeededUpload: "检测到密钥内容需要口令才能加密上传；不输入口令也可以上传，但本机密钥会被跳过并保留远程已有加密密钥。",
+  buildTitle: "需要批准构建脚本",
+  buildWarning: "以下依赖包含安装/构建脚本。插件管理器需要你的明确批准才会运行它们；本插件不会自动批准。",
+  approveAndContinue: "批准并继续",
+  reject: "取消",
+  confirmRemoveTitle: "卸载插件",
+  confirmRemoveMessage: "确定要卸载本机插件 {name} 吗？卸载不会删除本机数据目录（~/.dsh/<插件数据目录>），也不会修改远程快照。",
+  confirmInstallTitle: "安装插件",
+  confirmInstallMessage: "确定要安装插件 {name}（远程版本 {version}）吗？将通过 DSH 插件管理器在当前 profile 执行 pnpm 安装，可能需要数十秒到数分钟。",
+  confirmUpgradeTitle: "升级插件",
+  confirmUpgradeMessage: "确定要升级插件 {name} 吗？（{from} → {to}）升级会通过 DSH 插件管理器执行 pnpm，可能需要数十秒到数分钟，期间相关插件可能热重载。",
+  installingTitle: "正在安装插件",
+  upgradingTitle: "正在升级插件",
+  installingMessage: "正在安装 {name}…",
+  upgradingMessage: "正在升级 {name}…",
+  actionWaitHint: "正在调用 DSH 插件管理器执行 pnpm，可能需要 10 秒到数分钟；期间请不要重复点击或关闭 DSH。",
+  cancelInstall: "取消安装",
+  cancellingInstall: "正在取消…",
+  cancelNotRunning: "安装已结束，无需取消。",
+  cancelTooLate: "安装已进入应用阶段，无法取消。",
+  cancelPending: "取消请求已发送，但插件管理器暂未响应；请等待操作结束或超时提示。若一直没有结束，请完全退出并重启 DSH。",
+  cancelAccepted: "取消请求已接受，正在停止安装…",
+  actionDone: "操作完成",
+  restartRequired: "需要重启 DSH 后生效",
+  operationResult: "最近操作结果",
+  dismiss: "关闭提示",
+  details: "详情",
+  warnings: "警告",
+  errorGeneric: "请求失败",
+  copy: "复制",
+  error: "错误",
+  ok: "完成",
+  passphraseRequired: "需要口令",
+  "err.busy": "已有同步操作正在进行，请稍候再试。",
+  "err.plugin-action-pending": "上一次插件管理操作仍未结束，为避免文件冲突，暂时不能启动新的插件安装、升级或卸载。等待原操作结束，或完全退出并重启 DSH。",
+  "err.invalid-settings": "设置无效，请检查 Git 地址、分支、子目录和路径。",
+  "err.preview-stale": "本机内容或上传选项已变化，请重新预览再上传。",
+  "err.remote-changed": "远程分支已变化，请刷新远程并重新预览。",
+  "err.conflict": "存在冲突，需要显式选择处理方式。",
+  "err.version-conflict": "插件版本不一致，请先处理版本冲突。",
+  "err.passphrase-required": "需要输入口令。",
+  "err.bad-passphrase": "口令错误或加密数据损坏。",
+  "err.conflict-unresolved": "还有冲突文件未选择处理方式。",
+  "err.apply-partial": "部分配置项未能应用，基线未更新。",
+  "err.plugin-not-installed": "本机尚未安装该插件。",
+  "err.config-editor-unavailable": "配置编辑器当前不可用。",
+  "err.plugin-manager-unavailable": "插件管理器当前不可用。",
+  "err.auth-failed": "SSH 认证失败，请检查密钥与仓库权限。",
+  "err.network": "网络连接失败，请检查网络与 SSH 配置。",
+  "err.timeout": "Git 操作超时。",
+  "err.not-found": "远程仓库或接口不存在。",
+  "err.git-missing": "未找到 git 命令。",
+  "err.no-remote-config": "远程没有该插件的配置。",
+  "err.unsyncable": "配置包含不可序列化的值（如 !!js），无法同步。",
+  "err.not-upgradable": "无法升级：远程版本不是更新的 SemVer 版本。",
+  "err.manual-update-required": "该 Git 插件需要在插件管理器中手动更新。",
+  "err.expect": "操作未成功，请查看详情。",
+  "err.unsafe-path": "路径不安全，已拒绝写入。",
+  "err.merge-not-allowed": "该文件不支持合并编辑。",
+  "err.invalid-merge": "合并内容无效。",
+  "err.forbidden-origin": "跨站请求被拒绝。",
+  "err.invalid-json": "请求格式错误。",
+  "err.body-too-large": "请求体过大。",
+  "err.settings-unavailable": "无法保存设置（配置编辑器不可用）。",
+  "err.install-failed": "安装失败。",
+  "err.upgrade-failed": "升级失败。",
+  "err.cancelled": "操作已取消。",
+  "err.cancel-failed": "取消安装失败，请稍后重试或重启 DSH。",
+  "err.action-timeout": "操作超过 5 分钟未返回。为避免与仍在后台运行的任务重叠，新的插件管理操作会暂时被阻止；若任务没有自行结束，请完全退出并重启 DSH。",
+  "err.remove-failed": "卸载失败。",
+  "err.enable-failed": "启用/停用失败。",
+  "err.corrupt-remote": "远程快照数据损坏，请重新拉取。",
+  "err.missing-remote-file": "远程文件内容缺失，请重新拉取。",
+  "err.no-version-conflict": "本机与远程版本一致，无需处理版本冲突。",
+  "err.not-installed": "本机未安装该插件。",
+  "err.already-installed": "本机已安装该插件。",
+  "err.not-in-remote": "远程没有该插件记录。",
+  "err.not-removable": "该插件不可卸载。",
+  "err.unknown-plugin": "找不到插件记录。",
+  "err.remote-not-loaded": "尚未拉取远程数据，请先拉取远程。",
+  colPlugin: "插件",
+  colVersionState: "版本与状态",
+  colConfig: "配置",
+  colData: "数据",
+  colActions: "操作",
+  lineDiffTitle: "行级差异",
+  fileTooLargeNote: "文件较大，未显示完整文本差异，仅显示元数据。",
+  backupDirNote: "备份目录：{path}",
+  secretSyncDisabledNote: "当前未启用“加密同步密钥”，无法应用远程加密的密钥文件；请先在设置中启用。",
+  noPlugins: "没有可显示的插件。",
+  encryptedLabel: "已加密",
+  binaryLabel: "二进制",
+  textLabel: "文本",
+  "err.cache-dir-invalid": "缓存目录不可用（目录已存在且非空，或不是 Git 仓库）。",
+  "err.git-error": "Git 命令失败，请查看详情。",
+  "err.internal-error": "内部错误。",
+  "err.invalid-body": "请求体读取失败。",
+  "err.invalid-context": "缺少 DSH profile 上下文。",
+  "err.invalid-decision": "未知的处理方式。",
+  "err.invalid-git-url": "Git 地址无效：只接受 git@host:path 或 ssh:// 形式。",
+  "err.invalid-request": "请求参数无效。",
+  "err.invalid-spec": "插件安装来源 spec 无效。",
+  "err.method-not-allowed": "仅支持 POST 请求。",
+  "err.remote-file-missing": "远程文件内容缺失，请重新拉取远程。",
+  "err.secret-sync-disabled": "未启用“加密同步密钥”，无法应用远程加密的密钥内容。",
+  "err.service-unavailable": "同步服务尚未就绪，请稍候重试。",
+  "err.unknown-action": "未知操作。",
+  "err.apply-config-failed": "部分配置行未能应用，基线未更新。",
+  "err.local-changed": "本机设置文件在对比后已被修改，请刷新状态再重试。",
+  "err.corrupt-local": "本机设置文件无法解析，已中止写入。",
+  "err.unknown-setting-source": "未知的设置项。",
+  "err.unsupported-setting-source": "暂不支持该设置类型。",
+  settingsSectionTitle: "DSH 设置",
+  settingsSectionHelp: "同步 DSH 自身及存储域插件设置，独立于上面的第三方插件列表；默认不勾选，勾选后才参与应用和冲突统计。",
+  settingsBuiltinTitle: "DSH 内置设置",
+  settingsBuiltinHelp: "同步 profile 中 DSH 官方内置插件的配置覆盖（如默认模型、模型提供商、主题、聊天偏好、插件市场索引等）。账号、引导、认证、遥测、更新与远程连接等高风险配置已自动排除。",
+  settingsSourceAcpLabel: "ACP Agents 设置",
+  settingsSourceAcpHelp: "同步 ~/.dsh/storages/acp_settings.json 中 tables.settings.overrides：ACP 智能体配置（profiles、customProfiles、启用状态、env/headers 等）。写入后需要重启 DSH 生效。",
+  restartRequiredBadge: "需重启生效",
+  restartRequiredNotice: "写入此设置后需要完全退出并重开 DSH 才会生效；重启前请不要在对应插件设置页保存，以免内存里的旧值覆盖刚写入的内容。",
+  restartRequiredToast: "已写入设置，请完全退出并重开 DSH 后生效",
+  colSetting: "设置项",
+  settingChanges: "设置变更",
+  "entryDesc.generic": "DSH 内置插件的 profile 配置覆盖。",
+  "entryDesc.builtinHelp": "该配置项来自 DSH 官方内置插件；下方按字段对比本机与远程的有效覆盖值。",
+  "entryDesc.agent-default-model": "默认 Agent 使用的模型与 Provider",
+  "entryDesc.llm-pi-ai": "LLM Provider 列表、模型与接入地址",
+  "entryDesc.ui-chat": "聊天页显示细项、详细模式与性能信息",
+  "entryDesc.ui-theme": "界面主题偏好",
+  "entryDesc.plugin-market": "插件市场索引地址与来源配置",
+  "entryDesc.agent-preset-registry": "Agent 默认预设注册表",
+  "entryDesc.subagent-model-selection-settings": "子代理可选模型白名单与启用状态",
+  "entryDesc.agent-team": "Agent Team 多智能体配置",
+  "entryDesc.ui-settings": "设置页各分页的启用状态",
+  "entryDesc.storageOverrides": "ACP Agents 设置覆盖：profiles/customProfiles、启用状态、env/headers 等",
+  remoteDeletedBannerSetting: "远程没有该项设置，本机仍有设置：可保留本机设置，或移除本机设置恢复默认。",
+  remoteMissingHintSetting: "远程没有该项设置；下方仅展示本机设置内容。“保留本机全部”保留本机设置并以当前远程状态为基线，“移除本机设置”恢复默认。",
+  removeLocalSetting: "移除本机设置"
 };
 var en = {
   entryLabel: "Config Sync",
@@ -414,14 +433,14 @@ var en = {
   title: "Config Sync",
   subtitle: "Manually sync third-party plugins, plugin config overrides and private data directories across machines through an SSH Git repository",
   refresh: "Pull remote",
-  refreshing: "Pulling\u2026",
+  refreshing: "Pulling…",
   settings: "Settings",
-  uploadButton: "Upload local\u2026",
+  uploadButton: "Upload local…",
   notLoaded: "Remote data has not been pulled yet",
-  notLoadedHint: "Click \u201CPull remote\u201D to fetch the remote snapshot; then you can compare, install, apply or upload.",
+  notLoadedHint: "Click “Pull remote” to fetch the remote snapshot; then you can compare, install, apply or upload.",
   refreshDone: "Remote data pulled",
   reload: "Refresh",
-  reloading: "Refreshing\u2026",
+  reloading: "Refreshing…",
   reloadDone: "Local status refreshed",
   device: "Device",
   branch: "Branch",
@@ -443,13 +462,13 @@ var en = {
   sumConfigUpdates: "Config updates",
   sumDataUpdates: "Data updates",
   sumLocalPathOnly: "Local-only path plugins",
-  loading: "Loading\u2026",
+  loading: "Loading…",
   loadFailed: "Failed to load status",
   retry: "Retry",
   colSyncConfig: "Sync config",
   colSyncData: "Sync data",
   colSync: "Sync",
-  colSyncHint: "Aspects to apply from remote to local via \u201CApply selected / Apply remote-updated only\u201D. Unchecked by default; does not affect \u201CUpload local\u201D.",
+  colSyncHint: "Aspects to apply from remote to local via “Apply selected / Apply remote-updated only”. Unchecked by default; does not affect “Upload local”.",
   badgeLocalOnly: "Local-path plugin only",
   badgeRemoteOnly: "Remote only (not installed)",
   badgeLocalOnlyNoRemote: "Local only (not on remote)",
@@ -475,7 +494,7 @@ var en = {
   stateConfigConflict: "Conflict",
   remoteDeletedBanner: "Remote has no config for this plugin while local still has one: keep local config, or remove the local override (restore plugin default config).",
   removeLocalConfig: "Remove local config",
-  remoteMissingHint: "Remote has no config for this plugin; only local config is shown below. \u201CKeep local\u201D keeps it and records the current remote state as baseline; \u201CRemove local config\u201D restores the plugin default config.",
+  remoteMissingHint: "Remote has no config for this plugin; only local config is shown below. “Keep local” keeps it and records the current remote state as baseline; “Remove local config” restores the plugin default config.",
   stateConfigVersionConflict: "Version mismatch",
   stateConfigUnsyncable: "Unsyncable",
   stateConfigMissingLocal: "Plugin missing locally",
@@ -487,17 +506,17 @@ var en = {
   stateDataConflict: "Conflict",
   stateDataNeedsPassphrase: "Passphrase needed",
   applySelected: "Apply selected",
-  applying: "Applying\u2026",
+  applying: "Applying…",
   onlyRemoteUpdated: "Apply remote-updated only",
   selectedSummary: "{config} plugin config(s), {data} plugin data set(s) selected",
-  conflictHint: "{count} selected item(s) have conflicts; resolve them in the diff dialog first (click a conflict badge or \u201CResolve conflict\u201D), or untick them.",
+  conflictHint: "{count} selected item(s) have conflicts; resolve them in the diff dialog first (click a conflict badge or “Resolve conflict”), or untick them.",
   nothingToApply: "Nothing among the selected items can be applied automatically.",
   applyDone: "Apply finished",
   applyPartial: "Some items were processed; check the results and messages.",
   modalConfig: "Config",
   modalData: "Data",
   close: "Close",
-  loadingDiff: "Loading diff\u2026",
+  loadingDiff: "Loading diff…",
   diffFailed: "Failed to load diff",
   configEmpty: "No config differences to show.",
   dataEmpty: "No data files on either side.",
@@ -508,7 +527,7 @@ var en = {
   localValue: "Local value",
   remoteValue: "Remote value",
   missing: "(absent)",
-  secretHidden: "\u2022\u2022\u2022\u2022\u2022\u2022 (encrypted / hidden)",
+  secretHidden: "•••••• (encrypted / hidden)",
   unsyncableNotice: "Non-serializable config (e.g. !!js) is skipped: {rows}",
   secretPathsNotice: "Secret field values are never shown in plaintext: {paths}",
   remoteSecretsNote: "Remote contains encrypted config secrets; a passphrase is needed to use remote secret values, otherwise local secrets are kept.",
@@ -562,28 +581,28 @@ var en = {
   passphraseSet: "Set",
   passphraseUnset: "Not set",
   passphraseInSettingsHint: "Configure once here: all plugins share this single passphrase for encrypted upload, decrypted diff and apply. It is saved in a local state file (never synced to Git or written to logs) and restored after restarting DSH; clear the field to delete the saved passphrase.",
-  passphraseNotSetHint: "No passphrase set: to decrypt remote secrets or upload local secrets, enter it in Settings \u2192 Config Sync \u2192 Settings, then reopen the diff/upload preview.",
+  passphraseNotSetHint: "No passphrase set: to decrypt remote secrets or upload local secrets, enter it in Settings → Config Sync → Settings, then reopen the diff/upload preview.",
   reloadDiff: "Reload diff with passphrase",
   reloadDiffShort: "Reload diff",
   dataSecretsOmitted: "{count} secret file(s) detected locally and excluded from public sync.",
   dataApplyDone: "Data files applied",
   settingsTitle: "Config Sync settings",
   gitUrl: "Git repository URL (SSH only)",
-  gitUrlHint: "Only git@host:path or ssh://\u2026 is accepted; http/https, file and local paths are rejected.",
+  gitUrlHint: "Only git@host:path or ssh://… is accepted; http/https, file and local paths are rejected.",
   branchLabel: "Branch",
   subdirLabel: "Subdirectory in repository",
   sshKeyPath: "SSH private key path (optional)",
   cacheDir: "Cache directory (optional)",
-  cacheDirHint: "Empty uses repo/ under this plugin\u2019s data directory. The cache is plugin-managed: refresh resets tracked files with checkout -f, upload writes only <subdir>/profiles/<profile>.",
+  cacheDirHint: "Empty uses repo/ under this plugin’s data directory. The cache is plugin-managed: refresh resets tracked files with checkout -f, upload writes only <subdir>/profiles/<profile>.",
   syncSecrets: "Enable encrypted secret sync (experimental)",
-  syncSecretsHint: "Off by default. When off, detected secret files are not uploaded and secret config fields become hidden markers only. When on, you enter a passphrase and encryption uses AES-256-GCM + scrypt; there is no built-in key. The passphrase is saved in a local state file and never synced to Git. Secret detection is not perfect\u2014review what you sync.",
+  syncSecretsHint: "Off by default. When off, detected secret files are not uploaded and secret config fields become hidden markers only. When on, you enter a passphrase and encryption uses AES-256-GCM + scrypt; there is no built-in key. The passphrase is saved in a local state file and never synced to Git. Secret detection is not perfect—review what you sync.",
   settingsNote: "Saving reloads this plugin; if the UI briefly disconnects, wait a moment and retry.",
   save: "Save",
-  saving: "Saving\u2026",
+  saving: "Saving…",
   saved: "Settings saved",
   cancel: "Cancel",
   uploadTitle: "Upload local to remote",
-  uploadPreparing: "Pulling remote and computing changes\u2026",
+  uploadPreparing: "Pulling remote and computing changes…",
   uploadSemantics: "Choose which configs, data and settings to upload here. The plugin list always reflects this device. Unchecked content stays on the remote, including config and data for plugins missing from this device.",
   uploadPickTitle: "Choose what to upload",
   uploadPickHint: "Nothing is checked by default; only checked plugin config/data is uploaded, unchecked plugins stay unchanged remotely.",
@@ -610,7 +629,7 @@ var en = {
   secretsPreservedNote: "Remote encrypted secrets will be preserved and not updated from this machine.",
   uploadWarnings: "Notes",
   uploadConfirm: "Upload & push",
-  uploadingNow: "Uploading and pushing\u2026",
+  uploadingNow: "Uploading and pushing…",
   uploaded: "Uploaded and pushed: {head}",
   uploadedNoChanges: "Remote already matches; nothing to commit",
   previewAgain: "Preview again",
@@ -622,6 +641,21 @@ var en = {
   reject: "Cancel",
   confirmRemoveTitle: "Uninstall plugin",
   confirmRemoveMessage: "Uninstall local plugin {name}? Uninstalling does not delete the local data directory (~/.dsh/<plugin data dir>) and does not change the remote snapshot.",
+  confirmInstallTitle: "Install plugin",
+  confirmInstallMessage: "Install plugin {name} (remote version {version})? This runs pnpm in the current profile through the DSH plugin manager and may take from tens of seconds to a few minutes.",
+  confirmUpgradeTitle: "Upgrade plugin",
+  confirmUpgradeMessage: "Upgrade plugin {name}? ({from} → {to}) This runs pnpm through the DSH plugin manager and may take from tens of seconds to a few minutes; affected plugins may hot-reload.",
+  installingTitle: "Installing plugin",
+  upgradingTitle: "Upgrading plugin",
+  installingMessage: "Installing {name}…",
+  upgradingMessage: "Upgrading {name}…",
+  actionWaitHint: "Running pnpm through the DSH plugin manager. This may take from 10 seconds to a few minutes; do not click again or close DSH meanwhile.",
+  cancelInstall: "Cancel install",
+  cancellingInstall: "Cancelling…",
+  cancelNotRunning: "The install already ended; nothing to cancel.",
+  cancelTooLate: "The install is already being applied and cannot be cancelled.",
+  cancelPending: "Cancel was requested but the plugin manager has not responded yet. Wait for the operation to finish or time out. Fully quit and restart DSH if it remains stuck.",
+  cancelAccepted: "Cancel accepted; stopping the install…",
   actionDone: "Done",
   restartRequired: "Restart DSH to apply this change",
   operationResult: "Last operation",
@@ -634,6 +668,7 @@ var en = {
   ok: "OK",
   passphraseRequired: "Passphrase required",
   "err.busy": "Another sync operation is running; try again shortly.",
+  "err.plugin-action-pending": "The previous plugin-manager action has not finished. New installs, upgrades, and removals are blocked to avoid file conflicts. Wait for it to finish, or fully quit and restart DSH.",
   "err.invalid-settings": "Invalid settings; check Git URL, branch, subdir and paths.",
   "err.preview-stale": "Local content or upload options changed. Preview again before uploading.",
   "err.remote-changed": "Remote branch changed; refresh and preview again.",
@@ -665,6 +700,9 @@ var en = {
   "err.settings-unavailable": "Cannot save settings (config editor unavailable).",
   "err.install-failed": "Install failed.",
   "err.upgrade-failed": "Upgrade failed.",
+  "err.cancelled": "Operation cancelled.",
+  "err.cancel-failed": "Failed to cancel install; try again later or restart DSH.",
+  "err.action-timeout": "The operation did not return within 5 minutes. New plugin-manager actions are temporarily blocked to avoid overlapping with a task that may still be running. Fully quit and restart DSH if the task does not finish.",
   "err.remove-failed": "Uninstall failed.",
   "err.enable-failed": "Enable/disable failed.",
   "err.corrupt-remote": "Remote snapshot is corrupted; pull again.",
@@ -732,7 +770,7 @@ var en = {
   "entryDesc.ui-settings": "Enabled state of settings page tabs",
   "entryDesc.storageOverrides": "ACP Agents override settings: profiles/customProfiles, enabled state, env/headers, etc.",
   remoteDeletedBannerSetting: "Remote has no settings for this item while local still has settings: keep local settings, or remove local settings to restore defaults.",
-  remoteMissingHintSetting: "Remote has no settings for this item; only local settings are shown below. \u201CKeep all local\u201D keeps local settings and aligns the baseline with the current remote state; \u201CRemove local settings\u201D restores defaults.",
+  remoteMissingHintSetting: "Remote has no settings for this item; only local settings are shown below. “Keep all local” keeps local settings and aligns the baseline with the current remote state; “Remove local settings” restores defaults.",
   removeLocalSetting: "Remove local settings"
 };
 var DICTS = { zh, en };
@@ -792,13 +830,13 @@ function formatValue(v, t) {
   if (typeof v === "number" || typeof v === "boolean") return String(v);
   try {
     const text = JSON.stringify(v, null, 2);
-    if (typeof text === "string") return text.length > 4e3 ? `${text.slice(0, 4e3)}\u2026` : text;
+    if (typeof text === "string") return text.length > 4e3 ? `${text.slice(0, 4e3)}…` : text;
   } catch {
   }
   return String(v);
 }
 function shortHead(h) {
-  if (typeof h !== "string" || h === "") return "\u2014";
+  if (typeof h !== "string" || h === "") return "—";
   return h.length > 7 ? h.slice(0, 7) : h;
 }
 function settingEntryDescription(t, rowId, sourceKind) {
@@ -1062,7 +1100,7 @@ function PluginRow({ row, sel, onToggle, busy, onAction, onOpenDiff, onRemoveReq
   if (both) versionBadges.push(/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "dsh-sync-badge is-ok", children: t("badgeInstalled") }, "in"));
   if (row.versionCompare === "remote-newer") versionBadges.push(/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "dsh-sync-badge is-info", children: t("upgrade") }, "up"));
   if (row.versionCompare === "local-newer") versionBadges.push(/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "dsh-sync-badge is-warn", children: "local > remote" }, "ln"));
-  if (row.versionCompare === "incomparable") versionBadges.push(/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "dsh-sync-badge is-muted", children: "\u2260 semver" }, "ic"));
+  if (row.versionCompare === "incomparable") versionBadges.push(/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "dsh-sync-badge is-muted", children: "≠ semver" }, "ic"));
   if (row.enabledMismatch) versionBadges.push(/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "dsh-sync-badge is-warn", children: t("sumEnabledMismatch") }, "em"));
   return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", { className: isLocalPath ? "is-local-path" : void 0, children: [
     /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { "data-label": t("colPlugin"), children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "dsh-sync-cell", children: [
@@ -1073,7 +1111,7 @@ function PluginRow({ row, sel, onToggle, busy, onAction, onOpenDiff, onRemoveReq
           " ",
           versionText(local.version, t)
         ] }) : null,
-        local && remote ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "dsh-sync-arrow", children: "\u2192" }) : null,
+        local && remote ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "dsh-sync-arrow", children: "→" }) : null,
         remote ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { className: "dsh-sync-version", children: [
           t("remoteVersion"),
           " ",
@@ -1215,7 +1253,7 @@ function SettingRow({ source, sel, onToggle, busy, onOpenDiff, remoteLoaded = tr
       ) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: badgeClass, children: t(labelKey) }),
       cfg.unsyncable ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dsh-sync-sub", children: t("stateConfigUnsyncable") }) : null
     ] }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { "data-label": t("colData"), children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dsh-sync-cell dsh-sync-state-cell", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "dsh-sync-badge is-muted", children: "\u2014" }) }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { "data-label": t("colData"), children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dsh-sync-cell dsh-sync-state-cell", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "dsh-sync-badge is-muted", children: "—" }) }) }),
     /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { "data-label": t("colActions"), children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "dsh-sync-cell dsh-sync-row-actions", children: conflictShown ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
       "button",
       {
@@ -1301,7 +1339,7 @@ function Modal({ title, subtitle, onClose, wide = false, children, footer, busy 
                 /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h3", { className: "dsh-sync-modal-title", children: title }),
                 subtitle ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "dsh-sync-modal-sub", children: subtitle }) : null
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { ref: closeRef, type: "button", className: "dsh-sync-btn is-ghost is-icon", "aria-label": t("close"), title: t("close"), onClick: onClose, disabled: busy, children: "\u2715" })
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("button", { ref: closeRef, type: "button", className: "dsh-sync-btn is-ghost is-icon", "aria-label": t("close"), title: t("close"), onClick: onClose, disabled: busy, children: "✕" })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-sync-modal-body", children }),
             footer ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "dsh-sync-modal-foot", children: footer }) : null
@@ -1410,7 +1448,7 @@ function DataDiff({ data, passphrase, syncSecrets, busy, onSubmit }) {
     ] }) }) : null,
     data?.remoteSecretsEncrypted && data?.remoteSecretsFingerprint ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "dsh-sync-notice", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
       t("cipherFingerprintNote", { fp: data.remoteSecretsFingerprint }),
-      " \xB7 ",
+      " · ",
       fpMatch,
       data?.baseSecretsFingerprint ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "dsh-sync-sub", children: [
         " (",
@@ -1431,9 +1469,9 @@ function DataDiff({ data, passphrase, syncSecrets, busy, onSubmit }) {
           /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "dsh-sync-file-path", children: f.path }),
           /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: `dsh-sync-badge is-${STATUS_TONE[f.status] || "muted"}`, children: t(STATUS_LABEL[f.status] || f.status) }),
           /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "dsh-sync-sub", children: [
-            lm ? `${t("localVersion")} ${fmtSize(lm.size)}${lm.secret ? ` \xB7 ${t("secretHidden")}` : ""}` : t("missing"),
-            " \xB7 ",
-            rm ? `${t("remoteVersion")} ${fmtSize(rm.size)}${rm.encrypted ? ` \xB7 ${t("encryptedLabel")}` : ""}${rm.locked ? " \u{1F512}" : ""}` : t("missing")
+            lm ? `${t("localVersion")} ${fmtSize(lm.size)}${lm.secret ? ` · ${t("secretHidden")}` : ""}` : t("missing"),
+            " · ",
+            rm ? `${t("remoteVersion")} ${fmtSize(rm.size)}${rm.encrypted ? ` · ${t("encryptedLabel")}` : ""}${rm.locked ? " 🔒" : ""}` : t("missing")
           ] })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "dsh-sync-file-body", children: [
@@ -1589,10 +1627,10 @@ function ConfigTab({ plugin, source, list, cfg, stamp, passphrase, busy, runActi
       /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: t(cfg.helpKey) })
     ] }) }) : null,
     cfg.remoteSecretsEncrypted ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: `dsh-sync-notice ${sc.state === "equal" ? "is-info" : sc.state === "different" || sc.state === "bad-passphrase" ? "is-warn" : "is-info"}`, children: /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { children: [
-      sc.state === "bad-passphrase" ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { children: t("badPassphraseConfigNote") }) : sc.state === "different" ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { children: t("configSecretsDifferent", { paths: (sc.paths || []).slice(0, 20).join(", ") || "\u2014" }) }) : sc.state === "equal" ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { children: t("configSecretsEqualNote") }) : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { children: t("remoteSecretsNote") }),
+      sc.state === "bad-passphrase" ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { children: t("badPassphraseConfigNote") }) : sc.state === "different" ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { children: t("configSecretsDifferent", { paths: (sc.paths || []).slice(0, 20).join(", ") || "—" }) }) : sc.state === "equal" ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { children: t("configSecretsEqualNote") }) : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { children: t("remoteSecretsNote") }),
       sc.remoteFingerprint ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dsh-sync-sub", style: { marginTop: 3 }, children: [
         t("cipherFingerprintNote", { fp: sc.remoteFingerprint }),
-        " \xB7 ",
+        " · ",
         fpText(sc.remoteFingerprint)
       ] }) : null
     ] }) }) : null,
@@ -1689,7 +1727,7 @@ function ConfigTab({ plugin, source, list, cfg, stamp, passphrase, busy, runActi
                   ] }),
                   !d.secret ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "dsh-sync-sub dsh-sync-config-field-values", children: [
                     formatValue(d.local, t),
-                    " \u2192 ",
+                    " → ",
                     formatValue(d.remote, t)
                   ] }) : null
                 ] }, d.path);
@@ -1703,12 +1741,12 @@ function ConfigTab({ plugin, source, list, cfg, stamp, passphrase, busy, runActi
         /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "dsh-sync-bottom-actions", style: { justifyContent: "flex-end" }, children: [
           /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("button", { type: "button", className: "dsh-sync-btn is-small", onClick: setAllLocal, disabled: busy || !canMerge, children: [
             t("fieldLocal"),
-            " \xD7 ",
+            " × ",
             t("useLocalAll")
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("button", { type: "button", className: "dsh-sync-btn is-small", onClick: setAllRemote, disabled: busy || !canMerge, children: [
             t("fieldRemote"),
-            " \xD7 ",
+            " × ",
             t("useRemoteAll")
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: "dsh-sync-btn is-primary", onClick: runMerge, disabled: busy || !canMerge, children: t("applySelectedFields") })
@@ -1760,7 +1798,7 @@ function DiffModal({ plugin, source, initialTab, passphrase, syncSecrets, busy: 
   const busy = loading || !!externalBusy;
   const err = state.phase === "error" ? state.error : null;
   const targetName = list ? list.labelKey ? t(list.labelKey) : list.name || source || plugin : source || plugin;
-  const modalTitle = `${targetName} \xB7 ${tab === "data" ? t("modalData") : t("modalConfig")}`;
+  const modalTitle = `${targetName} · ${tab === "data" ? t("modalData") : t("modalConfig")}`;
   return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(
     Modal,
     {
@@ -1993,7 +2031,7 @@ function ChangeGroup({ label, items }) {
     ] }),
     /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("ul", { className: "dsh-sync-upload-items", children: shown.map((it, i) => /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("li", { children: String(it) }, i)) }),
     items.length > shown.length ? /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "dsh-sync-hint", children: [
-      "\u2026 +",
+      "… +",
       items.length - shown.length
     ] }) : null
   ] });
@@ -2237,7 +2275,7 @@ function UploadPreviewModal({ passphrase, onClose, onDone, initialSelection, onS
     !loading && ch ? !ch.hasChanges ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "dsh-sync-notice", children: selectedAspectCount === 0 && hasChoices ? t("uploadPickNothingYet") : t("uploadNoChanges") }) : /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "dsh-sync-upload-list", children: [
       /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "dsh-sync-upload-group-title", style: { margin: 0 }, children: [
         t("uploadChanges"),
-        preview && preview.expectedHead ? ` \xB7 HEAD ${String(preview.expectedHead).slice(0, 7)}` : ""
+        preview && preview.expectedHead ? ` · HEAD ${String(preview.expectedHead).slice(0, 7)}` : ""
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ChangeGroup, { label: t("pluginsAdded"), items: ch.pluginsAdded }),
       /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ChangeGroup, { label: t("pluginsRemoved"), items: ch.pluginsRemoved }),
@@ -2245,10 +2283,10 @@ function UploadPreviewModal({ passphrase, onClose, onDone, initialSelection, onS
       /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ChangeGroup, { label: t("configsAdded"), items: ch.configsAdded }),
       /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ChangeGroup, { label: t("configsRemoved"), items: ch.configsRemoved }),
       /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ChangeGroup, { label: t("configsChanged"), items: ch.configsChanged }),
-      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ChangeGroup, { label: `${t("modalConfig")} \xB7 ${t("details")}`, items: configItems }),
-      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ChangeGroup, { label: `${t("settingChanges")} \xB7 ${t("details")}`, items: settingItems }),
-      ch.dataFilesAdded || ch.dataFilesRemoved || ch.dataFilesChanged ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ChangeGroup, { label: `${t("modalData")} \xB7 ${t("details")}`, items: numericData }) : null,
-      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ChangeGroup, { label: `${t("modalData")} \xB7 ${t("uploadChanges")}`, items: dataItems })
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ChangeGroup, { label: `${t("modalConfig")} · ${t("details")}`, items: configItems }),
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ChangeGroup, { label: `${t("settingChanges")} · ${t("details")}`, items: settingItems }),
+      ch.dataFilesAdded || ch.dataFilesRemoved || ch.dataFilesChanged ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ChangeGroup, { label: `${t("modalData")} · ${t("details")}`, items: numericData }) : null,
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ChangeGroup, { label: `${t("modalData")} · ${t("uploadChanges")}`, items: dataItems })
     ] }) : null,
     ch && ch.secretsPreserved ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { className: "dsh-sync-hint", children: t("secretsPreservedNote") }) : null,
     preview && Array.isArray(preview.warnings) && preview.warnings.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "dsh-sync-upload-group", children: [
@@ -2309,19 +2347,53 @@ function ConfirmModal({ title, message, confirmLabel, cancelLabel, danger = fals
   );
 }
 
-// src/client/components/Toast.jsx
+// src/client/components/PluginProgressModal.jsx
 var import_jsx_runtime11 = require("react/jsx-runtime");
+function PluginProgressModal({ action, plugin, cancelling = false, onCancel = null }) {
+  const t = useT();
+  const isInstall = action === "install";
+  return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
+    Modal,
+    {
+      title: isInstall ? t("installingTitle") : t("upgradingTitle"),
+      onClose: () => {
+      },
+      busy: true,
+      footer: onCancel ? /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("button", { type: "button", className: "dsh-sync-btn", onClick: onCancel, disabled: cancelling, children: [
+        cancelling ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "dsh-sync-spinner", "aria-hidden": "true" }) : null,
+        cancelling ? t("cancellingInstall") : t("cancelInstall")
+      ] }) : null,
+      children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "dsh-sync-loading", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "dsh-sync-spinner", "aria-hidden": "true" }),
+          isInstall ? t("installingMessage", { name: plugin }) : t("upgradingMessage", { name: plugin })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { style: { margin: "10px 0 0", color: "var(--dsh-sync-text)" }, children: t("actionWaitHint") })
+      ]
+    }
+  );
+}
+
+// src/client/components/Toast.jsx
+var import_jsx_runtime12 = require("react/jsx-runtime");
 function ToastStack({ toasts, onDismiss }) {
   const t = useT();
   if (!Array.isArray(toasts) || toasts.length === 0) return null;
-  return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "dsh-sync-toasts", role: "status", "aria-live": "polite", children: toasts.map((toast) => /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: `dsh-sync-toast is-${toast.kind || "info"}`, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "dsh-sync-toast-text", children: toast.text }),
-    /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("button", { type: "button", className: "dsh-sync-toast-close", "aria-label": t("dismiss"), title: t("dismiss"), onClick: () => onDismiss?.(toast.id), children: "\u2715" })
+  return /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "dsh-sync-toasts", role: "status", "aria-live": "polite", children: toasts.map((toast) => /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: `dsh-sync-toast is-${toast.kind || "info"}`, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "dsh-sync-toast-text", children: toast.text }),
+    /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("button", { type: "button", className: "dsh-sync-toast-close", "aria-label": t("dismiss"), title: t("dismiss"), onClick: () => onDismiss?.(toast.id), children: "✕" })
   ] }, toast.id)) });
 }
 
 // src/client/components/SyncPanel.jsx
-var import_jsx_runtime12 = require("react/jsx-runtime");
+var import_jsx_runtime13 = require("react/jsx-runtime");
+function newRequestId() {
+  try {
+    if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") return crypto.randomUUID();
+  } catch {
+  }
+  return `req-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+}
 function eligibleRow(row, remoteLoaded) {
   return remoteLoaded && !row.localPathOnly && (!!row.local || !!row.remote);
 }
@@ -2392,9 +2464,9 @@ function actionSummary(res) {
 }
 function StatCard({ label, value, tone, title }) {
   const zero = !value;
-  return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: `dsh-sync-stat${zero ? " is-zero" : tone ? ` is-${tone}` : ""}`, title, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "dsh-sync-stat-label", children: label }),
-    /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "dsh-sync-stat-value", children: value || 0 })
+  return /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: `dsh-sync-stat${zero ? " is-zero" : tone ? ` is-${tone}` : ""}`, title, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "dsh-sync-stat-label", children: label }),
+    /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "dsh-sync-stat-value", children: value || 0 })
   ] });
 }
 function SyncPanel({ embedded = false }) {
@@ -2426,6 +2498,8 @@ function SyncPanel({ embedded = false }) {
   const [approval, setApproval] = (0, import_react7.useState)(null);
   const [removeTarget, setRemoveTarget] = (0, import_react7.useState)(null);
   const [removeError, setRemoveError] = (0, import_react7.useState)("");
+  const [actionTarget, setActionTarget] = (0, import_react7.useState)(null);
+  const [actionProgress, setActionProgress] = (0, import_react7.useState)(null);
   const aliveRef = (0, import_react7.useRef)(true);
   const mounted = (0, import_react7.useCallback)(() => aliveRef.current, []);
   (0, import_react7.useEffect)(() => {
@@ -2642,12 +2716,17 @@ function SyncPanel({ embedded = false }) {
         return res;
       }
       if (res && res.restartRequired) addToast(t("restartRequired"), "warn");
-      else if (res && res.application === "overridden") addToast(t("operationResult") + " \xB7 " + (res.message || t("actionDone")), "warn");
+      else if (res && res.application === "overridden") addToast(t("operationResult") + " · " + (res.message || t("actionDone")), "warn");
       else addToast(t("actionDone"), "success");
       opts.onSuccess?.(res, payload);
       return res;
     } catch (err) {
       if (!mounted()) return null;
+      if (err && err.code === "busy") {
+        addToast(errorText(t, err), "error");
+        opts.onError?.(err);
+        return null;
+      }
       setResult({
         kind: "error",
         action: payload.action || null,
@@ -2665,15 +2744,28 @@ function SyncPanel({ embedded = false }) {
   const approveBuilds = (0, import_react7.useCallback)(async () => {
     const current = approval;
     if (!current) return;
-    setApproval({ ...current, busy: true });
+    setApproval(null);
+    const payload = current.payload || {};
+    const requestId = typeof payload.requestId === "string" ? payload.requestId : "";
     await runExclusive("approve-builds", async () => {
-      const res = await executeAction(
-        { ...current.payload, approvedBuilds: current.pendingBuilds },
-        current.opts
-      );
-      if (!mounted()) return;
-      if (res && res.pending) return;
-      setApproval(null);
+      if (mounted()) {
+        setActionProgress({
+          action: payload.action === "upgrade" ? "upgrade" : "install",
+          plugin: payload.plugin || "",
+          requestId,
+          cancelling: false
+        });
+      }
+      try {
+        const res = await executeAction(
+          { ...payload, approvedBuilds: current.pendingBuilds },
+          current.opts
+        );
+        if (!mounted()) return;
+        if (res && res.pending) return;
+      } finally {
+        if (mounted()) setActionProgress(null);
+      }
     });
   }, [approval, executeAction, mounted, runExclusive]);
   const rejectBuilds = (0, import_react7.useCallback)(() => {
@@ -2832,8 +2924,60 @@ function SyncPanel({ embedded = false }) {
       setRemoveTarget(plugin);
       return;
     }
+    if (action === "install" || action === "upgrade") {
+      setActionTarget({ action, plugin });
+      return;
+    }
     void runAction({ action, plugin });
   }, [runAction]);
+  const onPluginActionConfirm = (0, import_react7.useCallback)(() => {
+    const target = actionTarget;
+    if (!target || busyRef.current) return;
+    setActionTarget(null);
+    const requestId = target.action === "install" ? newRequestId() : "";
+    const payload = { action: target.action, plugin: target.plugin };
+    if (requestId) payload.requestId = requestId;
+    setActionProgress({ action: target.action, plugin: target.plugin, requestId, cancelling: false });
+    const pending = runAction(payload);
+    if (pending && typeof pending.finally === "function") {
+      void pending.finally(() => {
+        if (mounted()) setActionProgress(null);
+      });
+    } else if (mounted()) {
+      setActionProgress(null);
+    }
+  }, [actionTarget, mounted, runAction]);
+  const onCancelProgress = (0, import_react7.useCallback)(async () => {
+    const current = actionProgress;
+    if (!current || !current.requestId || current.action !== "install" || current.cancelling) return;
+    setActionProgress({ ...current, cancelling: true });
+    let timer;
+    try {
+      const res = await Promise.race([
+        api("action", { action: "cancel-install", requestId: current.requestId }),
+        new Promise((resolve) => {
+          timer = setTimeout(() => resolve({ status: "unresponsive" }), 15e3);
+        })
+      ]);
+      if (!mounted()) return;
+      const status2 = res && res.status;
+      if (status2 === "too-late" || status2 === "not-running" || status2 === "unresponsive") {
+        addToast(
+          status2 === "too-late" ? t("cancelTooLate") : status2 === "not-running" ? t("cancelNotRunning") : t("cancelPending"),
+          status2 === "too-late" ? "warn" : "info"
+        );
+        setActionProgress((cur) => cur && cur.requestId === current.requestId ? { ...cur, cancelling: false } : cur);
+      } else if (status2 === "cancelled") {
+        addToast(t("cancelAccepted"), "info");
+      }
+    } catch (err) {
+      if (!mounted()) return;
+      addToast(errorText(t, err), "error");
+      setActionProgress((cur) => cur && cur.requestId === current.requestId ? { ...cur, cancelling: false } : cur);
+    } finally {
+      clearTimeout(timer);
+    }
+  }, [actionProgress, addToast, mounted, t]);
   const onRemoveConfirm = (0, import_react7.useCallback)(() => {
     if (!removeTarget) return;
     setRemoveError("");
@@ -2863,106 +3007,106 @@ function SyncPanel({ embedded = false }) {
   const summary = status && status.summary || {};
   const secretSync = !!(status && status.secretSync && status.secretSync.enabled);
   const rootClass = `dsh-sync-root${embedded ? " dsh-sync-embedded" : ""}`;
-  return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: rootClass, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "dsh-sync-inner", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "dsh-sync-header", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { style: { minWidth: 0 }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("h2", { className: "dsh-sync-title", children: t("title") }),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "dsh-sync-subtitle", children: t("subtitle") })
+  return /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: rootClass, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "dsh-sync-inner", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "dsh-sync-header", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { style: { minWidth: 0 }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("h2", { className: "dsh-sync-title", children: t("title") }),
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("p", { className: "dsh-sync-subtitle", children: t("subtitle") })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "dsh-sync-header-actions", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("button", { type: "button", className: "dsh-sync-btn", onClick: doReload, disabled: busy || loading || !status, children: [
-            busyLabel === "reload" ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "dsh-sync-spinner", "aria-hidden": "true" }) : null,
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "dsh-sync-header-actions", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("button", { type: "button", className: "dsh-sync-btn", onClick: doReload, disabled: busy || loading || !status, children: [
+            busyLabel === "reload" ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "dsh-sync-spinner", "aria-hidden": "true" }) : null,
             busyLabel === "reload" ? t("reloading") : t("reload")
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("button", { type: "button", className: "dsh-sync-btn is-primary", onClick: doRefresh, disabled: busy || loading, children: [
-            busyLabel === "refresh" ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "dsh-sync-spinner", "aria-hidden": "true" }) : null,
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("button", { type: "button", className: "dsh-sync-btn is-primary", onClick: doRefresh, disabled: busy || loading, children: [
+            busyLabel === "refresh" ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "dsh-sync-spinner", "aria-hidden": "true" }) : null,
             busyLabel === "refresh" ? t("refreshing") : t("refresh")
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("button", { type: "button", className: "dsh-sync-btn", onClick: () => setModal({ type: "upload" }), disabled: busy || loading || !status, children: t("uploadButton") }),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("button", { type: "button", className: "dsh-sync-btn", onClick: () => setModal({ type: "settings" }), disabled: busy || loading || !status, children: t("settings") })
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("button", { type: "button", className: "dsh-sync-btn", onClick: () => setModal({ type: "upload" }), disabled: busy || loading || !status, children: t("uploadButton") }),
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("button", { type: "button", className: "dsh-sync-btn", onClick: () => setModal({ type: "settings" }), disabled: busy || loading || !status, children: t("settings") })
         ] })
       ] }),
-      status ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "dsh-sync-pills", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { className: "dsh-sync-pill", children: [
+      status ? /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "dsh-sync-pills", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("span", { className: "dsh-sync-pill", children: [
           t("gitUrl"),
           ": ",
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("b", { className: "dsh-sync-mono", children: settings.gitUrl || "\u2014" })
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("b", { className: "dsh-sync-mono", children: settings.gitUrl || "—" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { className: "dsh-sync-pill", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("span", { className: "dsh-sync-pill", children: [
           "profile: ",
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("b", { children: status.profile?.name || "\u2014" })
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("b", { children: status.profile?.name || "—" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { className: "dsh-sync-pill", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("span", { className: "dsh-sync-pill", children: [
           t("branch"),
           ": ",
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("b", { className: "dsh-sync-mono", children: settings.branch || "\u2014" })
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("b", { className: "dsh-sync-mono", children: settings.branch || "—" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { className: "dsh-sync-pill", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("span", { className: "dsh-sync-pill", children: [
           t("subdir"),
           ": ",
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("b", { className: "dsh-sync-mono", children: settings.subdir || "\u2014" })
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("b", { className: "dsh-sync-mono", children: settings.subdir || "—" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { className: "dsh-sync-pill", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("span", { className: "dsh-sync-pill", children: [
           t("head"),
           ": ",
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("b", { className: "dsh-sync-mono", children: shortHead(git.head || git.remoteHead) })
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("b", { className: "dsh-sync-mono", children: shortHead(git.head || git.remoteHead) })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { className: "dsh-sync-pill", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("span", { className: "dsh-sync-pill", children: [
           t("lastRefresh"),
           ": ",
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("b", { children: git.lastRefreshAt ? formatTime(git.lastRefreshAt) : t("never") })
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("b", { children: git.lastRefreshAt ? formatTime(git.lastRefreshAt) : t("never") })
         ] }),
-        secretSync ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { className: "dsh-sync-pill", children: [
+        secretSync ? /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("span", { className: "dsh-sync-pill", children: [
           t("passphrase"),
           ": ",
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("b", { children: passphrase ? t("passphraseSet") : t("passphraseUnset") })
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("b", { children: passphrase ? t("passphraseSet") : t("passphraseUnset") })
         ] }) : null,
-        git.error ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { className: "dsh-sync-pill is-error", children: [
+        git.error ? /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("span", { className: "dsh-sync-pill is-error", children: [
           git.error.code || t("error"),
           ": ",
           String(git.error.message || "").slice(0, 120)
         ] }) : null
       ] }) : null,
-      loading && !status ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "dsh-sync-loading", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "dsh-sync-spinner", "aria-hidden": "true" }),
+      loading && !status ? /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "dsh-sync-loading", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "dsh-sync-spinner", "aria-hidden": "true" }),
         t("loading")
       ] }) : null,
-      loadError ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "dsh-sync-notice is-danger", role: "alert", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "dsh-sync-notice-title", children: t("loadFailed") }),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { children: errorText(t, loadError) })
+      loadError ? /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "dsh-sync-notice is-danger", role: "alert", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "dsh-sync-notice-title", children: t("loadFailed") }),
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { children: errorText(t, loadError) })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("button", { type: "button", className: "dsh-sync-btn", onClick: () => loadStatus(false), children: t("retry") })
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("button", { type: "button", className: "dsh-sync-btn", onClick: () => loadStatus(false), children: t("retry") })
       ] }) : null,
-      status ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(import_jsx_runtime12.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "dsh-sync-summary", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(StatCard, { label: t("sumTotal"), value: summary.total || 0 }),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(StatCard, { label: t("sumConflicts"), value: selectedConflictStats.conflicts, tone: "danger", title: t("sumConflictsHint") }),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(StatCard, { label: t("sumVersionConflicts"), value: selectedConflictStats.versionConflicts, tone: "danger", title: t("sumConflictsHint") }),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(StatCard, { label: t("sumUpdatable"), value: summary.updatable || 0, tone: "info" }),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(StatCard, { label: t("sumRemoteOnly"), value: summary.remoteOnly || 0, tone: "info" }),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(StatCard, { label: t("sumEnabledMismatch"), value: summary.enabledMismatch || 0, tone: "warn" }),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(StatCard, { label: t("sumConfigUpdates"), value: summary.configRemoteChanged || 0, tone: "info" }),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(StatCard, { label: t("sumDataUpdates"), value: summary.dataRemoteChanged || 0, tone: "info" }),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(StatCard, { label: t("sumLocalPathOnly"), value: summary.localPathOnly || 0 })
+      status ? /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(import_jsx_runtime13.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "dsh-sync-summary", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(StatCard, { label: t("sumTotal"), value: summary.total || 0 }),
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(StatCard, { label: t("sumConflicts"), value: selectedConflictStats.conflicts, tone: "danger", title: t("sumConflictsHint") }),
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(StatCard, { label: t("sumVersionConflicts"), value: selectedConflictStats.versionConflicts, tone: "danger", title: t("sumConflictsHint") }),
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(StatCard, { label: t("sumUpdatable"), value: summary.updatable || 0, tone: "info" }),
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(StatCard, { label: t("sumRemoteOnly"), value: summary.remoteOnly || 0, tone: "info" }),
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(StatCard, { label: t("sumEnabledMismatch"), value: summary.enabledMismatch || 0, tone: "warn" }),
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(StatCard, { label: t("sumConfigUpdates"), value: summary.configRemoteChanged || 0, tone: "info" }),
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(StatCard, { label: t("sumDataUpdates"), value: summary.dataRemoteChanged || 0, tone: "info" }),
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(StatCard, { label: t("sumLocalPathOnly"), value: summary.localPathOnly || 0 })
         ] }),
-        !remoteLoaded ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "dsh-sync-notice is-info", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "dsh-sync-notice-title", children: t("notLoaded") }),
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "dsh-sync-hint", children: t("notLoadedHint") })
+        !remoteLoaded ? /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "dsh-sync-notice is-info", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "dsh-sync-notice-title", children: t("notLoaded") }),
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "dsh-sync-hint", children: t("notLoadedHint") })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("button", { type: "button", className: "dsh-sync-btn is-primary", onClick: doRefresh, disabled: busy, children: t("refresh") })
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("button", { type: "button", className: "dsh-sync-btn is-primary", onClick: doRefresh, disabled: busy, children: t("refresh") })
         ] }) : null,
-        rows.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "dsh-sync-notice", children: t("noPlugins") }) : /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "dsh-sync-table-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("table", { className: "dsh-sync-table", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("tr", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("th", { children: t("colPlugin") }),
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("th", { children: t("colConfig") }),
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("th", { children: t("colData") }),
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("th", { children: t("colActions") }),
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("th", { title: t("colSyncHint"), children: t("colSync") })
+        rows.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "dsh-sync-notice", children: t("noPlugins") }) : /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "dsh-sync-table-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("table", { className: "dsh-sync-table", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("tr", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("th", { children: t("colPlugin") }),
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("th", { children: t("colConfig") }),
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("th", { children: t("colData") }),
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("th", { children: t("colActions") }),
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("th", { title: t("colSyncHint"), children: t("colSync") })
           ] }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("tbody", { children: rows.map((row) => /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("tbody", { children: rows.map((row) => /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
             PluginRow,
             {
               row,
@@ -2980,23 +3124,23 @@ function SyncPanel({ embedded = false }) {
             row.name
           )) })
         ] }) }),
-        sources.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "dsh-sync-settings-section", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "dsh-sync-section-head", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "dsh-sync-section-title", children: [
+        sources.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "dsh-sync-settings-section", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "dsh-sync-section-head", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "dsh-sync-section-title", children: [
               t("settingsSectionTitle"),
-              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(HelpTip, { text: t("settingsSectionHelp") })
+              /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(HelpTip, { text: t("settingsSectionHelp") })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "dsh-sync-hint", children: t("settingsSectionHelp") })
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "dsh-sync-hint", children: t("settingsSectionHelp") })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "dsh-sync-table-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("table", { className: "dsh-sync-table", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("tr", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("th", { children: t("colSetting") }),
-              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("th", { children: t("colConfig") }),
-              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("th", { children: t("colData") }),
-              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("th", { children: t("colActions") }),
-              /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("th", { children: t("colSync") })
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "dsh-sync-table-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("table", { className: "dsh-sync-table", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("tr", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("th", { children: t("colSetting") }),
+              /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("th", { children: t("colConfig") }),
+              /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("th", { children: t("colData") }),
+              /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("th", { children: t("colActions") }),
+              /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("th", { children: t("colSync") })
             ] }) }),
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("tbody", { children: sources.map((source) => /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("tbody", { children: sources.map((source) => /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
               SettingRow,
               {
                 source,
@@ -3010,55 +3154,55 @@ function SyncPanel({ embedded = false }) {
             )) })
           ] }) })
         ] }) : null,
-        result ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "dsh-sync-result", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("b", { children: t("operationResult") }),
-          result.kind === "error" ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "is-warn", children: result.error?.message || t("errorGeneric") }) : null,
-          result.kind === "action" ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(import_jsx_runtime12.Fragment, { children: [
-            result.action ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { children: [
+        result ? /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "dsh-sync-result", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("b", { children: t("operationResult") }),
+          result.kind === "error" ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "is-warn", children: result.error?.message || t("errorGeneric") }) : null,
+          result.kind === "action" ? /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(import_jsx_runtime13.Fragment, { children: [
+            result.action ? /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("span", { children: [
               result.action,
-              result.plugin ? ` \xB7 ${result.plugin}` : result.source ? ` \xB7 ${result.source}` : ""
+              result.plugin ? ` · ${result.plugin}` : result.source ? ` · ${result.source}` : ""
             ] }) : null,
-            result.application ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { children: [
+            result.application ? /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("span", { children: [
               "application: ",
               result.application
             ] }) : null,
-            result.stage ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { children: [
+            result.stage ? /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("span", { children: [
               "stage: ",
               result.stage
             ] }) : null,
-            result.target ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { children: [
+            result.target ? /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("span", { children: [
               "target: ",
               result.target
             ] }) : null,
-            result.version ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { children: [
+            result.version ? /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("span", { children: [
               "version: ",
               result.version
             ] }) : null,
-            result.backupDir ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { children: t("backupDirNote", { path: result.backupDir }) }) : null,
-            result.restartRequired ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "is-warn", children: t("restartRequired") }) : null,
-            result.error ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { className: "is-warn", children: [
+            result.backupDir ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { children: t("backupDirNote", { path: result.backupDir }) }) : null,
+            result.restartRequired ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "is-warn", children: t("restartRequired") }) : null,
+            result.error ? /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("span", { className: "is-warn", children: [
               result.error.code || "",
               " ",
               result.error.message || ""
             ] }) : null,
-            Array.isArray(result.warnings) && result.warnings.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { className: "is-warn", children: [
+            Array.isArray(result.warnings) && result.warnings.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("span", { className: "is-warn", children: [
               t("warnings"),
               ": ",
               result.warnings.join("; ")
             ] }) : null
           ] }) : null,
-          result.kind === "apply" ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(import_jsx_runtime12.Fragment, { children: [
-            result.results.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { children: t("nothingToApply") }) : null,
+          result.kind === "apply" ? /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(import_jsx_runtime13.Fragment, { children: [
+            result.results.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { children: t("nothingToApply") }) : null,
             result.results.map((r, i) => {
-              const cfg = r.config ? `\u914D\u7F6E:${r.config.status}${r.config.reason ? `(${r.config.reason})` : ""}${r.config.error ? `:${r.config.error.code || r.config.error.message || ""}` : ""}` : "";
-              const dat = r.data ? `\u6570\u636E:${r.data.status}${r.data.reason ? `(${r.data.reason})` : ""}${r.data.error ? `:${r.data.error.code || r.data.error.message || ""}` : ""}` : "";
+              const cfg = r.config ? `配置:${r.config.status}${r.config.reason ? `(${r.config.reason})` : ""}${r.config.error ? `:${r.config.error.code || r.config.error.message || ""}` : ""}` : "";
+              const dat = r.data ? `数据:${r.data.status}${r.data.reason ? `(${r.data.reason})` : ""}${r.data.error ? `:${r.data.error.code || r.data.error.message || ""}` : ""}` : "";
               const backupDir = r.config && r.config.backupDir || r.data && r.data.backupDir || null;
-              const backup = backupDir ? ` \xB7 ${t("backupDirNote", { path: backupDir })}` : "";
-              const err = r.error ? ` \xB7 ${r.error.code || ""} ${r.error.message || ""}` : "";
+              const backup = backupDir ? ` · ${t("backupDirNote", { path: backupDir })}` : "";
+              const err = r.error ? ` · ${r.error.code || ""} ${r.error.message || ""}` : "";
               const displayName = r.plugin || r.source || "?";
-              const restart = r.config && (r.config.requiresRestart || r.config.restartRequired) ? ` \xB7 ${t("restartRequiredBadge")}` : "";
-              return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { className: r.error || r.config?.status === "error" || r.data?.status === "error" ? "is-warn" : void 0, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("b", { children: displayName }),
+              const restart = r.config && (r.config.requiresRestart || r.config.restartRequired) ? ` · ${t("restartRequiredBadge")}` : "";
+              return /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("span", { className: r.error || r.config?.status === "error" || r.data?.status === "error" ? "is-warn" : void 0, children: [
+                /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("b", { children: displayName }),
                 " ",
                 [cfg, dat].filter(Boolean).join(" / "),
                 restart,
@@ -3068,13 +3212,13 @@ function SyncPanel({ embedded = false }) {
             })
           ] }) : null
         ] }) : null,
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "dsh-sync-bottom", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "dsh-sync-bottom-info", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { children: t("selectedSummary", { config: selectedCounts.config, data: selectedCounts.data }) }),
-            conflictRows.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "dsh-sync-bottom-hint", children: t("conflictHint", { count: conflictRows.length }) }) : null
+        /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "dsh-sync-bottom", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "dsh-sync-bottom-info", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { children: t("selectedSummary", { config: selectedCounts.config, data: selectedCounts.data }) }),
+            conflictRows.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "dsh-sync-bottom-hint", children: t("conflictHint", { count: conflictRows.length }) }) : null
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "dsh-sync-bottom-actions", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "dsh-sync-bottom-actions", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
               "button",
               {
                 type: "button",
@@ -3084,7 +3228,7 @@ function SyncPanel({ embedded = false }) {
                 children: t("onlyRemoteUpdated")
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(
               "button",
               {
                 type: "button",
@@ -3092,7 +3236,7 @@ function SyncPanel({ embedded = false }) {
                 onClick: onApplySelected,
                 disabled: busy || !remoteLoaded || conflictRows.length > 0 || selectedCounts.config === 0 && selectedCounts.data === 0,
                 children: [
-                  busyLabel === "apply" ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "dsh-sync-spinner", "aria-hidden": "true" }) : null,
+                  busyLabel === "apply" ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "dsh-sync-spinner", "aria-hidden": "true" }) : null,
                   busyLabel === "apply" ? t("applying") : t("applySelected")
                 ]
               }
@@ -3101,7 +3245,7 @@ function SyncPanel({ embedded = false }) {
         ] })
       ] }) : null
     ] }),
-    modal && modal.type === "settings" ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
+    modal && modal.type === "settings" ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
       SettingsModal,
       {
         status,
@@ -3114,7 +3258,7 @@ function SyncPanel({ embedded = false }) {
         onSaved: onSettingsSaved
       }
     ) : null,
-    modal && modal.type === "diff" ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
+    modal && modal.type === "diff" ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
       DiffModal,
       {
         plugin: modal.plugin,
@@ -3132,7 +3276,7 @@ function SyncPanel({ embedded = false }) {
         }
       }
     ) : null,
-    modal && modal.type === "upload" ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
+    modal && modal.type === "upload" ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
       UploadPreviewModal,
       {
         passphrase,
@@ -3144,7 +3288,7 @@ function SyncPanel({ embedded = false }) {
         onDone: onUploadDone
       }
     ) : null,
-    removeTarget ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
+    removeTarget ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
       ConfirmModal,
       {
         title: t("confirmRemoveTitle"),
@@ -3159,7 +3303,42 @@ function SyncPanel({ embedded = false }) {
         }
       }
     ) : null,
-    approval ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
+    actionTarget ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
+      ConfirmModal,
+      {
+        title: actionTarget.action === "install" ? t("confirmInstallTitle") : t("confirmUpgradeTitle"),
+        message: (() => {
+          const row = rows.find((r) => r.name === actionTarget.plugin) || null;
+          if (actionTarget.action === "install") {
+            return t("confirmInstallMessage", {
+              name: actionTarget.plugin,
+              version: row && row.remote && row.remote.version || "—"
+            });
+          }
+          return t("confirmUpgradeMessage", {
+            name: actionTarget.plugin,
+            from: row && row.local && row.local.version || "—",
+            to: row && row.remote && row.remote.version || "—"
+          });
+        })(),
+        confirmLabel: actionTarget.action === "install" ? t("install") : t("upgrade"),
+        busy,
+        onConfirm: onPluginActionConfirm,
+        onCancel: () => {
+          if (!busy) setActionTarget(null);
+        }
+      }
+    ) : null,
+    actionProgress ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
+      PluginProgressModal,
+      {
+        action: actionProgress.action,
+        plugin: actionProgress.plugin,
+        cancelling: !!actionProgress.cancelling,
+        onCancel: actionProgress.action === "install" && actionProgress.requestId ? onCancelProgress : null
+      }
+    ) : null,
+    approval ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
       BuildApprovalModal,
       {
         pendingBuilds: approval.pendingBuilds,
@@ -3168,7 +3347,7 @@ function SyncPanel({ embedded = false }) {
         onReject: rejectBuilds
       }
     ) : null,
-    /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(ToastStack, { toasts, onDismiss: dismissToast })
+    /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(ToastStack, { toasts, onDismiss: dismissToast })
   ] });
 }
 
@@ -3396,7 +3575,7 @@ button.dsh-sync-badge:focus-visible { outline: 2px solid var(--dsw-focus-ring-co
 .dsh-sync-toast-close { appearance: none; border: none; background: transparent; color: var(--dsh-sync-text-2); cursor: pointer; padding: 0 2px; font-size: 14px; line-height: 1; }
 
 /* The plugin lives in the Settings section column (~560px wide): the plugin list is a
-   compact 5-column table (\u63D2\u4EF6 / \u914D\u7F6E / \u6570\u636E / \u64CD\u4F5C / \u540C\u6B65); diff tables still stack. */
+   compact 5-column table (插件 / 配置 / 数据 / 操作 / 同步); diff tables still stack. */
 .dsh-sync-embedded .dsh-sync-inner { gap: 10px; }
 .dsh-sync-embedded .dsh-sync-summary { grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 6px; }
 .dsh-sync-embedded .dsh-sync-stat { padding: 6px 8px; }
@@ -3431,7 +3610,7 @@ button.dsh-sync-badge:focus-visible { outline: 2px solid var(--dsw-focus-ring-co
 `;
 
 // src/client/index.jsx
-var import_jsx_runtime13 = require("react/jsx-runtime");
+var import_jsx_runtime14 = require("react/jsx-runtime");
 var PANEL_ID = "dsh-config-sync";
 var inject = ["slots", "locale"];
 function report(what, error) {
@@ -3500,7 +3679,7 @@ function useLocaleRevision(ctx) {
 function makePanel(ctx, t) {
   return function Panel() {
     useLocaleRevision(ctx);
-    return /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(TCtx.Provider, { value: t, children: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(SyncPanel, { embedded: true }) });
+    return /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(TCtx.Provider, { value: t, children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(SyncPanel, { embedded: true }) });
   };
 }
 function apply(ctx) {

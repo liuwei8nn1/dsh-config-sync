@@ -19,6 +19,7 @@ const result = await build({
   format: 'cjs',
   platform: 'browser',
   target: ['es2020'],
+  charset: 'utf8',
   jsx: 'automatic',
   legalComments: 'none',
   external: ['react', 'react/jsx-runtime'],

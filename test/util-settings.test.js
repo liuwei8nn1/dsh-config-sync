@@ -40,7 +40,7 @@ test('isPlainObject and isJsonSerializable reject non-plain objects, cycles, fun
 });
 
 test('SSH git URL validation accepts only SSH forms', () => {
-  assert.equal(isValidSshGitUrl('git@gitee.com:alan_lw/data-sync.git'), true);
+  assert.equal(isValidSshGitUrl('git@gitee.com:example/data-sync.git'), true);
   assert.equal(isValidSshGitUrl('ssh://git@github.com/org/repo.git'), true);
   assert.equal(isValidSshGitUrl('ssh://git@github.com:22/org/repo.git'), true);
   for (const bad of [
