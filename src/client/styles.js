@@ -122,6 +122,13 @@ button.dsh-sync-badge:focus-visible { outline: 2px solid var(--dsw-focus-ring-co
 .dsh-sync-result { border: var(--dsh-sync-border); background: var(--dsh-sync-card); border-radius: var(--dsh-sync-radius); padding: 8px 12px; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; font-size: 12px; color: var(--dsh-sync-text-2); }
 .dsh-sync-result b { color: var(--dsh-sync-text); font-weight: 600; }
 .dsh-sync-result .is-warn { color: var(--dsh-sync-warn); }
+ .dsh-sync-action-details { width: 100%; font-size: 12px; color: var(--dsh-sync-text-2); }
+ .dsh-sync-action-details > summary { cursor: pointer; user-select: none; color: var(--dsh-sync-text); }
+ .dsh-sync-action-details-body { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+ .dsh-sync-action-details-label { font-weight: 600; color: var(--dsh-sync-text); }
+ .dsh-sync-action-details-row { display: flex; flex-wrap: wrap; gap: 6px; word-break: break-all; }
+ .dsh-sync-action-details code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+ .dsh-sync-action-command, .dsh-sync-action-log { margin: 0; padding: 8px; border: var(--dsh-sync-border); border-radius: 6px; background: var(--dsh-sync-bg, rgba(0, 0, 0, 0.18)); color: var(--dsh-sync-text); white-space: pre-wrap; word-break: break-all; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; max-height: 240px; overflow: auto; }
 
 .dsh-sync-modal-backdrop { position: fixed; inset: 0; z-index: 1000; background: rgba(0, 0, 0, 0.46); display: flex; align-items: center; justify-content: center; padding: 18px; }
 .dsh-sync-modal { width: min(560px, 100%); max-height: calc(100vh - 36px); display: flex; flex-direction: column; background: var(--dsw-alias-bg-layer-1, var(--dsw-alias-bg-base, #fff)); color: var(--dsh-sync-text); border-radius: var(--dsw-radius-lg, 14px); border: 1px solid var(--dsw-elevation-stroke-color, var(--dsw-alias-border-l3, rgba(128,128,128,0.3))); box-shadow: var(--dsw-elevation-prominent, 0 18px 50px rgba(0, 0, 0, 0.3)); overflow: hidden; }

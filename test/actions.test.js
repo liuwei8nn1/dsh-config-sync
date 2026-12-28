@@ -44,6 +44,15 @@ test('summarizeChange normalizes applied/restart-required/overridden/pending/fai
   const longTail = summarizeChange({ application: 'failed', error: { code: 'x', message: `${'noise\n'.repeat(400)}ERR_PNPM_EPERM final` } });
   assert.match(longTail.message, /ERR_PNPM_EPERM final$/);
   assert.ok(longTail.message.length <= 1505);
+  const diagnostic = summarizeChange({
+    application: 'failed',
+    error: { code: 'operation-error', diagnostic: 'Progress...\nERR_PNPM_NO_MATCHING_VERSION No matching version\nmore detail\n' },
+    packageResult: { exitCode: 1, output: 'full output', logPath: '/tmp/pnpm.log' },
+    registries: ['https://registry.npmjs.org/'],
+  });
+  assert.match(diagnostic.message, /ERR_PNPM_NO_MATCHING_VERSION/);
+  assert.equal(diagnostic.packageResult.logPath, '/tmp/pnpm.log');
+  assert.deepEqual(diagnostic.registries, ['https://registry.npmjs.org/']);
 });
 
 test('install/upgrade/remove/setEnabled validate inputs and pass approvedBuilds', async () => {

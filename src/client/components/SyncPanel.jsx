@@ -11,6 +11,7 @@ import { UploadPreviewModal } from './UploadPreviewModal.jsx';
 import { BuildApprovalModal } from './BuildApprovalModal.jsx';
 import { ConfirmModal } from './ConfirmModal.jsx';
 import { PluginProgressModal } from './PluginProgressModal.jsx';
+import { ActionDetails } from './ActionDetails.jsx';
 import { ToastStack } from './Toast.jsx';
 
 function newRequestId() {
@@ -91,8 +92,41 @@ function actionSummary(res) {
     message: typeof res.message === 'string' ? res.message : null,
     restartRequired: !!res.restartRequired || res.application === 'restart-required',
     backupDir: res.backupDir || null,
+    details: res.details || extractActionDetails(res.error) || null,
   };
   return out;
+}
+
+function extractActionDetails(source) {
+  if (!source || typeof source !== 'object') return null;
+  const candidates = [
+    source.details?.result?.details,
+    source.details?.details,
+    source.details,
+    source.error?.details?.result?.details,
+    source.error?.details?.details,
+    source.error?.details,
+  ];
+  for (const item of candidates) {
+    if (item && typeof item === 'object'
+      && (Array.isArray(item.commands) || typeof item.output === 'string' || typeof item.logPath === 'string')) {
+      return item;
+    }
+  }
+  return null;
+}
+
+function actionFailure(t, err) {
+  const src = err && typeof err === 'object' && err.error && typeof err.error === 'object' ? err.error : (err || {});
+  const code = (err && typeof err.code === 'string' && err.code) || (typeof src.code === 'string' ? src.code : null);
+  const raw = (err && typeof err.message === 'string' && err.message)
+    || (typeof src.message === 'string' ? src.message : '')
+    || '';
+  return {
+    code,
+    message: errorText(t, { code, message: raw }),
+    details: extractActionDetails(err) || extractActionDetails(src),
+  };
 }
 
 function StatCard({ label, value, tone, title }) {
@@ -138,12 +172,39 @@ export function SyncPanel({ embedded = false }) {
   const [actionTarget, setActionTarget] = useState(null);
   const [actionProgress, setActionProgress] = useState(null);
   const aliveRef = useRef(true);
+  const progressRequestId = actionProgress && !actionProgress.failed ? actionProgress.requestId : '';
 
   const mounted = useCallback(() => aliveRef.current, []);
   useEffect(() => {
     aliveRef.current = true;
     return () => { aliveRef.current = false; };
   }, []);
+
+  // Poll live execution details while an install/upgrade runs; details stay collapsed until opened.
+  useEffect(() => {
+    if (!progressRequestId) return undefined;
+    let active = true;
+    let timer = null;
+    const tick = async () => {
+      try {
+        const data = await api('action-log', { requestId: progressRequestId });
+        if (!active) return;
+        if (data && data.details) {
+          setActionProgress((cur) => (
+            cur && cur.requestId === progressRequestId && !cur.failed
+              ? { ...cur, details: data.details }
+              : cur
+          ));
+        }
+      } catch { /* log polling is best-effort */ }
+      if (active) timer = setTimeout(tick, 1000);
+    };
+    timer = setTimeout(tick, 500);
+    return () => {
+      active = false;
+      if (timer) clearTimeout(timer);
+    };
+  }, [progressRequestId]);
 
   const commitPassphrase = useCallback(async () => {
     if (passphraseTimerRef.current) {
@@ -396,6 +457,7 @@ export function SyncPanel({ embedded = false }) {
         action: payload.action || null,
         plugin: payload.plugin || null,
         error: { code: err && err.code, message: errorText(t, err) },
+        details: extractActionDetails(err),
       });
       addToast(errorText(t, err), 'error');
       opts.onError?.(err);
@@ -414,26 +476,41 @@ export function SyncPanel({ embedded = false }) {
     const payload = current.payload || {};
     const requestId = typeof payload.requestId === 'string' ? payload.requestId : '';
     await runExclusive('approve-builds', async () => {
+      let failure = null;
       if (mounted()) {
         setActionProgress({
           action: payload.action === 'upgrade' ? 'upgrade' : 'install',
           plugin: payload.plugin || '',
           requestId,
           cancelling: false,
+          failed: false,
+          failure: null,
+          details: null,
         });
       }
       try {
         const res = await executeAction(
           { ...payload, approvedBuilds: current.pendingBuilds },
-          current.opts,
+          { ...current.opts, onError: (e) => { failure = e; } },
         );
         if (!mounted()) return;
-        if (res && res.pending) return; // executeAction stored the next pending state
-      } finally {
-        if (mounted()) setActionProgress(null);
+        if (res && res.pending) { setActionProgress(null); return; } // executeAction stored the next pending state
+        if (failure) {
+          setActionProgress((cur) => (cur && cur.requestId === requestId
+            ? { ...cur, cancelling: false, failed: true, failure: actionFailure(t, failure) }
+            : cur));
+          return;
+        }
+        setActionProgress(null);
+      } catch (err) {
+        if (!mounted()) return;
+        failure = err;
+        setActionProgress((cur) => (cur && cur.requestId === requestId
+          ? { ...cur, cancelling: false, failed: true, failure: actionFailure(t, failure) }
+          : cur));
       }
     });
-  }, [approval, executeAction, mounted, runExclusive]);
+  }, [approval, executeAction, mounted, runExclusive, t]);
 
   const rejectBuilds = useCallback(() => {
     if (approval && approval.busy) return;
@@ -621,17 +698,31 @@ export function SyncPanel({ embedded = false }) {
     const target = actionTarget;
     if (!target || busyRef.current) return;
     setActionTarget(null);
-    const requestId = target.action === 'install' ? newRequestId() : '';
-    const payload = { action: target.action, plugin: target.plugin };
-    if (requestId) payload.requestId = requestId;
-    setActionProgress({ action: target.action, plugin: target.plugin, requestId, cancelling: false });
-    const pending = runAction(payload);
-    if (pending && typeof pending.finally === 'function') {
-      void pending.finally(() => { if (mounted()) setActionProgress(null); });
+    const requestId = newRequestId();
+    const payload = { action: target.action, plugin: target.plugin, requestId };
+    setActionProgress({
+      action: target.action,
+      plugin: target.plugin,
+      requestId,
+      cancelling: false,
+      failed: false,
+      failure: null,
+      details: null,
+    });
+    let failure = null;
+    const pending = runAction(payload, { onError: (e) => { failure = e; } });
+    if (pending && typeof pending.then === 'function') {
+      void pending.then(() => {
+        if (!mounted()) return;
+        if (!failure) { setActionProgress(null); return; }
+        setActionProgress((cur) => (cur && cur.requestId === requestId
+          ? { ...cur, cancelling: false, failed: true, failure: actionFailure(t, failure) }
+          : cur));
+      });
     } else if (mounted()) {
       setActionProgress(null);
     }
-  }, [actionTarget, mounted, runAction]);
+  }, [actionTarget, mounted, runAction, t]);
 
   const onCancelProgress = useCallback(async () => {
     const current = actionProgress;
@@ -877,6 +968,12 @@ export function SyncPanel({ embedded = false }) {
                       : null}
                   </>
                 ) : null}
+                {result.kind === 'error' ? (
+                  <ActionDetails details={result.details} />
+                ) : null}
+                {result.kind === 'action' && result.details ? (
+                  <ActionDetails details={result.details} />
+                ) : null}
                 {result.kind === 'apply' ? (
                   <>
                     {result.results.length === 0 ? <span>{t('nothingToApply')}</span> : null}
@@ -1027,6 +1124,9 @@ export function SyncPanel({ embedded = false }) {
           plugin={actionProgress.plugin}
           cancelling={!!actionProgress.cancelling}
           onCancel={actionProgress.action === 'install' && actionProgress.requestId ? onCancelProgress : null}
+          failure={actionProgress.failure || null}
+          details={actionProgress.details || null}
+          onClose={() => setActionProgress(null)}
         />
       ) : null}
 

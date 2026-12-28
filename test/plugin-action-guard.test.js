@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { EventEmitter } from 'node:events';
 import { ConfigSyncService } from '../lib/service.js';
 import { DEFAULT_SETTINGS } from '../lib/constants.js';
 import { mkTemp, rmDir } from './helpers.js';
@@ -76,6 +77,53 @@ test('already-installed is reported as a profile inconsistency when the bundle i
     healthy.performAction({ action: 'install', plugin: 'p', requestId: 'req-healthy-0001' }),
     (e) => e.code === 'already-installed',
   );
+});
+
+test('failed install returns captured command/output details and exposes live action-log while running', async (t) => {
+  const emitter = new EventEmitter();
+  const argv = ['pnpm', 'add', 'p@1.0.0', '--save-exact', '--registry=https://registry.npmjs.org/'];
+  const diagnostic = 'Progress: resolved 1\nERR_PNPM_NO_MATCHING_VERSION No matching version\n';
+  const pm = {
+    ownerContext: {
+      on: (event, listener) => {
+        emitter.on(event, listener);
+        return () => emitter.off(event, listener);
+      },
+    },
+    installBundle: async (spec, options) => {
+      emitter.emit('plugin-manager/install-log', {
+        requestId: options.requestId, jobId: 'job-1', argv, cwd: '/profile', stream: 'stdout', text: 'Progress: resolved 1\n',
+      });
+      const live = svc.actionLog({ requestId: options.requestId });
+      assert.match(live.details.commands[0], /pnpm add p@1\.0\.0 --save-exact/);
+      emitter.emit('plugin-manager/install-log', {
+        requestId: options.requestId, jobId: 'job-1', argv, cwd: '/profile', stream: 'stderr', text: 'ERR_PNPM_NO_MATCHING_VERSION No matching version\n', exitCode: 1,
+      });
+      return {
+        application: 'failed',
+        error: { code: 'operation-error', diagnostic },
+        packageResult: { exitCode: 1, output: diagnostic, logPath: '/profile/.plugin-manager/logs/operation-x/pnpm.log', truncated: false },
+        registries: ['https://registry.npmjs.org/'],
+      };
+    },
+  };
+  const svc = makeService(t, pm);
+  await assert.rejects(
+    svc.performAction({ action: 'install', plugin: 'p', requestId: 'req-detail-0001' }),
+    (err) => {
+      assert.equal(err.code, 'operation-error');
+      assert.match(err.message, /ERR_PNPM_NO_MATCHING_VERSION/);
+      const details = err.details?.result?.details;
+      assert.ok(details);
+      assert.equal(details.commands.length, 1);
+      assert.match(details.commands[0], /pnpm add p@1\.0\.0 --save-exact --registry=https:\/\/registry\.npmjs\.org\//);
+      assert.match(details.output, /ERR_PNPM_NO_MATCHING_VERSION/);
+      assert.equal(details.logPath, '/profile/.plugin-manager/logs/operation-x/pnpm.log');
+      assert.equal(details.exitCode, 1);
+      return true;
+    },
+  );
+  assert.equal(svc.pluginActionLogs.size, 0);
 });
 
 test('a running plugin install does not block sync mutex or cancel-install', async (t) => {
