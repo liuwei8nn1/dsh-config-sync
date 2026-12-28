@@ -171,21 +171,22 @@ button.dsh-sync-badge:focus-visible { outline: 2px solid var(--dsw-focus-ring-co
 .dsh-sync-val.is-missing { color: var(--dsh-sync-text-3); font-style: italic; }
 .dsh-sync-val.is-secret { color: var(--dsh-sync-warn); font-style: italic; }
 .dsh-sync-path { font-family: var(--dsh-sync-mono); font-size: 11.5px; word-break: break-all; }
-.dsh-sync-code-diff { border-bottom: var(--dsh-sync-border); overflow: auto; max-height: 360px; background: var(--dsw-alias-bg-base, var(--dsh-sync-card)); }
-.dsh-sync-code-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-family: var(--dsh-sync-mono); font-size: 11.5px; line-height: 1.55; }
-.dsh-sync-code-table th { position: sticky; top: 0; z-index: 1; text-align: left; font-weight: 500; font-size: 11px; color: var(--dsh-sync-text-2); padding: 4px 8px; border-bottom: var(--dsh-sync-border); background: var(--dsh-sync-card-2); }
-.dsh-sync-code-table td { padding: 0; vertical-align: top; width: 50%; }
-.dsh-sync-code-table td + td { border-left: var(--dsh-sync-border); }
-.dsh-sync-code-cell.is-del { background: color-mix(in srgb, var(--dsh-sync-danger) 12%, transparent); }
-.dsh-sync-code-cell.is-add { background: color-mix(in srgb, var(--dsh-sync-ok) 15%, transparent); }
-.dsh-sync-code-cell.is-empty { background: color-mix(in srgb, var(--dsh-sync-text-3) 7%, transparent); }
-.dsh-sync-code-line { display: flex; min-height: 18px; }
-.dsh-sync-code-line .ln { flex: none; width: 34px; padding-right: 8px; text-align: right; color: var(--dsh-sync-text-3); user-select: none; }
+.dsh-sync-merge-summary { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; }
+.dsh-sync-code-diff { overflow: auto; max-height: min(56vh, 640px); background: var(--dsw-alias-bg-base, var(--dsh-sync-card)); }
+.dsh-sync-code-table { width: 100%; min-width: 660px; table-layout: fixed; border-spacing: 0; font-size: 12px; line-height: 1.6; }
+.dsh-sync-code-table th { position: sticky; top: 0; z-index: 1; text-align: left; font-weight: 600; padding: 6px 10px; border-bottom: var(--dsh-sync-border); background: var(--dsw-alias-bg-layer-1, var(--dsh-sync-card)); }
+.dsh-sync-code-table th:nth-child(2) { color: var(--dsh-sync-accent); }
+.dsh-sync-code-table td { padding: 2px 6px 2px 0; vertical-align: top; }
+.dsh-sync-code-table :is(th,td) + :is(th,td) { border-left: var(--dsh-sync-border); }
+.dsh-sync-code-table td.is-other { background: color-mix(in srgb, var(--dsh-sync-text-3) 7%, transparent); }
+.dsh-sync-code-table td.is-chosen { background: color-mix(in srgb, var(--dsh-sync-ok) 12%, transparent); }
+.dsh-sync-code-table .is-pending td { background: color-mix(in srgb, var(--dsh-sync-warn) 12%, transparent); }
+.dsh-sync-code-table .is-pending td:nth-child(2) { box-shadow: inset 3px 0 var(--dsh-sync-warn); }
+.dsh-sync-code-line { display: flex; font-family: var(--dsh-sync-mono); }
+.dsh-sync-code-line .ln { flex: none; min-width: 3ch; padding: 0 8px; text-align: right; color: var(--dsh-sync-text-3); user-select: none; }
 .dsh-sync-code-line .code { flex: 1; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
-.dsh-sync-config-fields { display: flex; flex-direction: column; gap: 5px; padding: 8px 10px; border-top: var(--dsh-sync-border); }
-.dsh-sync-config-fields-title { font-size: 11px; color: var(--dsh-sync-text-2); }
-.dsh-sync-config-field { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
-.dsh-sync-config-field-values { font-family: var(--dsh-sync-mono); word-break: break-all; }
+.dsh-sync-code-note { padding-left: 12px; font-style: italic; color: var(--dsh-sync-text-2); user-select: none; }
+.dsh-sync-inline-choice { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 3px 0 4px 12px; color: var(--dsh-sync-text-2); user-select: none; }
 .dsh-sync-seg { display: inline-flex; border: var(--dsh-sync-border); border-radius: var(--dsh-sync-radius-sm); overflow: hidden; }
 .dsh-sync-seg button { appearance: none; border: none; background: transparent; color: var(--dsh-sync-text-2); padding: 2px 8px; font: inherit; font-size: 11.5px; cursor: pointer; }
 .dsh-sync-seg button + button { border-left: var(--dsh-sync-border); }

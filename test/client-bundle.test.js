@@ -159,18 +159,79 @@ test('client.js dictionaries have identical zh/en key sets and every key is non-
   }
 });
 
-test('sideBySideRows aligns local deletions with remote additions for config code diff', async () => {
-  const { sideBySideRows } = await import('../src/client/helpers.js');
-  const rows = sideBySideRows('{\n  "a": 1,\n  "same": true\n}', '{\n  "a": 2,\n  "same": true\n}');
-  assert.equal(rows.length, 4);
-  assert.equal(rows[1].left.kind, 'del');
-  assert.equal(rows[1].left.text, '  "a": 1,');
-  assert.equal(rows[1].right.kind, 'add');
-  assert.equal(rows[1].right.text, '  "a": 2,');
-  assert.equal(rows[2].left.kind, 'ctx');
-  assert.equal(rows[2].right.kind, 'ctx');
-  const onlyRemote = sideBySideRows('', '{\n  "x": 1\n}');
-  assert.ok(onlyRemote.every((r) => r.left === null && r.right.kind === 'add'));
+test('config tab renders aligned YAML, requires conflict choices and submits only chosen paths', async () => {
+  const { buildSync } = await import('esbuild');
+  const { diffConfigs } = await import('../lib/compare.js');
+  const { outputFiles } = buildSync({
+    entryPoints: [path.join(root, 'src/client/components/DiffModal.jsx')],
+    bundle: true, platform: 'browser', jsx: 'automatic', format: 'cjs', write: false,
+    external: ['react', 'react/jsx-runtime'],
+  });
+  let state = {};
+  const react = {
+    createContext: () => ({}), useContext: () => key => key, useMemo: f => f(),
+    useState: () => [state, update => { state = update(state); }],
+  };
+  const jsx = (type, props) => typeof type === 'function' ? type(props) : { type, props };
+  const module = {};
+  vm.runInNewContext(outputFiles[0].text, {
+    module, require: id => id === 'react' ? react : { jsx, jsxs: jsx, Fragment: 'Fragment' },
+  });
+  const row = effective => ({ r: { effective } });
+  const cfg = diffConfigs({
+    localConfig: row({ mode: 'dark', n: 2 }), remoteConfig: row({ mode: 'light', n: 1 }),
+    baseConfig: row({ mode: 'auto', n: 1 }),
+  });
+  let request;
+  const stamp = { local: 'local', remote: 'remote', baseline: 'base' };
+  function render(extra = {}) {
+    const nodes = [];
+    function visit(element) {
+      if (Array.isArray(element)) return element.forEach(visit);
+      if (!element?.props) return;
+      nodes.push(element);
+      visit(element.props.children);
+    }
+    visit(module.exports.ConfigTab({ plugin: 'p', busy: false, cfg, stamp, runAction: payload => { request = payload; }, ...extra }));
+    return nodes;
+  }
+  const button = (nodes, label) => nodes.find(n => n.type === 'button' && n.props.children === label).props;
+  const before = render();
+  assert.deepEqual(before.filter(n => n.type === 'th').map(n => n.props.children), ['fieldLocal', 'mergeResult', 'fieldRemote']);
+  assert.equal(before.filter(n => n.props.role === 'group').length, 1);
+  assert.equal(button(before, 'applyMerge').disabled, true);
+  button(before, 'takeRemote').onClick();
+  const after = render();
+  assert.equal(button(after, 'applyMerge').disabled, false);
+  assert.equal(after.filter(n => n.props.children === 'mode: light').length, 2);
+  assert.equal(after.filter(n => n.props.children === 'n: 2').length, 2);
+  button(after, 'applyMerge').onClick();
+  assert.deepEqual(JSON.parse(JSON.stringify(request)), {
+    plugin: 'p', action: 'resolve-config', decision: 'merge', passphrase: '', expectedStamp: stamp,
+    fieldChoices: { r: { '/mode': 'remote' } },
+  });
+  button(after, 'takeLocal').onClick();
+  const version = render({ cfg: { ...cfg, versionMismatch: true } });
+  assert.equal(version.filter(n => n.props.children === 'mode: dark').length, 2);
+  button(version, 'applyMerge').onClick();
+  assert.equal(request.action, 'resolve-version');
+  assert.equal(request.fieldChoices.r['/mode'], 'local');
+  state = {};
+  const equal = { entries: [], conflict: true, baselineKnown: false, presentLocal: true, presentRemote: true,
+    localHash: 'same', remoteHash: 'same', secretsCompare: { state: 'equal' } };
+  button(render({ cfg: equal }), 'recordBaseline').onClick();
+  assert.equal(request.action, 'resolve-config');
+  assert.equal(request.decision, 'merge');
+  assert.equal(Object.keys(request.fieldChoices).length, 0);
+  const locked = render({ cfg: { ...equal, secretsCompare: { state: 'needs-passphrase' } } });
+  assert.equal(locked.some(n => n.props.children === 'recordBaseline'), false);
+  assert.equal(button(locked, 'useLocalAll').disabled, false);
+  const arr = id => row({ providers: [{ id, apiKey: { $dshSyncSecret: true } }] });
+  const blocked = render({ cfg: diffConfigs({ localConfig: arr('one'), remoteConfig: arr('two'), baseConfig: arr('one') }) });
+  assert.equal(button(blocked, 'takeRemote').disabled, true);
+  assert.equal(button(blocked, 'takeLocal').disabled, false);
+  assert.equal(button(blocked, 'useRemoteAll').disabled, true);
+  assert.equal(button(blocked, 'applyMerge').disabled, true);
 });
 
 test('every t(\'key\') literal used by the client exists in both dictionaries', async () => {

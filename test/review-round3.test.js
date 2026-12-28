@@ -10,7 +10,7 @@ import { buildUploadPlan } from '../lib/service.js';
 import { writeProfileTree, readRemoteDataBlob } from '../lib/store.js';
 import { ACP_SOURCE_ID } from '../lib/settings.js';
 import { commitAndPush } from '../lib/git.js';
-import { mergeFieldChoices, mergeKey } from '../src/client/helpers.js';
+import { mergeConfigEntry } from '../lib/config-merge.js';
 
 const both = { p: { config: true, data: true } };
 const items = [{ plugin: 'p', config: { selected: true }, data: { selected: true } }];
@@ -267,14 +267,16 @@ test('secret-only edits invalidate diffs and block unrelated remote overwrites f
   const ids = ['r1', 'agent-default-model', 'settings.overrides'];
   for (const [i, target] of targets.entries()) {
     const action = { ...target, action: 'resolve-config', decision: 'merge', passphrase };
-    const entries = (await svc.diff(action)).diff.config.entries;
-    const key = mergeKey(ids[i], '/apiKey');
-    await svc.performAction({ ...action, fieldChoices: mergeFieldChoices(entries, { [key]: 'local' }) });
+    const { diff } = await svc.diff(action);
+    const entry = diff.config.entries.find(e => e.rowId === ids[i]);
+    assert.deepEqual(mergeConfigEntry(entry).conflicts.map(c => c.path), ['/apiKey']);
+    const fieldChoices = { [ids[i]]: { '/apiKey': 'local' } };
+    await assert.rejects(svc.performAction({ ...action, expectedStamp: diff.stamp }), { code: 'unresolved-merge' });
+    await svc.performAction({ ...action, fieldChoices, expectedStamp: diff.stamp });
     const after = (await svc.diff(action)).diff.config;
     assert.equal(after.state, 'local-changed');
-    const remoteChoices = mergeFieldChoices(after.entries, { [key]: 'remote' });
-    assert.deepEqual(remoteChoices, mergeFieldChoices(after.entries, {}));
-    assert.equal(remoteChoices[ids[i]]['/apiKey'], 'remote');
+    assert.equal(after.entries[0].localEffective.model, 'updated');
+    const remoteChoices = { [ids[i]]: { '/apiKey': 'remote' } };
     await svc.performAction({ ...action, fieldChoices: remoteChoices });
     assert.equal((await svc.diff({ ...target, passphrase })).diff.config.state, 'equal');
   }
@@ -313,4 +315,134 @@ test('new branch supports repeated empty previews and retry after a rejected fir
   const retry = await send(svc, both);
   assert.equal(git(['rev-parse', 'new-profile'], url).trim(), retry.head);
   assert.equal(svc.readRemote().configs.p.entries.r1.effective.n, 1);
+});
+
+test('a baseline change alone invalidates an open merge for plugins and settings', async (t) => {
+  const { svc, row } = device(workspace(t));
+  const config = row({ n: 1 });
+  const theme = row({ mode: 'dark' }, 'ui-theme', '@deepseek-ai/dsh-client-ui-theme');
+  const { plan } = buildUploadPlan({ local: await svc.captureLocal(), remote: {} });
+  writeProfileTree(svc.remoteProfileDir(), plan);
+  config.override.n = 2;
+  theme.override.mode = 'light';
+  for (const target of [{ plugin: 'p' }, { source: 'builtin' }]) {
+    const { diff } = await svc.diff(target);
+    assert.equal(diff.config.baselineKnown, false);
+    assert.equal(mergeConfigEntry(diff.config.entries[0]).conflicts.length, 1);
+    await svc.performAction({ ...target, action: 'resolve-config', decision: 'local' });
+    const updated = (await svc.diff(target)).diff;
+    assert.equal(updated.config.baselineKnown, true);
+    assert.equal(updated.stamp.local, diff.stamp.local);
+    assert.equal(updated.stamp.remote, diff.stamp.remote);
+    assert.notEqual(updated.stamp.baseline, diff.stamp.baseline);
+    await assert.rejects(svc.performAction({
+      ...target, action: 'resolve-config', decision: 'merge', expectedStamp: diff.stamp,
+    }), { code: 'diff-stale' });
+  }
+  assert.deepEqual(config.override, { n: 2 });
+  assert.deepEqual(theme.override, { mode: 'light' });
+});
+
+function configDevices(t) {
+  const { svc, row, env } = device(workspace(t));
+  const plugin = row({ model: 'same', apiKey: 'test-only' });
+  const builtin = row({ ...plugin.override }, 'agent-default-model', '@deepseek-ai/dsh-agent-default-model');
+  const storage = path.join(env.dshHome, 'storages', 'acp_settings.json');
+  fs.mkdirSync(path.dirname(storage), { recursive: true });
+  const set = (value) => {
+    plugin.override = { ...value };
+    builtin.override = { ...value };
+    fs.writeFileSync(storage, JSON.stringify({ unit: { name: 'acp_settings', version: 1 }, tables: { settings: { overrides: value } } }));
+  };
+  set(plugin.override);
+  const publish = async (passphrase = '') => {
+    const { plan } = buildUploadPlan({ local: await svc.captureLocal(), remote: {}, settings: svc.settings, passphrase });
+    writeProfileTree(svc.remoteProfileDir(), plan);
+  };
+  const targets = [{ plugin: 'p' }, { source: 'builtin' }, { source: ACP_SOURCE_ID }];
+  return { svc, plugin, builtin, storage, set, publish, targets };
+}
+
+test('identical first sync records a verified baseline without editing any configuration', async (t) => {
+  const { svc, storage, publish, targets } = configDevices(t);
+  const passphrase = 'pw';
+  await publish(passphrase);
+  const before = fs.readFileSync(storage, 'utf8');
+  for (const target of targets) {
+    const { diff } = await svc.diff({ ...target, passphrase });
+    assert.equal(diff.config.baselineKnown, false);
+    assert.equal(diff.config.secretsCompare.state, 'equal');
+    assert.deepEqual(diff.config.entries, []);
+    const result = await svc.performAction({ ...target, action: 'resolve-config', decision: 'merge', passphrase, expectedStamp: diff.stamp });
+    assert.deepEqual(result.appliedEntries, []);
+    const next = (await svc.diff({ ...target, passphrase })).diff.config;
+    assert.equal(next.baselineKnown, true);
+    assert.equal(next.state, 'equal');
+  }
+  assert.equal(svc.configEditor().calls.length, 0);
+  assert.equal(fs.readFileSync(storage, 'utf8'), before);
+  assert.doesNotMatch(JSON.stringify(svc.readBaselineState()), /test-only/);
+});
+
+test('marker-only merge retains local tags and batch apply cannot delete a secret needing a choice', async (t) => {
+  const { svc, plugin, builtin, storage, set, publish, targets } = configDevices(t);
+  svc.settings.syncSecrets = false;
+  await publish();
+  set({ model: 'local', apiKey: 'local-key' });
+  for (const target of targets) {
+    const { diff } = await svc.diff(target);
+    const id = diff.config.entries[0].rowId;
+    await svc.performAction({ ...target, action: 'resolve-config', decision: 'merge', expectedStamp: diff.stamp,
+      fieldChoices: { [id]: { '/model': 'remote' } } });
+    assert.equal((await svc.diff(target)).diff.config.state, 'equal');
+  }
+  const base = svc.profileBaseOf(svc.readBaselineState());
+  for (const entry of [base.plugins.p, base.settings.builtin, base.settings[ACP_SOURCE_ID]]) {
+    assert.ok(entry.configSecretsTag);
+    assert.doesNotMatch(JSON.stringify(entry), /local-key/);
+  }
+  set({ model: 'same', apiKey: 'changed' });
+  for (const target of targets) assert.equal((await svc.diff(target)).diff.config.state, 'local-changed');
+  set({ model: 'same' });
+  await publish();
+  for (const apiKey of ['local-key', 'changed']) {
+    set({ model: 'same', apiKey });
+    for (const target of targets) {
+      const { config } = (await svc.diff(target)).diff;
+      assert.equal(config.state, 'conflict');
+      assert.deepEqual(mergeConfigEntry(config.entries[0]).conflicts.map(c => c.path), ['/apiKey']);
+    }
+    const result = await svc.applySelected({ items: targets.map(target => ({ ...target, config: { selected: true } })) });
+    for (const item of result.results) assert.equal(item.config.reason, 'unresolved-conflict');
+    assert.equal(plugin.override.apiKey, apiKey);
+    assert.equal(builtin.override.apiKey, apiKey);
+    assert.equal(JSON.parse(fs.readFileSync(storage, 'utf8')).tables.settings.overrides.apiKey, apiKey);
+  }
+});
+
+test('upload never combines reordered public arrays with a preserved secret envelope', async (t) => {
+  const { svc, set, publish } = configDevices(t);
+  const providers = [{ id: 'one', apiKey: 'demo-1' }, { id: 'two', apiKey: 'demo-2' }];
+  set({ providers });
+  await publish('pw');
+  const remote = svc.readRemote();
+  set({ providers: [...providers].reverse() });
+  const local = await svc.captureLocal();
+  for (const syncSecrets of [true, false]) {
+    const { plan, skippedAspects, warnings, needsPassphrase } = buildUploadPlan({ local, remote, settings: { syncSecrets } });
+    assert.equal(skippedAspects.configs.p, true);
+    assert.equal(needsPassphrase, syncSecrets);
+    assert.match(warnings.join(), /数组/);
+    for (const source of ['builtin', ACP_SOURCE_ID]) {
+      assert.equal(skippedAspects.settings[source], true);
+      assert.deepEqual(plan.settings[source].entries, remote.settings[source].entries);
+      assert.deepEqual(plan.settings[source].secrets, remote.settings[source].secrets);
+    }
+    assert.deepEqual(plan.configs.p.entries, remote.configs.p.entries);
+    assert.deepEqual(plan.configs.p.secrets, remote.configs.p.secrets);
+  }
+  const next = buildUploadPlan({ local, remote, settings: svc.settings, passphrase: 'pw' });
+  assert.equal(next.skippedAspects.configs.p, undefined);
+  assert.equal(next.plan.configs.p.entries.r1.effective.providers[0].id, 'two');
+  assert.notDeepEqual(next.plan.configs.p.secrets, remote.configs.p.secrets);
 });

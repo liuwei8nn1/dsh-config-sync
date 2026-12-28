@@ -193,7 +193,7 @@ test('applyConfig clears local override when remote config is missing; merge-roo
   const rows2 = [];
   addConfigRow(rows2, { id: 'r1', moduleName: 'mod', override: { a: 1 }, inherited: { def: true } });
   const editor2 = makeConfigEditor(rows2);
-  const baseProfile2 = { plugins: { p: { config: null } } };
+  const baseProfile2 = { plugins: {} };
   const res2 = await applyConfig({
     configEditor: editor2, local: makeLocal(), remote, baseProfile: baseProfile2, plugin: 'p', mode: 'merge',
     fieldChoices: { r1: { '': 'local' } }, allowLocalOverwrite: true,
@@ -216,8 +216,9 @@ test('applyConfig merge honors fieldChoices local/remote per pointer', async () 
   addConfigRow(rows, { id: 'r1', moduleName: 'mod', override: { a: 1, b: 2 } });
   const editor = makeConfigEditor(rows);
   const { local, remote, baseProfile } = baseSnapshots({ localEffective: { a: 1, b: 2 }, remoteEffective: { a: 3, b: 4 } });
+  baseProfile.plugins.p.config.r1.effective = { a: 0, b: 0 };
   const res = await applyConfig({
-    configEditor: editor, local, remote, baseProfile, plugin: 'p', mode: 'merge',
+    configEditor: editor, local, remote, baseProfile, plugin: 'p', mode: 'merge', allowLocalOverwrite: true,
     fieldChoices: { r1: { '/a': 'local', '/b': 'remote' } },
   });
   assert.equal(res.ok, true);
@@ -247,7 +248,7 @@ test('applyConfig handles encrypted secrets: passphrase, local fallback, and mis
   const pass = 'pw';
   const secretEnvelope = encryptEnvelope({ r1: { apiKey: 'remote-secret' } }, pass, configAad('p'));
   const rows = [];
-  addConfigRow(rows, { id: 'r1', moduleName: 'mod', override: { apiKey: 'local-secret' } });
+  addConfigRow(rows, { id: 'r1', moduleName: 'mod', override: { apiKey: 'local-secret', model: 'm1' } });
   const editor = makeConfigEditor(rows);
   const snapshot = baseSnapshots({
     localEffective: { apiKey: 'local-secret', model: 'm1' },

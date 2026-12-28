@@ -294,7 +294,7 @@ test('store: device id is stable, baseline and last helpers are defensive', () =
     assert.deepEqual(baseline, { schemaVersion: 1, profiles: {} });
     const prof = ensureProfileBaseline(baseline, 'desktop');
     const entry = ensureBasePlugin(prof, 'p');
-    assert.deepEqual(entry, { version: null, spec: null, enabled: null, config: null, data: null });
+    assert.deepEqual(entry, { version: null, spec: null, enabled: null, data: null });
     entry.version = '1.0.0';
     writeBaseline(stateDir, baseline);
     const reopened = readBaseline(stateDir);

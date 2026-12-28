@@ -46,7 +46,7 @@ test('applyBuiltinSettings keeps local secret when remote has only a marker with
   addConfigRow(rows, {
     id: 'agent-default-model',
     moduleName: '@deepseek-ai/dsh-agent-default-model',
-    override: { model: 'remote', apiKey: 'local-secret-123' },
+    override: { model: 'local', apiKey: 'local-secret-123' },
   });
   const editor = makeConfigEditor(rows);
   const localCfg = {

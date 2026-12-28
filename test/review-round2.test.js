@@ -300,7 +300,7 @@ test('merge keeps a remote-added row out when the user explicitly chose local', 
     },
     data: {},
   };
-  const baseProfile = { plugins: { mod: { config: publicEntries(local.configs.mod) } } };
+  const baseProfile = { plugins: {} }; // No baseline, so the added module requires a choice.
   const res = await applyConfig({
     configEditor: editor, local, remote, baseProfile, plugin: 'mod', mode: 'merge',
     fieldChoices: { r2: { '': 'local' } }, allowLocalOverwrite: true,

@@ -177,15 +177,17 @@ test('applyBuiltinSettings writes remote overrides, merges local fields, and cle
 
   // Merge with local /model keeps local model and takes remote temperature.
   rows[0].override = { model: 'local', temperature: 0.5 };
-  baseProfile.settings[BUILTIN_SOURCE_ID].config = publicEntries(remoteCfg);
+  baseProfile.settings[BUILTIN_SOURCE_ID].config['agent-default-model'].effective = { model: 'base', temperature: 0.5 };
   const merged = await applyBuiltinSettings({
     configEditor: editor, localSnapshot, remoteSnapshot, baselineProfile: baseProfile, mode: 'merge',
-    fieldChoices: { 'agent-default-model': { '/model': 'local' } },
+    allowLocalOverwrite: true, fieldChoices: { 'agent-default-model': { '/model': 'local' } },
   });
   assert.equal(merged.ok, true);
   assert.deepEqual(rows[0].override, { model: 'local', temperature: 0.2 });
 
   // Remote has no builtin settings: applying remote clears the local override.
+  const current = localCfg.entries['agent-default-model'];
+  current.effective = current.rawEffective = structuredClone(rows[0].override);
   const cleared = await applyBuiltinSettings({
     configEditor: editor, localSnapshot, remoteSnapshot: { settings: {} }, baselineProfile: baseProfile,
     mode: 'remote', allowLocalOverwrite: true,
@@ -273,10 +275,12 @@ test('applyAcpStorageSettings writes overrides with backup, skeleton preservatio
     mergedLocalFile.tables.settings.overrides = { customProfiles: { codex: { label: 'Local2' } } };
     fs.writeFileSync(filePath, `${JSON.stringify(mergedLocalFile, null, 2)}\n`);
     const localSnapshot2 = { settings: await captureLocalSettings({ configEditor: null, dshHome }) };
-    const baseline2 = { plugins: {}, settings: { [ACP_SOURCE_ID]: { config: publicEntries(remoteSnapshot.settings[ACP_SOURCE_ID]) } } };
+    const baseline2 = { plugins: {}, settings: { [ACP_SOURCE_ID]: { config: {
+      'settings.overrides': { ...remoteEntry, effective: { customProfiles: { codex: { label: 'Base' } } } },
+    } } } };
     const merged = applyAcpStorageSettings({
       sourceId: ACP_SOURCE_ID, dshHome, ownDataDir, localSnapshot: localSnapshot2, remoteSnapshot, baselineProfile: baseline2,
-      mode: 'merge', fieldChoices: { 'settings.overrides': { '/customProfiles/codex/label': 'local' } },
+      mode: 'merge', allowLocalOverwrite: true, fieldChoices: { 'settings.overrides': { '/customProfiles/codex/label': 'local' } },
       passphrase: 'pw', now: () => Date.UTC(2026, 0, 2, 3, 4, 6),
     });
     assert.equal(merged.ok, true);
