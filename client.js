@@ -294,7 +294,9 @@ var zh = {
   approveAndContinue: "批准并继续",
   reject: "取消",
   confirmRemoveTitle: "卸载插件",
-  confirmRemoveMessage: "确定要卸载本机插件 {name} 吗？卸载不会删除本机数据目录（~/.dsh/<插件数据目录>），也不会修改远程快照。",
+  confirmRemoveMessage: "确定要卸载本机插件 {name} 吗？默认只卸载插件包，不会删除本机数据目录，也不会修改远程快照。",
+  confirmRemoveDeleteData: "同时删除该插件的本机数据目录（不可恢复）",
+  confirmRemoveDeleteDataHint: "数据目录可能包含插件配置、凭据或会话数据；删除后除非远程快照有备份，否则无法恢复。",
   confirmInstallTitle: "安装插件",
   confirmInstallMessage: "确定要安装插件 {name}（远程版本 {version}）吗？将通过 DSH 插件管理器在当前 profile 执行 pnpm 安装，可能需要数十秒到数分钟。",
   confirmUpgradeTitle: "升级插件",
@@ -640,7 +642,9 @@ var en = {
   approveAndContinue: "Approve & continue",
   reject: "Cancel",
   confirmRemoveTitle: "Uninstall plugin",
-  confirmRemoveMessage: "Uninstall local plugin {name}? Uninstalling does not delete the local data directory (~/.dsh/<plugin data dir>) and does not change the remote snapshot.",
+  confirmRemoveMessage: "Uninstall local plugin {name}? By default only the plugin package is removed; the local data directory is kept and the remote snapshot is unchanged.",
+  confirmRemoveDeleteData: "Also delete this plugin's local data directory (irreversible)",
+  confirmRemoveDeleteDataHint: "The data directory may contain plugin config, credentials or session data; once deleted it cannot be recovered unless backed up in the remote snapshot.",
   confirmInstallTitle: "Install plugin",
   confirmInstallMessage: "Install plugin {name} (remote version {version})? This runs pnpm in the current profile through the DSH plugin manager and may take from tens of seconds to a few minutes.",
   confirmUpgradeTitle: "Upgrade plugin",
@@ -2324,7 +2328,7 @@ function BuildApprovalModal({ pendingBuilds, busy = false, onApprove, onReject }
 
 // src/client/components/ConfirmModal.jsx
 var import_jsx_runtime10 = require("react/jsx-runtime");
-function ConfirmModal({ title, message, confirmLabel, cancelLabel, danger = false, busy = false, error = "", onConfirm, onCancel }) {
+function ConfirmModal({ title, message, confirmLabel, cancelLabel, danger = false, busy = false, error = "", onConfirm, onCancel, children }) {
   const t = useT();
   return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
     Modal,
@@ -2341,6 +2345,7 @@ function ConfirmModal({ title, message, confirmLabel, cancelLabel, danger = fals
       ] }),
       children: [
         /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { style: { margin: 0, color: "var(--dsh-sync-text)" }, children: message }),
+        children,
         error ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "dsh-sync-notice is-danger", role: "alert", children: error }) : null
       ]
     }
@@ -2498,6 +2503,7 @@ function SyncPanel({ embedded = false }) {
   const [approval, setApproval] = (0, import_react7.useState)(null);
   const [removeTarget, setRemoveTarget] = (0, import_react7.useState)(null);
   const [removeError, setRemoveError] = (0, import_react7.useState)("");
+  const [removeDeleteData, setRemoveDeleteData] = (0, import_react7.useState)(false);
   const [actionTarget, setActionTarget] = (0, import_react7.useState)(null);
   const [actionProgress, setActionProgress] = (0, import_react7.useState)(null);
   const aliveRef = (0, import_react7.useRef)(true);
@@ -2715,7 +2721,8 @@ function SyncPanel({ embedded = false }) {
         opts.onError?.(res);
         return res;
       }
-      if (res && res.restartRequired) addToast(t("restartRequired"), "warn");
+      if (res && res.warning) addToast(res.warning, "warn");
+      else if (res && res.restartRequired) addToast(t("restartRequired"), "warn");
       else if (res && res.application === "overridden") addToast(t("operationResult") + " · " + (res.message || t("actionDone")), "warn");
       else addToast(t("actionDone"), "success");
       opts.onSuccess?.(res, payload);
@@ -2921,6 +2928,7 @@ function SyncPanel({ embedded = false }) {
     if (busyRef.current) return;
     if (action === "remove") {
       setRemoveError("");
+      setRemoveDeleteData(false);
       setRemoveTarget(plugin);
       return;
     }
@@ -2981,11 +2989,16 @@ function SyncPanel({ embedded = false }) {
   const onRemoveConfirm = (0, import_react7.useCallback)(() => {
     if (!removeTarget) return;
     setRemoveError("");
-    void runAction({ action: "remove", plugin: removeTarget }, {
-      onSuccess: () => setRemoveTarget(null),
+    const payload = { action: "remove", plugin: removeTarget };
+    if (removeDeleteData) payload.deleteData = true;
+    void runAction(payload, {
+      onSuccess: () => {
+        setRemoveTarget(null);
+        setRemoveDeleteData(false);
+      },
       onError: (err) => setRemoveError(errorText(t, err))
     });
-  }, [removeTarget, runAction, t]);
+  }, [removeDeleteData, removeTarget, runAction, t]);
   const onUploadDone = (0, import_react7.useCallback)((res) => {
     setModal(null);
     if (res && res.status) setStatus(res.status);
@@ -3006,6 +3019,8 @@ function SyncPanel({ embedded = false }) {
   const git = status && status.git || {};
   const summary = status && status.summary || {};
   const secretSync = !!(status && status.secretSync && status.secretSync.enabled);
+  const removeRow = removeTarget ? rows.find((r) => r.name === removeTarget) : null;
+  const removeDataDir = removeRow && removeRow.dataDir && removeRow.dataDir.exists ? removeRow.dataDir : null;
   const rootClass = `dsh-sync-root${embedded ? " dsh-sync-embedded" : ""}`;
   return /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: rootClass, children: [
     /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "dsh-sync-inner", children: [
@@ -3118,6 +3133,7 @@ function SyncPanel({ embedded = false }) {
               onOpenDiff: openDiff,
               onRemoveRequest: (name) => {
                 setRemoveError("");
+                setRemoveDeleteData(false);
                 setRemoveTarget(name);
               }
             },
@@ -3299,8 +3315,28 @@ function SyncPanel({ embedded = false }) {
         error: removeError,
         onConfirm: onRemoveConfirm,
         onCancel: () => {
-          if (!busy) setRemoveTarget(null);
-        }
+          if (!busy) {
+            setRemoveTarget(null);
+            setRemoveDeleteData(false);
+          }
+        },
+        children: removeDataDir ? /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("label", { style: { display: "flex", gap: 8, alignItems: "flex-start", marginTop: 12, cursor: busy ? "default" : "pointer" }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(
+            "input",
+            {
+              type: "checkbox",
+              checked: removeDeleteData,
+              disabled: busy,
+              onChange: (e) => setRemoveDeleteData(!!e.target.checked),
+              style: { marginTop: 3 }
+            }
+          ),
+          /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("span", { style: { minWidth: 0 }, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { style: { display: "block", color: "var(--dsh-sync-text)" }, children: t("confirmRemoveDeleteData") }),
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("code", { style: { display: "block", marginTop: 4, wordBreak: "break-all", fontSize: 12 }, children: removeDataDir.path }),
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { style: { display: "block", marginTop: 4, fontSize: 12, color: "var(--dsh-sync-danger, #d93f3f)" }, children: t("confirmRemoveDeleteDataHint") })
+          ] })
+        ] }) : null
       }
     ) : null,
     actionTarget ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(

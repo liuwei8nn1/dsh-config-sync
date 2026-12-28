@@ -391,6 +391,8 @@ test('service actions: upgrade rejects non-newer, set-enabled follows remote, re
     const st = await service.status();
     assert.equal(st.rows[0].versionCompare, 'remote-newer');
     assert.equal(st.rows[0].enabledMismatch, true);
+    assert.equal(st.rows[0].dataDir.exists, true);
+    assert.equal(st.rows[0].dataDir.path, path.join(env.dshHome, 'p'));
     // set-enabled
     const enabled = await service.performAction({ action: 'set-enabled', plugin: 'p' });
     assert.equal(enabled.ok, true);
@@ -403,6 +405,31 @@ test('service actions: upgrade rejects non-newer, set-enabled follows remote, re
     const removed = await service.performAction({ action: 'remove', plugin: 'p' });
     assert.equal(removed.ok, true);
     assert.equal(fs.readFileSync(path.join(env.dshHome, 'p', 'data.txt'), 'utf8'), 'keep me');
+    // Explicit deleteData removes the local data directory after uninstall succeeds.
+    const removedWithData = await service.performAction({ action: 'remove', plugin: 'p', deleteData: true });
+    assert.equal(removedWithData.ok, true);
+    assert.equal(removedWithData.dataCleanup.removed, true);
+    assert.equal(fs.existsSync(path.join(env.dshHome, 'p')), false);
+  } finally {
+    rmDir(base);
+  }
+});
+
+test('remove with deleteData keeps the data directory when uninstall fails', async (t) => {
+  const base = mkTemp('svc-remove-fail-');
+  try {
+    const env = initProfileEnv(path.join(base, 'env'));
+    const pm = makePluginManager([bundle('p', '1.0.0', { removable: true })], {
+      removeBundle: () => ({ ok: false, application: 'failed', error: { message: 'pnpm failed' } }),
+    });
+    fs.mkdirSync(path.join(env.dshHome, 'p'), { recursive: true });
+    fs.writeFileSync(path.join(env.dshHome, 'p', 'data.txt'), 'keep');
+    const service = makeService(env, { pluginManager: () => pm, configEditor: () => makeConfigEditor([]) });
+    await assert.rejects(
+      service.performAction({ action: 'remove', plugin: 'p', deleteData: true }),
+      (e) => e.code === 'remove-failed',
+    );
+    assert.equal(fs.readFileSync(path.join(env.dshHome, 'p', 'data.txt'), 'utf8'), 'keep');
   } finally {
     rmDir(base);
   }

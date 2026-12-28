@@ -134,6 +134,7 @@ export function SyncPanel({ embedded = false }) {
   const [approval, setApproval] = useState(null);
   const [removeTarget, setRemoveTarget] = useState(null);
   const [removeError, setRemoveError] = useState('');
+  const [removeDeleteData, setRemoveDeleteData] = useState(false);
   const [actionTarget, setActionTarget] = useState(null);
   const [actionProgress, setActionProgress] = useState(null);
   const aliveRef = useRef(true);
@@ -376,7 +377,8 @@ export function SyncPanel({ embedded = false }) {
         opts.onError?.(res);
         return res;
       }
-      if (res && res.restartRequired) addToast(t('restartRequired'), 'warn');
+      if (res && res.warning) addToast(res.warning, 'warn');
+      else if (res && res.restartRequired) addToast(t('restartRequired'), 'warn');
       else if (res && res.application === 'overridden') addToast(t('operationResult') + ' · ' + (res.message || t('actionDone')), 'warn');
       else addToast(t('actionDone'), 'success');
       opts.onSuccess?.(res, payload);
@@ -604,6 +606,7 @@ export function SyncPanel({ embedded = false }) {
     if (busyRef.current) return;
     if (action === 'remove') {
       setRemoveError('');
+      setRemoveDeleteData(false);
       setRemoveTarget(plugin);
       return;
     }
@@ -663,11 +666,13 @@ export function SyncPanel({ embedded = false }) {
   const onRemoveConfirm = useCallback(() => {
     if (!removeTarget) return;
     setRemoveError('');
-    void runAction({ action: 'remove', plugin: removeTarget }, {
-      onSuccess: () => setRemoveTarget(null),
+    const payload = { action: 'remove', plugin: removeTarget };
+    if (removeDeleteData) payload.deleteData = true;
+    void runAction(payload, {
+      onSuccess: () => { setRemoveTarget(null); setRemoveDeleteData(false); },
       onError: (err) => setRemoveError(errorText(t, err)),
     });
-  }, [removeTarget, runAction, t]);
+  }, [removeDeleteData, removeTarget, runAction, t]);
 
   const onUploadDone = useCallback((res) => {
     setModal(null);
@@ -691,6 +696,8 @@ export function SyncPanel({ embedded = false }) {
   const git = (status && status.git) || {};
   const summary = (status && status.summary) || {};
   const secretSync = !!(status && status.secretSync && status.secretSync.enabled);
+  const removeRow = removeTarget ? rows.find((r) => r.name === removeTarget) : null;
+  const removeDataDir = removeRow && removeRow.dataDir && removeRow.dataDir.exists ? removeRow.dataDir : null;
   const rootClass = `dsh-sync-root${embedded ? ' dsh-sync-embedded' : ''}`;
 
   return (
@@ -801,6 +808,7 @@ export function SyncPanel({ embedded = false }) {
                         onOpenDiff={openDiff}
                         onRemoveRequest={(name) => {
                           setRemoveError('');
+                          setRemoveDeleteData(false);
                           setRemoveTarget(name);
                         }}
                       />
@@ -966,8 +974,27 @@ export function SyncPanel({ embedded = false }) {
           busy={busy}
           error={removeError}
           onConfirm={onRemoveConfirm}
-          onCancel={() => { if (!busy) setRemoveTarget(null); }}
-        />
+          onCancel={() => { if (!busy) { setRemoveTarget(null); setRemoveDeleteData(false); } }}
+        >
+          {removeDataDir ? (
+            <label style={{ display: 'flex', gap: 8, alignItems: 'flex-start', marginTop: 12, cursor: busy ? 'default' : 'pointer' }}>
+              <input
+                type="checkbox"
+                checked={removeDeleteData}
+                disabled={busy}
+                onChange={(e) => setRemoveDeleteData(!!e.target.checked)}
+                style={{ marginTop: 3 }}
+              />
+              <span style={{ minWidth: 0 }}>
+                <span style={{ display: 'block', color: 'var(--dsh-sync-text)' }}>{t('confirmRemoveDeleteData')}</span>
+                <code style={{ display: 'block', marginTop: 4, wordBreak: 'break-all', fontSize: 12 }}>{removeDataDir.path}</code>
+                <span style={{ display: 'block', marginTop: 4, fontSize: 12, color: 'var(--dsh-sync-danger, #d93f3f)' }}>
+                  {t('confirmRemoveDeleteDataHint')}
+                </span>
+              </span>
+            </label>
+          ) : null}
+        </ConfirmModal>
       ) : null}
 
       {actionTarget ? (

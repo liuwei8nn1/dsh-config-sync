@@ -5,7 +5,7 @@ import path from 'node:path';
 import {
   isOfficialPluginName, isLocalSpec, detectSourceKind, listLocalPlugins,
   captureLocalConfigs, capturePluginDataDir, captureLocalData, captureLocalSnapshot,
-  resolvePluginDataDir, targetPluginDataDir, publicPluginList,
+  resolvePluginDataDir, targetPluginDataDir, removePluginDataDir, publicPluginList,
 } from '../lib/snapshot.js';
 import {
   buildConfigFile, buildDataTree, writeProfileTree, readProfileTree, readRemoteDataBlob,
@@ -156,6 +156,41 @@ test('resolvePluginDataDir finds plugin dirs and refuses reserved/self dirs', ()
     assert.equal(resolvePluginDataDir(home, 'missing', path.join(home, 'dsh-config-sync')), null);
     assert.equal(targetPluginDataDir(home, 'p'), path.join(home, 'p'));
     assert.throws(() => targetPluginDataDir(home, 'profiles'), /保留/);
+  } finally {
+    rmDir(base);
+  }
+});
+
+test('removePluginDataDir deletes plugin dirs and refuses self, reserved and symlink paths', () => {
+  const base = mkTemp('snap-remove-');
+  try {
+    const home = path.join(base, 'home');
+    const own = path.join(home, 'dsh-config-sync');
+    fs.mkdirSync(path.join(home, 'p'), { recursive: true });
+    fs.writeFileSync(path.join(home, 'p', 'data.txt'), 'x');
+    fs.mkdirSync(path.join(home, '@scope', 'plug'), { recursive: true });
+    const out = removePluginDataDir(home, 'p', own);
+    assert.equal(out.removed, true);
+    assert.equal(fs.existsSync(path.join(home, 'p')), false);
+    assert.equal(removePluginDataDir(home, 'p', own).removed, false);
+    assert.equal(removePluginDataDir(home, '@scope/plug', own).removed, true);
+    assert.equal(fs.existsSync(path.join(home, '@scope', 'plug')), false);
+    assert.throws(() => removePluginDataDir(home, 'dsh-config-sync', own), (e) => e.code === 'not-removable');
+    fs.mkdirSync(path.join(home, 'logs'), { recursive: true });
+    assert.equal(resolvePluginDataDir(home, 'logs', own), null);
+    assert.equal(removePluginDataDir(home, 'logs', own).removed, false);
+    assert.equal(fs.existsSync(path.join(home, 'logs')), true);
+
+    const outside = path.join(base, 'outside');
+    fs.mkdirSync(path.join(outside, 'plug'), { recursive: true });
+    const link = path.join(home, '@link');
+    fs.symlinkSync(outside, link, 'junction');
+    try {
+      assert.throws(() => removePluginDataDir(home, '@link/plug', own), (e) => e.code === 'unsafe-path');
+      assert.equal(fs.existsSync(path.join(outside, 'plug')), true);
+    } finally {
+      try { fs.unlinkSync(link); } catch { /* ignore */ }
+    }
   } finally {
     rmDir(base);
   }

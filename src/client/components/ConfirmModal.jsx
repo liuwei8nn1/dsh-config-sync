@@ -1,7 +1,7 @@
 import { Modal } from './Modal.jsx';
 import { useT } from '../t-context.js';
 
-export function ConfirmModal({ title, message, confirmLabel, cancelLabel, danger = false, busy = false, error = '', onConfirm, onCancel }) {
+export function ConfirmModal({ title, message, confirmLabel, cancelLabel, danger = false, busy = false, error = '', onConfirm, onCancel, children }) {
   const t = useT();
   return (
     <Modal
@@ -19,6 +19,7 @@ export function ConfirmModal({ title, message, confirmLabel, cancelLabel, danger
       )}
     >
       <p style={{ margin: 0, color: 'var(--dsh-sync-text)' }}>{message}</p>
+      {children}
       {error ? <div className="dsh-sync-notice is-danger" role="alert">{error}</div> : null}
     </Modal>
   );
