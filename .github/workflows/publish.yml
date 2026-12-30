@@ -1,0 +1,82 @@
+# 自动发 npm 包：推 v* tag 时发布，手动触发只做校验。
+# 使用 npm Trusted Publishing（OIDC），无需在 GitHub Secrets 存 NPM_TOKEN。
+# 前置一次性配置：npmjs.com 包页面 → Settings → Trusted publisher，
+# 填 GitHub 仓库 liuwei8nn1/dsh-config-sync 与 workflow 文件名 publish.yml。
+name: publish
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write # 创建 GitHub Release 需要
+  id-token: write # npm Trusted Publishing（OIDC）必需
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # OIDC 发布需要 npm >= 11.5.1：Node 22 自带 npm 10 会失败，Node 24 自带的版本够。
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      # 镜像里的 npm 可能略旧（OIDC 会报 ENEEDAUTH），统一升到 npm@12。
+      - name: Ensure npm supports OIDC
+        run: |
+          npm --version
+          npm install -g npm@12
+          npm --version
+
+      - name: Install dependencies
+        run: npm ci
+
+      # 本项目特有检查：client.js 产物与 src/client 一致 + 静态检查 + 全量测试
+      - name: Sanity check
+        run: |
+          npm run build:check
+          npm run check
+          npm test
+
+      # 只有 tag push 才发布；手动触发只是验证跑，不会发布。
+      - name: 校验 tag 与 package.json 版本一致
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          TAG=${GITHUB_REF#refs/tags/v}
+          PKG=$(node -p "require('./package.json').version")
+          if [ "$TAG" != "$PKG" ]; then
+            echo "::error::tag 是 v$TAG，package.json 是 $PKG，不一致，中止发布"
+            exit 1
+          fi
+
+      # registry-url 故意不设置：setup-node 写入的 .npmrc 占位 token 会让 npm
+      # 优先用那个空 token 而不是走 OIDC，报出掩盖真实原因的 404。
+      # NODE_AUTH_TOKEN 必须完全不存在（不是空字符串），npm 才会回退到 OIDC。
+      - name: Publish to npm
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if npm view "@liuwei8nn1/dsh-config-sync@$VERSION" version >/dev/null 2>&1; then
+            echo "::notice::@liuwei8nn1/dsh-config-sync@$VERSION 已发布过，跳过"
+            exit 0
+          fi
+          rm -f "$NPM_CONFIG_USERCONFIG" "$HOME/.npmrc" .npmrc
+          env -u NODE_AUTH_TOKEN -u NODE_AUTH -u NPM_TOKEN npm publish --provenance --access public
+
+      # 用 annotated tag 的消息作为 Release 说明（git tag -a vX.Y.Z -m "..."）。
+      # 轻量 tag 没有 tag 消息，Release 正文会是空的；标题默认为 tag 名，可在网页上改。
+      - name: 创建 GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            echo "::notice::Release $GITHUB_REF_NAME 已存在，跳过"
+            exit 0
+          fi
+          gh release create "$GITHUB_REF_NAME" --verify-tag --notes-from-tag
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

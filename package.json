@@ -1,8 +1,11 @@
 {
   "name": "@liuwei8nn1/dsh-config-sync",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Manual, Git-based sync of DSH third-party plugins: plugin list, plugin config overrides and plugin data directories.",
   "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/liuwei8nn1/dsh-config-sync.git"
