@@ -43,9 +43,9 @@ jobs:
           npm run check
           npm test
 
-      # 只有 tag push 才发布；手动触发只是验证跑，不会发布。
+      # 仅推送版本标签时发布，手动触发和删除标签都不发布。
       - name: 校验 tag 与 package.json 版本一致
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: github.event_name == 'push' && !github.event.deleted && startsWith(github.ref, 'refs/tags/v')
         run: |
           TAG=${GITHUB_REF#refs/tags/v}
           PKG=$(node -p "require('./package.json').version")
@@ -58,7 +58,7 @@ jobs:
       # 优先用那个空 token 而不是走 OIDC，报出掩盖真实原因的 404。
       # NODE_AUTH_TOKEN 必须完全不存在（不是空字符串），npm 才会回退到 OIDC。
       - name: Publish to npm
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: github.event_name == 'push' && !github.event.deleted && startsWith(github.ref, 'refs/tags/v')
         run: |
           VERSION=$(node -p "require('./package.json').version")
           if npm view "@liuwei8nn1/dsh-config-sync@$VERSION" version >/dev/null 2>&1; then
@@ -71,7 +71,7 @@ jobs:
       # 用 annotated tag 的消息作为 Release 说明（git tag -a vX.Y.Z -m "..."）。
       # 轻量 tag 没有 tag 消息，Release 正文会是空的；标题默认为 tag 名，可在网页上改。
       - name: 创建 GitHub Release
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: github.event_name == 'push' && !github.event.deleted && startsWith(github.ref, 'refs/tags/v')
         run: |
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
             echo "::notice::Release $GITHUB_REF_NAME 已存在，跳过"
